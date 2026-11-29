@@ -12,7 +12,7 @@ func TestAddNumbers(t *testing.T) {
 	if ix.number != 1 || len(ix.signs['-']) != 5 || ix.signs['/'][2].name != "경로:/" || len(ix.signs['.']) != len(joinNames)+2+len(stopShapes)+len(plainShapes) || ix.signs['.'][len(ix.signs['.'])-1].name != "시각:." || ix.signs['.'][len(ix.signs['.'])-3].name != "날짜:." || ix.signs['.'][0].name != "날짜:." || ix.signs['.'][2].name != "날짜:." || ix.signs['.'][3].name != "날짜:." || ix.signs['.'][4].name != "파일명:." || ix.signs[':'][0].name != "시각::" || len(ix.signs['∼']) != 1 || len(ix.signs['～']) != 1 || len(ix.signs['〜']) != 1 || len(ix.signs['–']) != 4 || ix.signs['–'][1].name != "빼기:–" {
 		t.Fatal(ix.number, ix.signs)
 	}
-	if len(ix.fronts) != 4 || ix.tilde == nil || len(ix.after['개']) != 1 || ix.after['월'][1].name != "단위:개월" || ix.after['째'][0].slot != placeOrder || ix.after['만'][0].name != "큰 수:만" || ix.afterPrefs[true] >= 0 || ix.afterPrefs[false] >= 0 {
+	if len(ix.fronts) != 4 || ix.tilde == nil || len(ix.after['개']) != 1 || ix.after['월'][1].name != "단위:개월" || ix.after['째'][0].slot != placeOrder || ix.after['만'][0].name != "수:한글십진" || ix.afterPrefs[true] >= 0 || ix.afterPrefs[false] >= 0 {
 		t.Fatal(ix.fronts, ix.after['월'])
 	}
 	if ix.order == nil || ix.order.name != orderHeadName || ix.measure == nil {

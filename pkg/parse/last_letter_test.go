@@ -5,7 +5,7 @@ package parse
 import "testing"
 
 func TestLastLetter(t *testing.T) {
-	if got := lastLetter(spacingWord("삼/수", "억/큰 수:억")); got != '억' {
+	if got := lastLetter(spacingWord("삼/수", "억/수:한글십진")); got != '억' {
 		t.Fatal(got)
 	}
 	if got := lastLetter(Eojeol{}); got != 0 {

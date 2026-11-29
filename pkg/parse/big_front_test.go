@@ -7,7 +7,7 @@ import "testing"
 func TestBigFront(t *testing.T) {
 	sc := scanOf("천500억")
 	got := sc.bigFront(0, "천", tail{start: 1})
-	if len(got) != 1 || got[0].name != "큰 수:천" || got[0].v != 1 || got[0].v != sc.ix.bigFront || got[0].kind != 0 {
+	if len(got) != 1 || got[0].name != "수:한글십진" || got[0].v != 1 || got[0].v != sc.ix.bigFront || got[0].kind != 0 {
 		t.Fatal(got)
 	}
 	if got = scanOf("천6백여").bigFront(0, "천", tail{start: 1}); len(got) != 1 {

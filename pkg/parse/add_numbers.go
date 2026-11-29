@@ -59,7 +59,7 @@ func (ix *index) addNumbers() {
 	ix.after = map[rune][]*entry{}
 	ix.afterPrefs = map[bool]float64{false: math.Log10(1 / float64(len(unitRows)+afterOthers)), true: math.Log10(1 / float64(len([]rune(sinoBigs))))}
 	for _, r := range sinoBigs {
-		ix.addAfter(bigName+string(r), string(r), placeBig)
+		ix.addAfter(bigName, string(r), placeBig)
 	}
 	ix.addAfter(overName, overForm, placeOver)
 	ix.addAfter(orderName, "째", placeOrder)

@@ -49,15 +49,15 @@ func TestUnits(t *testing.T) {
 		t.Fatal("a letter of the order is a number before 목 only, and not with letters running on")
 	}
 	got = scanOf("제36조").units(4, 0, true)
-	if len(got) != 2 || got[0].pieces[0].names != "큰 수:조" || got[0].pieces[0].verdict <= 0 || got[0].pieces[0].verdict >= 0.5 || got[1].pieces[0].names != "단위:조" || got[1].pieces[0].verdict != 1 {
+	if len(got) != 2 || got[0].pieces[0].names != "수:한글십진" || got[0].pieces[0].verdict <= 0 || got[0].pieces[0].verdict >= 0.5 || got[1].pieces[0].names != "단위:조" || got[1].pieces[0].verdict != 1 {
 		t.Fatal("after a number with 제 the greater number 조 stands lower than the unit 조", got)
 	}
 	got = scanOf("36조").units(3, 0, true)
-	if len(got) != 2 || got[0].pieces[0].names != "큰 수:조" || got[0].pieces[0].verdict != 1 || got[1].pieces[0].verdict != 1 {
+	if len(got) != 2 || got[0].pieces[0].names != "수:한글십진" || got[0].pieces[0].verdict != 1 || got[1].pieces[0].verdict != 1 {
 		t.Fatal("with no 제 the greater number 조 stands as the unit does", got)
 	}
 	got = scanOf("3천만원").units(4, 0, true)
-	if len(got) != 3 || got[0].only != "만" || got[1].only != "천만" || len(got[2].pieces) != 3 || got[2].pieces[0].names != "큰 수:천" {
+	if len(got) != 3 || got[0].only != "만" || got[1].only != "천만" || len(got[2].pieces) != 3 || got[2].pieces[0].names != "수:한글십진" {
 		t.Fatal(got)
 	}
 	if len(scanOf("삼만").units(2, 0, true)) != 0 {

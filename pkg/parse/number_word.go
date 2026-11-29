@@ -7,7 +7,7 @@ func numberWord(e Eojeol) bool {
 		return false
 	}
 	for _, p := range tailParts(e) {
-		if p.Name.Kind != "큰 수" && p.Name.Kind != "어림" {
+		if !bigPart(p) && p.Name.Kind != "어림" {
 			return false
 		}
 	}

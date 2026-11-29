@@ -41,8 +41,9 @@ const numeralCount = 13 + 16
 var numberLetters = []string{"N", "n", "X", "x", "K", "k"}
 
 // bigName is the name of a greater number after a run of digits (7만,
-// 3천): a piece of its own before the unit.
-const bigName = "큰 수:"
+// 3천): a piece of its own before the unit, named as a number written
+// in Hangul is (수:한글십진), whichever of the letters it is.
+const bigName = numName + ":" + hangulForm
 
 // numeralReachMax is how far back from a place a numeral of the tables
 // is looked for (numeralReach).
