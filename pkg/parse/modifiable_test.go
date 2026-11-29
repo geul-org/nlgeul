@@ -8,7 +8,7 @@ func TestModifiable(t *testing.T) {
 	noun := Part{Text: "사람", Name: Name{Kind: "열쇠", Form: "체언"}, Stem: true}
 	particle := Part{Text: "이", Name: Name{Kind: "주격", Form: "이"}}
 	number := Part{Text: "3", Name: Name{Kind: "수"}, Stem: true}
-	order := Part{Text: "제1", Name: Name{Kind: "차례"}, Stem: true}
+	order := Part{Text: "제1", Name: Name{"차례", "십진"}, Stem: true}
 	fresh := Part{Text: "구룡", Stem: true}
 	det := Part{Text: "그", Name: Name{Kind: "관형사", Form: "그"}, Stem: true}
 	tableDet := Part{Text: "새", Name: Name{Kind: "열쇠", Form: "관형사"}, Stem: true}
@@ -17,7 +17,7 @@ func TestModifiable(t *testing.T) {
 	naming := Part{Text: "기", Name: Name{Kind: "이름", Form: "기"}}
 	end := Part{Text: "다", Name: Name{Kind: "맺음", Form: "다"}}
 	adverb := Part{Text: "및", Name: Name{Kind: "열쇠", Form: "부사"}, Stem: true}
-	comma := Part{Text: ",", Name: Name{Kind: "쉼표"}}
+	comma := Part{Text: ",", Name: Name{"기호", "쉼표"}}
 	for _, c := range []struct {
 		name  string
 		parts []Part

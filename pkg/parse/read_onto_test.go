@@ -42,7 +42,7 @@ func TestReadOnto(t *testing.T) {
 	middle, _ := readOnto(ix, unit{text: ")밥·국", head: 1, name: pairName, candidates: []pairing{{shutName, 1, 1}}}, false)
 	found := false
 	for _, br := range middle[1].Branches {
-		found = found || len(br.Words) == 3 && br.Words[1].Parts[0].Name.Kind == "가운뎃점"
+		found = found || len(br.Words) == 3 && br.Words[1].Parts[0].Name == nameOf(middleDot)
 	}
 	if !found {
 		t.Fatal("a middle dot in the letters after the sign", middle)

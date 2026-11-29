@@ -31,9 +31,9 @@ func TestReaderStreamWrittenNumbers(t *testing.T) {
 		{"Ⅱ", []string{"Ⅱ[수:로마십진]"}, []string{"열:영숫자"}},
 		{"Ⅰ의", []string{"Ⅰ[수:로마십진]+의[관형격:의]", "Ⅰ의"}, nil},
 		{"ⅰ호는", []string{"ⅰ[수:로마십진]+호[단위:호]+는[보조사:는]", "ⅰ호는"}, nil},
-		{"제Ⅱ장", []string{"제Ⅱ[차례]+장[단위:장]", "제Ⅱ[수:로마십진]+장[단위:장]", "제Ⅱ장"}, nil},
+		{"제Ⅱ장", []string{"제Ⅱ[차례:십진]+장[단위:장]", "제Ⅱ[수:로마십진]+장[단위:장]", "제Ⅱ장"}, nil},
 		{"XIV세", []string{"XIV[수:로마십진]+세[단위:세]", "XIV[열:영숫자] 세[열쇠:체언]"}, nil},
-		{"제II장", []string{"제II[차례]+장[단위:장]", "제II[수:로마십진]+장[단위:장]", "제[열쇠:체언] II[열쇠:체언] 장"}, nil},
+		{"제II장", []string{"제II[차례:십진]+장[단위:장]", "제II[수:로마십진]+장[단위:장]", "제[열쇠:체언] II[열쇠:체언] 장"}, nil},
 		{"크로뮴(III)", []string{"크로뮴[열쇠:체언]", "([열기:1]", "III[수:로마십진]", "III[열:영숫자]", ")[닫기:1]"}, nil},
 		{"크로뮴(II)", []string{"II[수:로마십진]", "II[열쇠:체언]"}, nil},
 		{"크로뮴 (II)", []string{"II[열쇠:체언]", "II[수:로마십진]"}, nil},
@@ -45,8 +45,8 @@ func TestReaderStreamWrittenNumbers(t *testing.T) {
 		{"CD", []string{"CD[열:영숫자]"}, []string{"수:로마십진"}},
 		{"two", []string{"two[열:영숫자]", "two[수:영문십진]"}, nil},
 		{"Seven", []string{"Seven[열:영숫자]", "Seven[수:영문십진]"}, nil},
-		{"twenty-one", []string{"twenty-one[붙임]", "twenty-one[수:영문십진]"}, nil},
-		{"one-on-one", []string{"one-on-one[붙임]"}, []string{"수:영문십진"}},
+		{"twenty-one", []string{"twenty-one[열:붙임]", "twenty-one[수:영문십진]"}, nil},
+		{"one-on-one", []string{"one-on-one[열:붙임]"}, []string{"수:영문십진"}},
 	}
 	for _, c := range cases {
 		lines := streamLines(r, c.sentence)

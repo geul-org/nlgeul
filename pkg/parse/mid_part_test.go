@@ -5,7 +5,7 @@ package parse
 import "testing"
 
 func TestMidPart(t *testing.T) {
-	if p := midPart("·", "가운뎃점", '·'); p.Name != (Name{Kind: "가운뎃점"}) || p.Stem || p.Text != "·" {
+	if p := midPart("·", middleDot, '·'); p.Name != (Name{"기호", "가운뎃점"}) || p.Stem || p.Text != "·" {
 		t.Fatal(p)
 	}
 	if p := midPart("=", "", '='); p.Name != (Name{"기호", "같음"}) || !p.Stem {

@@ -11,7 +11,5 @@ func nominalStem(p Part) bool {
 	case p.Name.Kind == "열쇠":
 		return p.Name.Form == "체언"
 	}
-	// A decimal number (3.5) is named by its dot, 소수점; it is a number
-	// all the same.
-	return p.Name.Kind == "의존명사" || p.Name.Kind == "대명사" || numberName(p.Name) || p.Name.Kind == "소수점"
+	return p.Name.Kind == "의존명사" || p.Name.Kind == "대명사" || numberName(p.Name)
 }

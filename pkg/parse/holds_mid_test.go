@@ -7,5 +7,5 @@ import (
 )
 
 func holdsMid(contests []Contest) bool {
-	return strings.Contains(strings.Join(contestLines(contests), "\n"), "["+midName)
+	return strings.Contains(strings.Join(contestLines(contests), "\n"), "["+midName+"]")
 }

@@ -23,7 +23,7 @@ func TestAdnHeadRuleGraph(t *testing.T) {
 	}{
 		{"before an adverb", self, []rule.Near{adverb, unmod("어렵", "열쇠:형용사", "맺음:다")}, true},
 		{"before a predicate", self, []rule.Near{unmod("가", "열쇠:동사", "맺음:다")}, true},
-		{"before a full stop", rule.Near{Stem: "전", Kind: "열쇠:관형사", Text: "전"}, []rule.Near{{Last: "마침표", Unmodifiable: true}}, true},
+		{"before a full stop", rule.Near{Stem: "전", Kind: "열쇠:관형사", Text: "전"}, []rule.Near{{Last: "기호:마침표", Unmodifiable: true}}, true},
 		{"before a word an adnominal may modify", self, []rule.Near{{Stem: "책", Kind: "열쇠:체언"}}, false},
 		{"before an adverb not marked unmodifiable", self, []rule.Near{{Stem: "잠시", Kind: "열쇠:부사"}}, false},
 		{"at the end", self, nil, false},

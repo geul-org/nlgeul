@@ -106,7 +106,8 @@ const (
 // A ratio joins two numbers or more with colons, with no bound on how
 // many (57:23:20; of three numbers that fit a time the time is named
 // first: 10:30:15).
-// 자릿수 is shown as a number (shownAs).
+// A join is printed as shownAs names it: 자릿수 as a number, 범위 as
+// 수:범위, 전화 as 열:전화 (shownNames).
 var signShapes = tildeShapes(map[rune][]rule.Shape{
 	',': {{Of: "자릿수:,", Min: 2, Lens: [][2]int{{1, 3}, {3, 3}}}},
 	'–': {
@@ -170,17 +171,60 @@ var plainShapes = []rule.Shape{
 // the parts of a path (a/b), a hyphen two words that belong together
 // (h-Cat).
 var nameSigns = map[rune]string{'/': "경로:/", '-': "붙임:-"}
+
+// hyphenName is what two runs a hyphen joins into a name are called
+// (h-Cat[열:붙임]), and orderNumName a number with the prefix 제 right
+// before it (제3[차례:십진]).
+const (
+	hyphenName   = "열:붙임"
+	orderNumName = "차례:십진"
+)
+
 var nameOrder = []rune{'/', '-'}
 
 // signOrder is the order the graphs of the signs of numbers are made in.
 var signOrder = []rune("," + tildeSigns + "-:/.–")
 
-var shownAs = map[string]string{"자릿수": numName}
+var shownAs = map[string]string{
+	"자릿수": numName,
+	"소수점": decimalName,
+	"날짜":  numName + ":날짜",
+	"시각":  numName + ":시각",
+	"범위":  rangeName,
+	"비율":  numName + ":비율",
+	"빼기":  minusName,
+	"전화":  "열:전화",
+	"IP":  "열:IP",
+	"파일명": "열:파일명",
+	"도메인": "열:도메인",
+	"버전":  "열:버전",
+	"경로":  pathName,
+	"붙임":  hyphenName,
+	"차례":  orderNumName,
+}
+
+// rangeName is what two numbers a range sign joins are called, and the
+// range sign read after a number and its unit (3~5[수:범위]). joinedForms
+// are the forms of the kind 수 that name numbers joined by a sign into
+// what is no number itself (a date, a time, a range, a ratio:
+// numberName).
+const rangeName = numName + ":범위"
+
+// decimalName is what a number written in digits is called: a run of
+// digits (numberNameOf) and two runs of digits a point joins (3.5). The
+// rules that read a run of digits as a number and not a number written
+// with a point tell the two apart by the point in the letters (pointed).
+const decimalName = numName + ":" + decimalForm
+
+var joinedForms = []string{"날짜", "시각", "범위", "비율"}
 
 // headSigns stand at the very front of a number: a sign, or money.
-var headSigns = data.Must(loadHeads(data.Must(data.Rows("number-heads", 2))))
+// headShown is what a number that begins with one is called, by the
+// name of the sign's graph (부호:- is 부호:음, 돈:$ is 돈:달러).
+var headSigns = data.Must(loadHeads(data.Must(data.Rows("number-heads", 3))))
+var headShown = headNames(data.Must(data.Rows("number-heads", 3)))
 
-var headOrder = data.Must(data.Runes("number-heads", 2))
+var headOrder = data.Must(data.Runes("number-heads", 3))
 
 // unitWords are read as units only right after a number (대, 분, 일,
 // 시, 자 and 배 are common inside words). The table is closed. A longer

@@ -1,5 +1,5 @@
 //ff:func feature=parse type=rule control=sequence
-//ff:what degreeUnitRule — the rule of a sentence "도 right after a number at the end of its word is the unit first": a candidate whose stem is a number and whose last piece is the unit 도 (degreeNames) is preferred over the same letters read with the auxiliary particle 도, by bonusSameLetters
+//ff:what degreeUnitRule — the rule of a sentence "도 right after a number at the end of its word is the unit first": a candidate whose stem is a number (not one written with a point: pointed) and whose last piece is the unit 도 (degreeNames) is preferred over the same letters read with the auxiliary particle 도, by bonusSameLetters
 package parse
 
 import (
@@ -19,6 +19,6 @@ import (
 func degreeUnitRule() sentenceRule {
 	g, _ := sentenceClaim(ruleDegreeUnit, rule.Listed, listed("단위 도", rule.ListSelfLast, degreeNames))
 	return sentenceRule{name: ruleDegreeUnit, graph: g, bonus: bonusSameLetters, about: func(n rule.Near) bool {
-		return slices.Contains(numberNames, n.Kind) && slices.Contains(degreeNames, n.Last)
+		return slices.Contains(numberNames, n.Kind) && !pointed(n.Kind, n.Stem) && slices.Contains(degreeNames, n.Last)
 	}}
 }

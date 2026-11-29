@@ -18,6 +18,8 @@ func TestDegreeUnitRule(t *testing.T) {
 		want bool
 	}{
 		{rule.Near{Stem: "10", Kind: "수", Last: "단위:도", Marks: "단위:도"}, true},
+		{rule.Near{Stem: "10", Kind: "수:십진", Last: "단위:도", Marks: "단위:도"}, true},
+		{rule.Near{Stem: "3.5", Kind: "수:십진", Last: "단위:도", Marks: "단위:도"}, false},
 		{rule.Near{Stem: "10", Kind: "수", Last: "보조사:도", Marks: "보조사:도"}, false},
 		{rule.Near{Stem: "10", Kind: "수", Last: "부사격:로", Marks: "단위:도+부사격:로"}, false},
 		{rule.Near{Stem: "10", Kind: "수", Last: "단위:개", Marks: "단위:개"}, false},

@@ -6,14 +6,14 @@ import "testing"
 
 func TestCloseAtom(t *testing.T) {
 	sc := scanOf("-30 ab")
-	if a := sc.atoms[0]; a.end != 3 || atomNames(a) != "부호,수" || !a.num || !sc.numEnds[3] || sc.ordEnds[3] || !sc.inside[1] || !sc.inside[2] {
+	if a := sc.atoms[0]; a.end != 3 || atomNames(a) != "부호:음,수" || !a.num || !sc.numEnds[3] || sc.ordEnds[3] || !sc.inside[1] || !sc.inside[2] {
 		t.Fatal(sc.atoms)
 	}
 	if a := sc.atoms[4]; a.end != 6 || atomNames(a) != "" || a.num || sc.numEnds[6] {
 		t.Fatal(sc.atoms)
 	}
 	sc = scanOf("제1항")
-	if a := sc.atoms[0]; a.end != 2 || atomNames(a) != "차례,수" || !a.num || !sc.numEnds[2] || !sc.ordEnds[2] || !sc.inside[1] {
+	if a := sc.atoms[0]; a.end != 2 || atomNames(a) != "차례:십진,수" || !a.num || !sc.numEnds[2] || !sc.ordEnds[2] || !sc.inside[1] {
 		t.Fatal(sc.atoms)
 	}
 	sc = scanOf("문제1")

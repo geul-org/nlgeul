@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=sequence
-//ff:what TestReadUnit — a unit's contests as lines (contestLines: a line for each branch with its verdict and preference); with a trace the judgments first; the full stop that closes the unit as a last line; a unit of signs only comes back as the contests of its signs (...[줄임표]; ->, signs no candidate stands for, as their letters with no name); every candidate the search keeps is printed (아버지가방에들어가신다: a contest of every candidate no graph rejects, more than any fixed number kept before, the whole unit as one new word among them); a unit that begins with a sign of a pair keeps the sign as its stem, once for each way it is read; the signs before and after the letters are branches of their own; the lines of the graphs that judged the head come first with a trace
+//ff:what TestReadUnit — a unit's contests as lines (contestLines: a line for each branch with its verdict and preference); with a trace the judgments first; the full stop that closes the unit as a last line; a unit of signs only comes back as the contests of its signs (...[기호:줄임표]; ->, signs no candidate stands for, as their letters with no name); every candidate the search keeps is printed (아버지가방에들어가신다: a contest of every candidate no graph rejects, more than any fixed number kept before, the whole unit as one new word among them); a unit that begins with a sign of a pair keeps the sign as its stem, once for each way it is read; the signs before and after the letters are branches of their own; the lines of the graphs that judged the head come first with a trace
 package parse
 
 import (
@@ -19,19 +19,19 @@ func TestReadUnit(t *testing.T) {
 		t.Fatal(plain)
 	}
 	traced := lines(ix, unit{text: "아버지가."}, true)
-	if len(traced) < 2 || !strings.HasPrefix(traced[0], "  · ") || !strings.HasPrefix(traced[len(traced)-1], ".[마침표]\t") || traced[len(traced)-2] != plain[len(plain)-1] {
+	if len(traced) < 2 || !strings.HasPrefix(traced[0], "  · ") || !strings.HasPrefix(traced[len(traced)-1], ".[기호:마침표]\t") || traced[len(traced)-2] != plain[len(plain)-1] {
 		t.Fatal(traced)
 	}
-	if got := lines(ix, unit{text: "..."}, false); len(got) != 1 || !strings.HasPrefix(got[0], "...[줄임표]\t") {
+	if got := lines(ix, unit{text: "..."}, false); len(got) != 1 || !strings.HasPrefix(got[0], "...[기호:줄임표]\t") {
 		t.Fatal(got)
 	}
 	if got := lines(ix, unit{text: "->"}, false); len(got) != 1 || !strings.HasPrefix(got[0], "->\t") {
 		t.Fatal("signs with no name", got)
 	}
-	if got := lines(ix, unit{text: "#태그"}, false); len(got) < 3 || got[0] != "#[샵]\t성립 1.00 선호 0.00" || got[1] != "#[태그]\t성립 1.00 선호 0.00" {
+	if got := lines(ix, unit{text: "#태그"}, false); len(got) < 3 || got[0] != "#[기호:샵]\t성립 1.00 선호 0.00" || got[1] != "#[기호:태그]\t성립 1.00 선호 0.00" {
 		t.Fatal("the signs before the letters", got)
 	}
-	if got := lines(ix, unit{text: "뭐?!"}, false); len(got) < 2 || !strings.HasPrefix(got[len(got)-2], "?[물음표]\t") || !strings.HasPrefix(got[len(got)-1], "![느낌표]\t") {
+	if got := lines(ix, unit{text: "뭐?!"}, false); len(got) < 2 || !strings.HasPrefix(got[len(got)-2], "?[기호:물음표]\t") || !strings.HasPrefix(got[len(got)-1], "![기호:느낌표]\t") {
 		t.Fatal("the signs after the letters", got)
 	}
 	if got := lines(ix, unit{text: "(", head: 1, name: pairName, candidates: []pairing{{openName, 1, 1}}, notes: []string{"  · (\t열기:(\t1.00\t통과"}}, true); len(got) != 2 || got[0] != "  · (\t열기:(\t1.00\t통과" || !strings.HasPrefix(got[1], "([열기:1]\t") {

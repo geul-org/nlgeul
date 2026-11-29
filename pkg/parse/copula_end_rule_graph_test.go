@@ -18,16 +18,16 @@ func TestCopulaEndRuleGraph(t *testing.T) {
 		want   bool
 	}{
 		{"at the end", rule.Around{Self: ya}, true},
-		{"before a full stop", rule.Around{Self: ya, After: []rule.Near{sign("마침표")}}, true},
-		{"before a question mark", rule.Around{Self: ya, After: []rule.Near{sign("물음표")}}, true},
-		{"before an exclamation mark", rule.Around{Self: ya, After: []rule.Near{sign("느낌표")}}, false},
-		{"before a comma", rule.Around{Self: ya, After: []rule.Near{sign("쉼표")}}, false},
-		{"before an ellipsis", rule.Around{Self: ya, After: []rule.Near{sign("줄임표")}}, false},
+		{"before a full stop", rule.Around{Self: ya, After: []rule.Near{sign("기호:마침표")}}, true},
+		{"before a question mark", rule.Around{Self: ya, After: []rule.Near{sign("기호:물음표")}}, true},
+		{"before an exclamation mark", rule.Around{Self: ya, After: []rule.Near{sign("기호:느낌표")}}, false},
+		{"before a comma", rule.Around{Self: ya, After: []rule.Near{sign("기호:쉼표")}}, false},
+		{"before an ellipsis", rule.Around{Self: ya, After: []rule.Near{sign("기호:줄임표")}}, false},
 		{"before a closing quotation mark", rule.Around{Self: ya, After: []rule.Near{{Stem: "\"", Kind: "닫기:1"}}}, false},
 		{"before a word", rule.Around{Self: ya, After: []rule.Near{{Stem: "가", Kind: "열쇠:동사", Last: "맺음:자", Pred: true}}}, false},
 		{"before a bare noun", rule.Around{Self: ya, After: []rule.Near{{Stem: "책", Kind: "열쇠:체언"}}}, false},
 		{"the vocative at the end", rule.Around{Self: rule.Near{Stem: "차", Last: "호격:야", Marks: "호격:야"}}, false},
-		{"라고 before a full stop", rule.Around{Self: rule.Near{Stem: "책", Last: "맺음:라고", Marks: "서술격:이+맺음:라고"}, After: []rule.Near{sign("마침표")}}, true},
+		{"라고 before a full stop", rule.Around{Self: rule.Near{Stem: "책", Last: "맺음:라고", Marks: "서술격:이+맺음:라고"}, After: []rule.Near{sign("기호:마침표")}}, true},
 	}
 	g := copulaEndRule().graph
 	for _, c := range cases {

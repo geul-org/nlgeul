@@ -22,7 +22,7 @@ func TestAdverbAloneRuleGraph(t *testing.T) {
 	}{
 		{"at the head before a noun", rule.Around{Self: apart, After: []rule.Near{noun}}, true},
 		{"before a predicate", rule.Around{Self: apart, Before: []rule.Near{{Stem: "학생", Kind: "열쇠:체언", Last: "주격:이"}}, After: []rule.Near{verb}}, true},
-		{"before a comma", rule.Around{Self: apart, After: []rule.Near{{Stem: ",", Kind: "쉼표", Glued: true}}}, true},
+		{"before a comma", rule.Around{Self: apart, After: []rule.Near{{Stem: ",", Kind: "기호:쉼표", Glued: true}}}, true},
 		{"at the end", rule.Around{Self: apart, Before: []rule.Near{verb}}, true},
 		{"a predicate written onto it", rule.Around{Self: apart, After: []rule.Near{{Stem: "가", Kind: "열쇠:동사", Last: "맺음:다", Pred: true, Glued: true}}}, true},
 		{"after a modifying form", rule.Around{Self: apart, Before: []rule.Near{{Stem: "좋", Kind: "열쇠:형용사", Last: "꾸밈:은", Pred: true}}}, false},

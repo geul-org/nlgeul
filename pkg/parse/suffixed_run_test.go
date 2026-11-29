@@ -6,12 +6,12 @@ import "testing"
 
 func TestSuffixedRun(t *testing.T) {
 	named := func(kind, text string) step {
-		return step{word: Eojeol{Parts: []Part{{Text: text, Stem: true, Name: Name{Kind: kind}}}}}
+		return step{word: Eojeol{Parts: []Part{{Text: text, Stem: true, Name: nameOf(kind)}}}}
 	}
-	if !suffixedRun(named("열", "OTS")) {
+	if !suffixedRun(named(runName, "OTS")) {
 		t.Fatal("a run of Latin letters")
 	}
-	if suffixedRun(named("수", "3")) || suffixedRun(named("열쇠", "사업")) {
+	if suffixedRun(named("수", "3")) || suffixedRun(named("열쇠", "사업")) || suffixedRun(named(pathName, "a/b")) || suffixedRun(named(hyphenName, "h-Cat")) {
 		t.Fatal("a stem of another name")
 	}
 }

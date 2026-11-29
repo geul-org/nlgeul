@@ -15,7 +15,7 @@ import (
 // kept as a tail that no stem takes (closingTails), so that only the
 // copula's read of it, with the stem dropped, stands.
 func stemlessAfter(e *entry, prev rune) bool {
-	if slices.Contains(signNames[prev], "가운뎃점") {
+	if slices.Contains(signNames[prev], middleDot) {
 		return true
 	}
 	if unicode.IsDigit(prev) && e.class == classSlot {

@@ -10,7 +10,7 @@ func TestPathCut(t *testing.T) {
 		end, cut int
 	}{
 		{"~/a/b/회의록", pathName, 6, 6}, {"~/a/b/는", pathName, 6, 6}, {"../a/폴더는", pathName, 5, 5},
-		{"~/a/b/회의록", "주소", 6, 0}, {"/좌측", pathName, 1, 0}, {"~/a/b를", pathName, 5, 0}, {"~/a/b/", pathName, 6, 0}, {"~/a/b/회의록", pathName, 0, 0}, {"~/a/b/회의-록", pathName, 6, 0}, {"~/a/b/회의,", pathName, 6, 0},
+		{"~/a/b/회의록", "열:주소", 6, 0}, {"/좌측", pathName, 1, 0}, {"~/a/b를", pathName, 5, 0}, {"~/a/b/", pathName, 6, 0}, {"~/a/b/회의록", pathName, 0, 0}, {"~/a/b/회의-록", pathName, 6, 0}, {"~/a/b/회의,", pathName, 6, 0},
 	}
 	for _, c := range cases {
 		if got := pathCut([]rune(c.in), c.name, c.end); got != c.cut {

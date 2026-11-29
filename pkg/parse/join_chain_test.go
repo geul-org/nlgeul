@@ -6,11 +6,11 @@ import "testing"
 
 func TestJoinChain(t *testing.T) {
 	sc := scanOf("task.py")
-	if a := sc.atoms[0]; a.end != 7 || atomNames(a) != "파일명,도메인" || !sc.inside[4] || !sc.inside[5] || sc.inside[7] {
+	if a := sc.atoms[0]; a.end != 7 || atomNames(a) != "열:파일명,열:도메인" || !sc.inside[4] || !sc.inside[5] || sc.inside[7] {
 		t.Fatal(a, sc.inside)
 	}
 	sc = scanOf(".cache/db")
-	if a := sc.atoms[0]; a.end != 9 || atomNames(a) != "경로" {
+	if a := sc.atoms[0]; a.end != 9 || atomNames(a) != "열:경로" {
 		t.Fatal("a hidden name before a slash", sc.atoms)
 	}
 	sc = scanOf("ab.cd")
@@ -18,27 +18,27 @@ func TestJoinChain(t *testing.T) {
 		t.Fatal(sc.atoms, sc.inside)
 	}
 	sc = scanOf("a.b.com")
-	if a := sc.atoms[0]; a.end != 7 || atomNames(a) != "도메인" {
+	if a := sc.atoms[0]; a.end != 7 || atomNames(a) != "열:도메인" {
 		t.Fatal(sc.atoms)
 	}
 	sc = scanOf("10:30 25:70 1,00 2026.11.10")
-	if a := sc.atoms[0]; a.end != 5 || atomNames(a) != "시각,비율" || !a.num {
+	if a := sc.atoms[0]; a.end != 5 || atomNames(a) != "수:시각,수:비율" || !a.num {
 		t.Fatal(sc.atoms)
 	}
-	if a := sc.atoms[6]; atomNames(a) != "비율" {
+	if a := sc.atoms[6]; atomNames(a) != "수:비율" {
 		t.Fatal(a)
 	}
 	if a := sc.atoms[12]; a.end != 13 || atomNames(a) != numName || sc.atoms[14].end != 16 {
 		t.Fatal(sc.atoms)
 	}
-	if a := sc.atoms[17]; atomNames(a) != "날짜,버전" || !a.num {
+	if a := sc.atoms[17]; atomNames(a) != "수:날짜,열:버전" || !a.num {
 		t.Fatal(a)
 	}
 	sc = scanOf("1.28.은 1.28에")
-	if a := sc.atoms[0]; a.end != 4 || atomNames(a) != "날짜,소수점,버전,시각" || !a.num {
+	if a := sc.atoms[0]; a.end != 4 || atomNames(a) != "수:날짜,수:십진,열:버전,수:시각" || !a.num {
 		t.Fatal("a full stop right after two numbers: a date first", a)
 	}
-	if a := sc.atoms[7]; atomNames(a) != "소수점,버전,날짜,시각" {
+	if a := sc.atoms[7]; atomNames(a) != "수:십진,열:버전,수:날짜,수:시각" {
 		t.Fatal("no full stop after them: the decimal first, the date and the time behind", a)
 	}
 	sc = scanOf("Ⅱ ⅩⅢ ⅡA 제Ⅱ")

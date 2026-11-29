@@ -7,7 +7,7 @@ import "testing"
 func TestTildeAt(t *testing.T) {
 	for _, sign := range []string{"~", "∼", "～", "〜"} {
 		got := scanOf("1월" + sign + "3월").tildeAt(3)
-		if len(got) != 1 || got[0].start != 1 || len(got[0].pieces) != 2 || got[0].pieces[1].text != sign || got[0].pieces[1].names != "범위" {
+		if len(got) != 1 || got[0].start != 1 || len(got[0].pieces) != 2 || got[0].pieces[1].text != sign || got[0].pieces[1].names != "수:범위" {
 			t.Fatal(sign, got)
 		}
 	}

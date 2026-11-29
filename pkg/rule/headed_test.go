@@ -30,12 +30,14 @@ func TestHeaded(t *testing.T) {
 		{"after a noun", ctxOf(Near{Stem: "인구", Kind: "열쇠:체언"}), false, -1, "열쇠:체언"},
 		{"after a new word", ctxOf(Near{Stem: "ᄒᆞᆫ"}), false, -1, ""},
 		{"after a closing sign", ctxOf(Near{Stem: "”", Kind: "닫기:1"}), false, -1, "닫기:1"},
-		{"after a comma", ctxOf(Near{Last: "쉼표", Marks: "쉼표"}), false, -1, ""},
+		{"after a name listed whole", ctxOf(Near{Stem: "ab", Kind: "열:영숫자"}), false, 1, "열:영숫자"},
+		{"after another name of that kind", ctxOf(Near{Stem: "a/b", Kind: "열:경로"}), false, -1, "열:경로"},
+		{"after a comma", ctxOf(Near{Last: "기호:쉼표", Marks: "기호:쉼표"}), false, -1, ""},
 		{"not, at the head", ctxOf(), true, -1, ""},
 		{"not, after a noun", ctxOf(Near{Stem: "인구", Kind: "열쇠:체언"}), true, 1, "열쇠:체언"},
 	}
 	for _, c := range cases {
-		specs := toulmin.Specs{&List{Name: "opening", Of: ListPrevKind, Items: []string{"열기"}}}
+		specs := toulmin.Specs{&List{Name: "opening", Of: ListPrevKind, Items: []string{"열기", "열:영숫자"}}}
 		if c.not {
 			specs = append(specs, &Not{})
 		}

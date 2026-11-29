@@ -12,14 +12,14 @@ func TestAddNumbersStopped(t *testing.T) {
 	for _, c := range []struct{ text, nums string }{{"1.28.은", "1.28"}, {"8.3.부터", "8.3"}, {"1961.12.이전", "1961.12"}} {
 		seg, _ := r.Stream(c.text).Next()
 		got := seg.Nodes[0].Contest.Branches
-		if !strings.HasPrefix(got[0].String(), c.nums+"[날짜]+.[마침표]") || !strings.HasPrefix(got[1].String(), c.nums+"[소수점]+.[마침표]") {
+		if !strings.HasPrefix(got[0].String(), c.nums+"[수:날짜]+.[기호:마침표]") || !strings.HasPrefix(got[1].String(), c.nums+"[수:십진]+.[기호:마침표]") {
 			t.Errorf("%s: date first, decimal right behind: %q", c.text, got)
 		}
 	}
 	for _, c := range []struct{ text, nums string }{{"1.28에서", "1.28"}, {"2.5.", "2.5"}} {
 		seg, _ := r.Stream(c.text).Next()
 		got := seg.Nodes[0].Contest.Branches
-		if !strings.HasPrefix(got[0].String(), c.nums+"[소수점]") || !strings.Contains(streamText(r, c.text), c.nums+"[날짜]") {
+		if !strings.HasPrefix(got[0].String(), c.nums+"[수:십진]") || !strings.Contains(streamText(r, c.text), c.nums+"[수:날짜]") {
 			t.Errorf("%s: decimal first, the date a candidate: %q", c.text, got)
 		}
 	}

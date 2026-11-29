@@ -10,21 +10,25 @@ import (
 // own (signGraph). A sign with no candidate that stands, and a sign that
 // is not in the table, is sent up as its letters with no name: no
 // letter of a sentence is dropped.
-var signNames = data.Must(loadSigns(data.Must(data.Rows("signs", 2))))
-var signOrderNamed = data.Must(data.Runes("signs", 2))
+var signNames = data.Must(loadSigns(data.Must(data.Rows("signs", 3))))
+var signOrderNamed = data.Must(data.Runes("signs", 3))
+
+// noForm is written in the second column of a name in the table of
+// signs when the table does not give it: the code makes it (headingName).
+const noForm = "-"
 
 // roleNames are the candidates of a sign by what it does for the words
 // after it (a heading, a topic, the name of what is meant) and not as
 // the sign itself. When only such candidates stand, the sign's letters
-// with no name are sent up beside them. headingName is printed with
-// the number of the signs in a row and no colon (## is 제목2).
-var roleNames = []string{headingName, "태그", "명칭"}
+// with no name are sent up beside them. headingName is the kind of a
+// heading, printed with the number of the signs in a row after a colon
+// (## is 제목:2).
+var roleNames = []string{headingName, "기호:태그", "기호:명칭"}
 
 const headingName = "제목"
 
-// bareSignName is the name of a sign that is told only to be a sign,
-// with no name of its own (the backslash: \[기호]).
-const bareSignName = "기호"
+// bareSignName is the name of the backslash (\[기호:역빗금]).
+const bareSignName = "기호:역빗금"
 
 // arrowSigns stand right next to < or > in a run that is no bracket
 // (->, =>, <=, >=).
@@ -73,8 +77,9 @@ const (
 const plainDashes = "-─"
 
 // minusName is the candidate of one hyphen alone as the minus of a sum
-// (가 - 나), printed as the minus between two numbers is (10-20[빼기]).
-const minusName = "빼기"
+// (가 - 나), printed as the minus between two numbers is
+// (10-20[기호:빼기]).
+const minusName = "기호:빼기"
 
 // textMarks are the punctuation marks of a sentence that may stand
 // right next to a dash (다---. and ─.” and (密告狀)——?): the marks that

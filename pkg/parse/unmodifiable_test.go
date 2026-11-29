@@ -12,9 +12,9 @@ func TestUnmodifiable(t *testing.T) {
 	adn := br(Part{Text: "가", Name: Name{Kind: "열쇠", Form: "동사"}, Stem: true}, Part{Text: "ㄴ", Name: Name{Kind: "꾸밈", Form: "ㄴ"}})
 	noun := br(Part{Text: "채", Name: Name{Kind: "열쇠", Form: "체언"}, Stem: true})
 	fresh := br(Part{Text: "역시", Stem: true})
-	stop := br(Part{Text: ".", Name: Name{Kind: "마침표"}})
-	ask := br(Part{Text: "?", Name: Name{Kind: "물음표"}})
-	comma := br(Part{Text: ",", Name: Name{Kind: "쉼표"}})
+	stop := br(Part{Text: ".", Name: Name{"기호", "마침표"}})
+	ask := br(Part{Text: "?", Name: Name{"기호", "물음표"}})
+	comma := br(Part{Text: ",", Name: Name{"기호", "쉼표"}})
 	for _, c := range []struct {
 		name string
 		n    Node

@@ -9,7 +9,7 @@ import (
 )
 
 func TestQuotedSentence(t *testing.T) {
-	l := &List{Name: "stops", Of: ListPrevLast, Items: []string{"마침표", "물음표"}}
+	l := &List{Name: "stops", Of: ListPrevLast, Items: []string{"기호:마침표", "기호:물음표"}}
 	shut := Near{Kind: "닫기:1", Last: "닫기:1"}
 	ctxOf := func(before ...Near) toulmin.Context {
 		ctx := toulmin.NewContext()
@@ -26,10 +26,10 @@ func TestQuotedSentence(t *testing.T) {
 		fact any
 	}{
 		{"closing", ctxOf(shut, closing), false, 1, "맺음:ㄴ다"},
-		{"stop between", ctxOf(shut, Near{Last: "물음표"}, closing), false, 1, "맺음:ㄴ다"},
+		{"stop between", ctxOf(shut, Near{Last: "기호:물음표"}, closing), false, 1, "맺음:ㄴ다"},
 		{"noun", ctxOf(shut, noun), false, -1, ""},
 		{"no mark before", ctxOf(closing, closing), false, -1, nil},
-		{"stop alone", ctxOf(shut, Near{Last: "마침표"}), false, -1, ""},
+		{"stop alone", ctxOf(shut, Near{Last: "기호:마침표"}), false, -1, ""},
 		{"no word before the mark", ctxOf(shut), false, -1, ""},
 		{"no word", ctxOf(), false, -1, nil},
 		{"no candidate", toulmin.NewContext(), false, -1, nil},

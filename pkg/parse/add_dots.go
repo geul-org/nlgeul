@@ -20,10 +20,10 @@ func (ix *index) addDots() {
 		ix.stops = append(ix.stops, &entry{name: name, g: g})
 		ix.graphs, ix.edges = ix.graphs+1, ix.edges+edges
 	}
-	ns := toulmin.NewGraph("마침표")
-	nc := ns.Rule(rule.PieceRead).With(&rule.Claim{Name: "마침표", Concludes: "기호"})
+	ns := toulmin.NewGraph(stopName)
+	nc := ns.Rule(rule.PieceRead).With(&rule.Claim{Name: stopName, Concludes: "기호"})
 	except(ns, rule.PieceIs, whyNoNumber, fact(rule.PieceNum), not).Attacks(nc)
-	ix.numStop = &entry{name: "마침표", form: ".", g: ns}
+	ix.numStop = &entry{name: stopName, form: ".", g: ns}
 	ix.graphs, ix.edges = ix.graphs+1, ix.edges+1
 	ix.links = map[rune][]*entry{}
 	for _, sign := range linkOrder {

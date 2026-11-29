@@ -10,7 +10,7 @@ import (
 func TestPrepare(t *testing.T) {
 	sc := scanOf("v1.2.3이고 L2는")
 	sc.prepare()
-	if len(sc.atoms) != 2 || !reflect.DeepEqual(sc.atoms[0].names, []string{"버전"}) || sc.atoms[0].end != 6 || sc.atoms[9].end != 11 {
+	if len(sc.atoms) != 2 || !reflect.DeepEqual(sc.atoms[0].names, []string{"열:버전"}) || sc.atoms[0].end != 6 || sc.atoms[9].end != 11 {
 		t.Fatal(sc.atoms)
 	}
 	sc = scanOf("제3조제1항")

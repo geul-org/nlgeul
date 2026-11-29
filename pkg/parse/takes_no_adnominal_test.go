@@ -25,7 +25,7 @@ func TestTakesNoAdnominal(t *testing.T) {
 		{rule.Near{Stem: "책", Kind: "열쇠:체언"}, false},
 		{rule.Near{Stem: "새", Kind: "열쇠:관형사"}, false},
 		{rule.Near{Stem: "쇼"}, false},
-		{rule.Near{Last: "마침표"}, false},
+		{rule.Near{Last: "기호:마침표"}, false},
 	} {
 		if got := takesNoAdnominal(c.near); got != c.want {
 			t.Errorf("%+v: %v", c.near, got)

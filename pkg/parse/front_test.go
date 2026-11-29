@@ -9,10 +9,10 @@ import (
 
 func TestFront(t *testing.T) {
 	sc := scanOf("-3 $40 3 =3 a-3 가-3")
-	if at, names := sc.front(1, []string{numName}); at != 0 || strings.Join(names, ",") != "부호,수" {
+	if at, names := sc.front(1, []string{numName}); at != 0 || strings.Join(names, ",") != "부호:음,수" {
 		t.Fatal(at, names)
 	}
-	if at, names := sc.front(4, []string{numName}); at != 3 || strings.Join(names, ",") != "돈,수" {
+	if at, names := sc.front(4, []string{numName}); at != 3 || strings.Join(names, ",") != "돈:달러,수" {
 		t.Fatal(at, names)
 	}
 	if at, _ := sc.front(0, []string{numName}); at != 0 {

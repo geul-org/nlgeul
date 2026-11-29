@@ -9,7 +9,7 @@ func TestRomanNumerals(t *testing.T) {
 	if len(got) != 1 || got[0].text != "XIV" || got[0].name != romanNumName || got[0].pref >= 0 {
 		t.Fatal(got)
 	}
-	if got = scanOf("제II장").romanNumerals(3); len(got) != 2 || got[0].text != "제II" || got[0].name != "차례" || got[1].text != "제II" || got[1].name != romanNumName {
+	if got = scanOf("제II장").romanNumerals(3); len(got) != 2 || got[0].text != "제II" || got[0].name != "차례:십진" || got[1].text != "제II" || got[1].name != romanNumName {
 		t.Fatal(got)
 	}
 	if got = scanOf("곰제II장").romanNumerals(4); len(got) != 1 || got[0].text != "II" {

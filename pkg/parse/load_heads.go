@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what loadHeads — the signs at the front of a number read from their table: a sign and its kind a line, named with the kind and the sign (부호:-); a sign written on two lines is an error
+//ff:what loadHeads — the signs at the front of a number read from their table: a sign, its kind and what it is in that kind a line, the graph named with the kind and the sign (부호:-; headNames gives what it is printed as); a sign written on two lines is an error
 package parse
 
 import "github.com/geul-org/nlgeul/pkg/data"

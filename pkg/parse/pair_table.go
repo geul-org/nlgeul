@@ -69,7 +69,7 @@ const (
 	openName = "열기"
 	shutName = "닫기"
 	pairName = "묶음"
-	codeName = "코드"
+	codeName = "열:코드"
 )
 
 // midName is what a sign between letters of a unit is called while the

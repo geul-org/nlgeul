@@ -9,7 +9,7 @@ import (
 
 func TestWholeAtom(t *testing.T) {
 	sc := scanOf("~/a/b를")
-	if a := sc.atoms[0]; a.end != 5 || !reflect.DeepEqual(a.names, []string{"경로"}) || !sc.inside[3] || sc.inside[5] {
+	if a := sc.atoms[0]; a.end != 5 || !reflect.DeepEqual(a.names, []string{"열:경로"}) || !sc.inside[3] || sc.inside[5] {
 		t.Fatal(sc.atoms, sc.inside)
 	}
 	if end := scanOf("고양이").wholeAtom(); end != 0 {

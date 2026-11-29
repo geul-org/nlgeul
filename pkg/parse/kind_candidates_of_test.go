@@ -8,8 +8,8 @@ import (
 )
 
 func TestKindCandidatesOf(t *testing.T) {
-	got := kindCandidatesOf([]markCandidate{{"파일명", 1}, {"도메인", 0.5}})
-	want := []kindCandidate{{0, "파일명", 1}, {0, "도메인", 0.5}}
+	got := kindCandidatesOf([]markCandidate{{"열:파일명", 1}, {"열:도메인", 0.5}})
+	want := []kindCandidate{{0, "열:파일명", 1}, {0, "열:도메인", 0.5}}
 	if !reflect.DeepEqual(got, want) {
 		t.Fatal(got)
 	}

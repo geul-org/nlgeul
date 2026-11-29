@@ -5,13 +5,13 @@ package parse
 import "testing"
 
 func TestBareName(t *testing.T) {
-	if got := bareName("가운뎃점", '·'); got != "가운뎃점" {
+	if got := bareName(middleDot, '·'); got != middleDot {
 		t.Fatal(got)
 	}
 	if got := bareName("", '='); got != "기호:같음" {
 		t.Fatal(got)
 	}
-	if got := bareName("빗금", '='); got != "빗금" {
+	if got := bareName("기호:빗금", '='); got != "기호:빗금" {
 		t.Fatal(got)
 	}
 	if got := bareName("", '가'); got != "" {

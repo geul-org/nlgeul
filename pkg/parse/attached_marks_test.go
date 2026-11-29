@@ -19,7 +19,7 @@ func TestAttachedMarks(t *testing.T) {
 		{rule.Near{Last: "맺음:다", Marks: "맺음:다"}, true},
 		{rule.Near{Stem: "을", Kind: "열쇠:체언"}, false},
 		{rule.Near{Stem: "을", Last: "주격:이", Marks: "주격:이"}, false},
-		{rule.Near{Last: "마침표", Marks: "마침표"}, false},
+		{rule.Near{Last: "기호:마침표", Marks: "기호:마침표"}, false},
 		{rule.Near{}, false},
 	} {
 		if got := attachedMarks(c.near); got != c.want {

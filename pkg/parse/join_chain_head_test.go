@@ -6,11 +6,11 @@ import "testing"
 
 func TestJoinChainHead(t *testing.T) {
 	sc := scanOf(".cache/db")
-	if a := sc.atoms[0]; a.end != 9 || atomNames(a) != "경로" || !sc.inside[1] || !sc.inside[7] {
+	if a := sc.atoms[0]; a.end != 9 || atomNames(a) != "열:경로" || !sc.inside[1] || !sc.inside[7] {
 		t.Fatal(sc.atoms, sc.inside)
 	}
 	sc = scanOf("$HOME/bin을")
-	if a := sc.atoms[0]; a.end != 9 || atomNames(a) != "경로" || sc.inside[9] {
+	if a := sc.atoms[0]; a.end != 9 || atomNames(a) != "열:경로" || sc.inside[9] {
 		t.Fatal(sc.atoms, sc.inside)
 	}
 	sc = scanOf(".config.json")

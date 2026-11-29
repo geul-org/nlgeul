@@ -12,11 +12,11 @@ func TestSuffixedNumber(t *testing.T) {
 	sc := &scan{ix: ix, s: []rune("3사 3a사 3률 4용")}
 	sc.prepare()
 	named := func(kind string) step {
-		return step{word: Eojeol{Parts: []Part{{Text: "3", Stem: true, Name: Name{Kind: kind}}}}}
+		return step{word: Eojeol{Parts: []Part{{Text: "3", Stem: true, Name: nameOf(kind)}}}}
 	}
 	sa := []piece{{text: "사", names: "접미:사"}}
 	ryul := []piece{{text: "률", names: "접미:률"}}
-	if !sc.suffixedNumber(tail{start: 1, pieces: sa}, named("수")) || !sc.suffixedNumber(tail{start: 1, pieces: sa}, named("차례")) {
+	if !sc.suffixedNumber(tail{start: 1, pieces: sa}, named("수")) || !sc.suffixedNumber(tail{start: 1, pieces: sa}, named(orderNumName)) || !sc.suffixedNumber(tail{start: 1, pieces: sa}, named(decimalName)) {
 		t.Fatal("a number and 사 right after it")
 	}
 	yong := []piece{{text: "용", names: "접미:용"}}

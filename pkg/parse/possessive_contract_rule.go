@@ -52,7 +52,7 @@ func possessiveContractRule() sentenceRule {
 	glued.Attacks(claim)
 	except(g, rule.Listed, whyOpenBefore, listed("여는 기호", rule.ListPrevKind, []string{openName})).Attacks(glued)
 	except(g, rule.AroundIs, whyAfterNominal, &rule.Bits{Of: "around", Mask: rule.AroundAfterNominal}).Attacks(claim)
-	number := except(g, rule.Listed, whyNumberNext, listed("수", rule.ListNextKind, numberKinds))
+	number := except(g, rule.Listed, whyNumberNext, listed("수", rule.ListNextName, numberNextNames))
 	number.Attacks(claim)
 	except(g, rule.Listed, whyNotOrdinal, listed("차례의 제", rule.ListSelfText, genitiveOrdinals), not).Attacks(number)
 	shaped := except(g, rule.Listed, whyNumberNext, listed("모양이 수인 글자", rule.ListNextName, shapeNumberNames))

@@ -40,15 +40,15 @@ func TestCuts(t *testing.T) {
 		}
 	}
 	traced := newCutter(ix, "곰+돌", true)
-	if got, notes := traced.cuts(1); !got || len(notes) != 2 || notes[0] != "  · +\t더하기\t1.00\t통과" || notes[1] != "  · +\t연결\t1.00\t통과" {
+	if got, notes := traced.cuts(1); !got || len(notes) != 2 || notes[0] != "  · +\t기호:더하기\t1.00\t통과" || notes[1] != "  · +\t기호:연결\t1.00\t통과" {
 		t.Fatal("the trace", got, notes)
 	}
 	barred := newCutter(ix, "가++나", true)
-	if _, notes := barred.cuts(1); len(notes) != 2 || notes[0] != "  · +\t더하기\t-1.00\t기각: 같은 기호가 이어진다, 다른 기호와 맞닿아 있다" {
+	if _, notes := barred.cuts(1); len(notes) != 2 || notes[0] != "  · +\t기호:더하기\t-1.00\t기각: 같은 기호가 이어진다, 다른 기호와 맞닿아 있다" {
 		t.Fatal("a run is judged and falls", notes)
 	}
 	next := newCutter(ix, "b+=7", true)
-	if _, notes := next.cuts(1); len(notes) != 2 || notes[0] != "  · +\t더하기\t-1.00\t기각: 다른 기호와 맞닿아 있다" {
+	if _, notes := next.cuts(1); len(notes) != 2 || notes[0] != "  · +\t기호:더하기\t-1.00\t기각: 다른 기호와 맞닿아 있다" {
 		t.Fatal("next to another sign", notes)
 	}
 }

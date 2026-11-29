@@ -31,7 +31,7 @@ func TestGluedShortRuleGraph(t *testing.T) {
 		{"nothing before", rule.Around{Self: self}, false},
 		{"a nominal written onto it", rule.Around{Self: self, Before: []rule.Near{noun}, After: []rule.Near{{Stem: "신탁", Kind: "열쇠:체언", Glued: true, Modifiable: true}}}, false},
 		{"a nominal after a space", rule.Around{Self: self, Before: []rule.Near{noun}, After: []rule.Near{{Stem: "신탁", Kind: "열쇠:체언", Modifiable: true}}}, true},
-		{"a sign written onto it", rule.Around{Self: self, Before: []rule.Near{noun}, After: []rule.Near{{Stem: ",", Kind: "쉼표", Glued: true}}}, true},
+		{"a sign written onto it", rule.Around{Self: self, Before: []rule.Near{noun}, After: []rule.Near{{Stem: ",", Kind: "기호:쉼표", Glued: true}}}, true},
 		{"a predicate written onto it", rule.Around{Self: self, Before: []rule.Near{noun}, After: []rule.Near{{Stem: "하", Kind: "열쇠:동사", Last: "맺음:다", Pred: true, Glued: true}}}, true},
 	} {
 		ctx := toulmin.NewContext()

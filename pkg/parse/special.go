@@ -6,7 +6,7 @@ import "strings"
 
 // pathName is what a path is called: one that special knows, and two
 // runs that a slash joins into a name (nameSigns).
-const pathName = "경로"
+const pathName = "열:경로"
 
 // pathTailName and pathWeakName name the graphs of the two readings of
 // a path that the letters alone do not settle (addPaths): both are
@@ -22,13 +22,13 @@ func special(s []rune) (string, int) {
 	case end == 0:
 		return "", 0
 	case strings.HasPrefix(text, "http://") || strings.HasPrefix(text, "https://"):
-		return "주소", end
+		return "열:주소", end
 	case isMail(s[:end]):
-		return "전자우편", end
+		return "열:전자우편", end
 	case isPath(s[:end]):
 		return pathName, joinedEnd(s, end)
 	case optionEnd(s) > 0:
-		return "옵션", optionEnd(s)
+		return "열:옵션", optionEnd(s)
 	}
 	return "", 0
 }

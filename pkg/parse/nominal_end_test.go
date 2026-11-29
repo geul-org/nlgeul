@@ -8,7 +8,7 @@ func TestNominalEnd(t *testing.T) {
 	noun := Part{Text: "패소", Name: Name{Kind: "열쇠", Form: "체언"}, Stem: true}
 	bound := Part{Text: "수", Name: Name{Kind: "의존명사", Form: "수"}, Stem: true}
 	number := Part{Text: "3", Name: Name{Kind: "수"}, Stem: true}
-	order := Part{Text: "제1", Name: Name{Kind: "차례"}, Stem: true}
+	order := Part{Text: "제1", Name: Name{"차례", "십진"}, Stem: true}
 	fresh := Part{Text: "미드필더", Stem: true}
 	unit := Part{Text: "차", Name: Name{Kind: "단위", Form: "차"}}
 	particle := Part{Text: "의", Name: Name{Kind: "관형격", Form: "의"}}

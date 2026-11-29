@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=sequence
-//ff:what rangeAt — whether the sign at place q is the range sign written right after a number and its unit and right before a digit (the tilde of 1월~3월: tildeAt reads it as a piece of the number's word, 범위): it is not read as a word of its own there
+//ff:what rangeAt — whether the sign at place q is the range sign written right after a number and its unit and right before a digit (the tilde of 1월~3월: tildeAt reads it as a piece of the number's word, 수:범위): it is not read as a word of its own there
 package parse
 
 import (

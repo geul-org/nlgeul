@@ -10,7 +10,7 @@ func TestExpandMid(t *testing.T) {
 	in := []Contest{{Text: "가·나", Branches: []Branch{br}}}
 	got := sc.expandMid(in)
 	n := got[0].Branches[0].Words[0].Parts[0].Name
-	if len(got) != 1 || len(got[0].Branches) != 1 || n.Kind != "가운뎃점" || got[0].Branches[0].Pref != -3 {
+	if len(got) != 1 || len(got[0].Branches) != 1 || n != nameOf(middleDot) || got[0].Branches[0].Pref != -3 {
 		t.Fatal(got)
 	}
 	if in[0].Branches[0].Words[0].Parts[0].Name.Kind != midName {

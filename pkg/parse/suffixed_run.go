@@ -3,5 +3,5 @@
 package parse
 
 func suffixedRun(e step) bool {
-	return e.word.Parts[0].Name.Kind == labelOf(runName)
+	return e.word.Parts[0].Name == nameOf(runName)
 }

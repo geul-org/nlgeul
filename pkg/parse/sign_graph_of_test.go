@@ -15,7 +15,7 @@ func TestSignGraphOf(t *testing.T) {
 		edges int
 		stand bool
 	}{'―': {0, true}, '—': {0, true}, '─': {2, false}, '-': {7, false}} {
-		g, edges := signGraphOf(sign, "줄표")
+		g, edges := signGraphOf(sign, "기호:줄표")
 		ctx := toulmin.NewContext()
 		ctx.Set(rule.KeyMark, m)
 		v, _ := evaluate(g, ctx, false)
@@ -23,7 +23,7 @@ func TestSignGraphOf(t *testing.T) {
 			t.Errorf("%c: %d edges, verdict %.2f, want %d edges, stands %v", sign, edges, v, want.edges, want.stand)
 		}
 	}
-	if _, edges := signGraphOf(',', "쉼표"); edges != 1 {
+	if _, edges := signGraphOf(',', "기호:쉼표"); edges != 1 {
 		t.Fatal("a sign that is no plain dash has the graph of its name", edges)
 	}
 }

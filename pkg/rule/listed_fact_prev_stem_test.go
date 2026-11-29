@@ -15,7 +15,7 @@ func TestListedFactPrevStem(t *testing.T) {
 	}{
 		{[]Near{{Stem: "관하", Kind: "열쇠:동사", Last: "맺음:여"}, {Stem: "점", Kind: "열쇠:체언"}}, "관하"},
 		{[]Near{{Stem: "먹", Kind: "열쇠:동사"}}, "먹"},
-		{[]Near{{Last: "쉼표"}, {Stem: "관하"}}, ""},
+		{[]Near{{Last: "기호:쉼표"}, {Stem: "관하"}}, ""},
 		{nil, ""},
 	} {
 		ctx := toulmin.NewContext()

@@ -24,7 +24,7 @@ func TestLinkBeforeNegRuleGraph(t *testing.T) {
 		{"before 말다", rule.Around{Self: self, After: verb("말")}, true},
 		{"before another verb", rule.Around{Self: self, After: verb("먹")}, false},
 		{"before a noun", rule.Around{Self: self, After: []rule.Near{{Stem: "책", Kind: "열쇠:체언"}}}, false},
-		{"before a sign", rule.Around{Self: self, After: []rule.Near{{Kind: "", Last: "마침표"}}}, false},
+		{"before a sign", rule.Around{Self: self, After: []rule.Near{{Kind: "", Last: "기호:마침표"}}}, false},
 		{"at the end", rule.Around{Self: self}, false},
 	} {
 		if got := graphHolds(t, r, c.around); got != c.want {

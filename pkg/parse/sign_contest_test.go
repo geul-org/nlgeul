@@ -9,25 +9,25 @@ import (
 )
 
 func TestSignContest(t *testing.T) {
-	sc := scanOf("태그")
+	sc := scanOf("기호:태그")
 	cases := []struct {
 		text string
 		m    rule.Mark
 		end  int
 		want string
 	}{
-		{"?", rule.Mark{Run: 1}, 4, `"물음표"/stem=false/depth=0/end=4`},
-		{"#", rule.Mark{Run: 1, Facts: rule.MarkLeads}, 2, `"샵"/stem=false/depth=0/end=2; "태그"/stem=false/depth=0/end=2`},
-		{"@", rule.Mark{Run: 1, Facts: rule.MarkLeads}, 2, `"골뱅이"/stem=false/depth=0/end=2; "명칭"/stem=false/depth=0/end=2`},
-		{"##", rule.Mark{Run: 2, Facts: rule.MarkHeads | rule.MarkSpaced}, 0, `"제목2"/stem=false/depth=2/end=0; ""/stem=true/depth=0/end=0`},
-		{"#", rule.Mark{Run: 1, Facts: rule.MarkHeads | rule.MarkSpaced | rule.MarkAlone}, 0, `"제목1"/stem=false/depth=1/end=0; "샵"/stem=false/depth=0/end=0`},
+		{"?", rule.Mark{Run: 1}, 4, `"기호:물음표"/stem=false/depth=0/end=4`},
+		{"#", rule.Mark{Run: 1, Facts: rule.MarkLeads}, 2, `"기호:샵"/stem=false/depth=0/end=2; "기호:태그"/stem=false/depth=0/end=2`},
+		{"@", rule.Mark{Run: 1, Facts: rule.MarkLeads}, 2, `"기호:골뱅이"/stem=false/depth=0/end=2; "기호:명칭"/stem=false/depth=0/end=2`},
+		{"##", rule.Mark{Run: 2, Facts: rule.MarkHeads | rule.MarkSpaced}, 0, `"제목:2"/stem=false/depth=2/end=0; ""/stem=true/depth=0/end=0`},
+		{"#", rule.Mark{Run: 1, Facts: rule.MarkHeads | rule.MarkSpaced | rule.MarkAlone}, 0, `"제목:1"/stem=false/depth=1/end=0; "기호:샵"/stem=false/depth=0/end=0`},
 		{"::", rule.Mark{Run: 2, Facts: rule.MarkEnds}, 0, `""/stem=true/depth=0/end=0`},
 		{"가", rule.Mark{Run: 1}, 0, `""/stem=true/depth=0/end=0`},
-		{"-", rule.Mark{Run: 1, Facts: rule.MarkAlone | rule.MarkApart}, 0, `"줄표"/stem=false/depth=0/end=0; "빼기"/stem=false/depth=0/end=0`},
-		{"-", rule.Mark{Run: 1, Facts: rule.MarkAlone | rule.MarkApart | rule.MarkSum}, 0, `"빼기"/stem=false/depth=0/end=0; "줄표"/stem=false/depth=0/end=0`},
+		{"-", rule.Mark{Run: 1, Facts: rule.MarkAlone | rule.MarkApart}, 0, `"기호:줄표"/stem=false/depth=0/end=0; "기호:빼기"/stem=false/depth=0/end=0`},
+		{"-", rule.Mark{Run: 1, Facts: rule.MarkAlone | rule.MarkApart | rule.MarkSum}, 0, `"기호:빼기"/stem=false/depth=0/end=0; "기호:줄표"/stem=false/depth=0/end=0`},
 		{"-", rule.Mark{Run: 1, Facts: rule.MarkAlone | rule.MarkApart | rule.MarkHeads}, 0, `""/stem=true/depth=0/end=0`},
 		{"---", rule.Mark{Run: 3, Facts: rule.MarkAlone | rule.MarkApart | rule.MarkBare}, 0, `""/stem=true/depth=0/end=0`},
-		{"─", rule.Mark{Run: 1, Facts: rule.MarkAlone | rule.MarkApart}, 0, `"줄표"/stem=false/depth=0/end=0`},
+		{"─", rule.Mark{Run: 1, Facts: rule.MarkAlone | rule.MarkApart}, 0, `"기호:줄표"/stem=false/depth=0/end=0`},
 		{"ⓐ", rule.Mark{Run: 1, Facts: rule.MarkAlone}, 0, `"원:로마자"/stem=false/depth=0/end=0`},
 		{"㈎", rule.Mark{Run: 1, Facts: rule.MarkLeads}, 0, `"괄호:한글"/stem=false/depth=0/end=0`},
 		{"㉠㉠", rule.Mark{Run: 2, Facts: rule.MarkAlone}, 0, `"원:한글"/stem=false/depth=0/end=0`},

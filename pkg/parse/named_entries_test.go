@@ -8,7 +8,7 @@ import (
 )
 
 func TestNamedEntries(t *testing.T) {
-	a, b, c := &entry{name: "줄표"}, &entry{}, &entry{name: "빼기"}
+	a, b, c := &entry{name: "기호:줄표"}, &entry{}, &entry{name: minusName}
 	if got := namedEntries([]*entry{a, b, c}); !reflect.DeepEqual(got, []*entry{a, c}) {
 		t.Fatal(got)
 	}

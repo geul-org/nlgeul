@@ -17,10 +17,10 @@ func TestPlainToo(t *testing.T) {
 			t.Error(stem, got)
 		}
 	}
-	if got := plainToo("a/b", []stemCandidate{{kindCandidate{0, "붙임", 1}, "a/b", ""}}); len(got) != 1 {
+	if got := plainToo("a/b", []stemCandidate{{kindCandidate{0, hyphenName, 1}, "a/b", ""}}); len(got) != 1 {
 		t.Fatal(got)
 	}
-	two := []stemCandidate{{kindCandidate{0, pathName, 1}, "a/b.md", ""}, {kindCandidate{0, "파일명", 1}, "a/b.md", ""}}
+	two := []stemCandidate{{kindCandidate{0, pathName, 1}, "a/b.md", ""}, {kindCandidate{0, "열:파일명", 1}, "a/b.md", ""}}
 	if got := plainToo("a/b.md", two); len(got) != 2 {
 		t.Fatal(got)
 	}

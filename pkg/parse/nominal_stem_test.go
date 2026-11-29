@@ -11,7 +11,7 @@ func TestNominalStem(t *testing.T) {
 		{Stem: true, Text: "거", Name: Name{"의존명사", "거"}},
 		{Stem: true, Text: "나", Name: Name{Kind: "대명사"}},
 		{Stem: true, Text: "3", Name: Name{Kind: "수"}},
-		{Stem: true, Text: "3.5", Name: Name{Kind: "소수점"}},
+		{Stem: true, Text: "3.5", Name: Name{"수", "십진"}},
 		{Stem: true, Text: "①", Name: Name{"원", "수"}},
 		{Stem: true, Text: "⑴", Name: Name{"괄호", "수"}},
 		{Stem: true, Text: "n", Name: Name{"특수", "로마자"}},

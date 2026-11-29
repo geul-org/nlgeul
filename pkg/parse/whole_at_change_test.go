@@ -7,7 +7,7 @@ import "testing"
 func TestWholeAtChange(t *testing.T) {
 	order := wordsScan("제1-1", layerCost)
 	got := order.wholeAt(nil, [][]*path{{{verdict: 1}}, nil, nil, nil, nil}, 0, 4, false)
-	if len(got) != 3 || got[0].sig != "제1-1[차례]" || got[1].sig != "제1-1[범위]" || got[2].sig != "제1-1[빼기]" || got[0].verdict != 1 {
+	if len(got) != 3 || got[0].sig != "제1-1[차례:십진]" || got[1].sig != "제1-1[수:범위]" || got[2].sig != "제1-1[기호:빼기]" || got[0].verdict != 1 {
 		t.Fatal("제1-1: the atom's names, and no new word", got)
 	}
 	bare := scanOf("제1-1").wholeAt(nil, [][]*path{{{verdict: 1}}, nil, nil, nil, nil}, 0, 4, false)

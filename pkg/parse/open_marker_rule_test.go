@@ -20,7 +20,7 @@ func TestOpenMarkerRule(t *testing.T) {
 		{rule.Near{Last: "목적격:을", Marks: "목적격:을"}, true},
 		{rule.Near{Last: "맺음:라고", Marks: "맺음:라고", Pred: true}, true},
 		{rule.Near{Stem: "을", Kind: "열쇠:체언"}, false},
-		{rule.Near{Last: "마침표", Marks: "마침표"}, false},
+		{rule.Near{Last: "기호:마침표", Marks: "기호:마침표"}, false},
 		{rule.Near{}, false},
 	} {
 		if got := r.about(c.near); got != c.want {

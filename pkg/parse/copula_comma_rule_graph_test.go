@@ -11,14 +11,14 @@ import (
 
 func TestCopulaCommaRuleGraph(t *testing.T) {
 	na := rule.Near{Stem: "것", Kind: "의존명사:것", Last: "맺음:나", Marks: "서술격:이+맺음:나"}
-	comma := rule.Near{Last: "쉼표", Marks: "쉼표"}
+	comma := rule.Near{Last: "기호:쉼표", Marks: "기호:쉼표"}
 	cases := []struct {
 		name   string
 		around rule.Around
 		want   bool
 	}{
 		{"before a comma", rule.Around{Self: na, After: []rule.Near{comma}}, true},
-		{"before a full stop", rule.Around{Self: na, After: []rule.Near{{Last: "마침표", Marks: "마침표"}}}, false},
+		{"before a full stop", rule.Around{Self: na, After: []rule.Near{{Last: "기호:마침표", Marks: "기호:마침표"}}}, false},
 		{"before a word", rule.Around{Self: na, After: []rule.Near{{Stem: "책", Kind: "열쇠:체언"}}}, false},
 		{"at the end", rule.Around{Self: na}, false},
 		{"the particle 이나", rule.Around{Self: rule.Near{Stem: "것", Last: "보조사:이나", Marks: "보조사:이나"}, After: []rule.Near{comma}}, false},

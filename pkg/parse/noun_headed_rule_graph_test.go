@@ -25,7 +25,7 @@ func TestNounHeadedRuleGraph(t *testing.T) {
 		{"after a closing sign", rule.Around{Self: si, Before: []rule.Near{{Stem: "”", Kind: "닫기:1"}}}, false},
 		{"after a noun before a middle dot", rule.Around{Self: dotted, Before: []rule.Near{{Stem: "인구", Kind: "열쇠:체언"}}, After: []rule.Near{{Last: middleDot, Marks: middleDot}, {Stem: "군", Kind: "열쇠:체언"}}}, true},
 		{"after a noun before a word", rule.Around{Self: dotted, Before: []rule.Near{{Stem: "인구", Kind: "열쇠:체언"}}, After: []rule.Near{{Stem: "군", Kind: "열쇠:체언"}}}, false},
-		{"after a noun before a comma", rule.Around{Self: dotted, Before: []rule.Near{{Stem: "인구", Kind: "열쇠:체언"}}, After: []rule.Near{{Last: "쉼표", Marks: "쉼표"}}}, false},
+		{"after a noun before a comma", rule.Around{Self: dotted, Before: []rule.Near{{Stem: "인구", Kind: "열쇠:체언"}}, After: []rule.Near{{Last: "기호:쉼표", Marks: "기호:쉼표"}}}, false},
 		{"뿐 at the head before 아니다", rule.Around{Self: ppun, After: []rule.Near{{Stem: "아니", Kind: "열쇠:형용사", Last: "맺음:라", Pred: true}}}, false},
 		{"뿐 at the head before another word", rule.Around{Self: ppun, After: []rule.Near{{Stem: "좋", Kind: "열쇠:형용사", Last: "맺음:다", Pred: true}}}, true},
 	} {

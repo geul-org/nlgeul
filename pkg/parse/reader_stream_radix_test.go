@@ -35,9 +35,9 @@ func TestReaderStreamRadix(t *testing.T) {
 		{"10개", false, []string{"\n10[수:십진]+개[단위:개]\t성립 1.00", "\n10[수:2진법]+개[단위:개]\t성립 1.00"}, nil},
 		{"100%", false, []string{"\n100[수:십진]+%[단위:퍼센트]\t", "\n100[수:2진법]+%[단위:퍼센트]\t"}, nil},
 		{"1,000", true, []string{"1,000[수:십진]"}, []string{"2진법"}},
-		{"1.01", false, []string{"\n1.01[소수점]\t", "\n1.01[버전]\t"}, []string{"2진법", "|"}},
-		{"10:10", false, []string{"\n10:10[시각]\t", "\n10:10[비율]\t"}, []string{"2진법", "|"}},
-		{"-11", false, []string{"\n-11[부호]\t", "\n-11[수:십진]\t"}, []string{"2진법", "|"}},
+		{"1.01", false, []string{"\n1.01[수:십진]\t", "\n1.01[열:버전]\t"}, []string{"2진법", "|"}},
+		{"10:10", false, []string{"\n10:10[수:시각]\t", "\n10:10[수:비율]\t"}, []string{"2진법", "|"}},
+		{"-11", false, []string{"\n-11[부호:음]\t", "\n-11[수:십진]\t"}, []string{"2진법", "|"}},
 	}
 	for _, r := range []*Reader{bare, words} {
 		for _, c := range cases {

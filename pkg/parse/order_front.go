@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=sequence
-//ff:what orderFront — the prefix 제 right before a number, when its graph stands: the number then begins at 제 and is named with it too (차례); the letters before 제 count as nothing on its left when they end a number (numberBefore)
+//ff:what orderFront — the prefix 제 right before a number, when its graph stands: the number then begins at 제 and is named with it too (차례:십진); the letters before 제 count as nothing on its left when they end a number (numberBefore)
 package parse
 
 import "github.com/geul-org/nlgeul/pkg/rule"

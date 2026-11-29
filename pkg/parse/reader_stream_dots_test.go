@@ -18,7 +18,7 @@ func TestReaderStreamDots(t *testing.T) {
 		sign  int
 	}{{"밥· 국", []string{"밥", "·", "국"}, 1}, {"밥 ㆍ 국", []string{"밥", "ㆍ", "국"}, 1}, {"ㆍ밥", []string{"ㆍ", "밥"}, 0}, {"밥・", []string{"밥", "・"}, 1}} {
 		got := streamContests(r, c.text)
-		if !reflect.DeepEqual(textsOf(got), c.texts) || kindsOf(got[c.sign])[0] != "가운뎃점:" {
+		if !reflect.DeepEqual(textsOf(got), c.texts) || kindsOf(got[c.sign])[0] != middleDot {
 			t.Errorf("%q: %+v", c.text, got)
 		}
 	}
@@ -30,7 +30,7 @@ func TestReaderStreamDots(t *testing.T) {
 	three := streamContests(r, "곰·솔·별")[0]
 	two := false
 	for _, br := range three.Branches {
-		two = two || len(br.Words) == 5 && br.Words[1].Parts[0].Name.Kind == "가운뎃점" && br.Words[3].Parts[0].Name.Kind == "가운뎃점"
+		two = two || len(br.Words) == 5 && br.Words[1].Parts[0].Name == nameOf(middleDot) && br.Words[3].Parts[0].Name == nameOf(middleDot)
 	}
 	if !two {
 		t.Fatal(three)

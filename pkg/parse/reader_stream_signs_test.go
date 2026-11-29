@@ -73,7 +73,7 @@ func TestReaderStreamSigns(t *testing.T) {
 	if len(heading) != 2 || heading[0].Text != "##" || len(heading[0].Branches) != 2 {
 		t.Fatalf("## 제목2: %+v", heading)
 	}
-	if p := part(heading[0], 0); p.Name != (Name{"제목2", ""}) || p.Depth != 2 {
+	if p := part(heading[0], 0); p.Name != (Name{"제목", "2"}) || p.Depth != 2 {
 		t.Fatalf("heading: %+v", p)
 	}
 	if p := part(heading[0], 1); p.Name != (Name{}) || !p.Stem || p.Depth != 0 {
@@ -81,7 +81,7 @@ func TestReaderStreamSigns(t *testing.T) {
 	}
 
 	ask := streamContests(r, "밥 먹었어?!")
-	if len(ask) != 4 || ask[2].Text != "?" || ask[3].Text != "!" || ask[2].Unit != 1 || ask[3].Unit != 1 || part(ask[2], 0).Name.Kind != "물음표" || part(ask[3], 0).Name.Kind != "느낌표" {
+	if len(ask) != 4 || ask[2].Text != "?" || ask[3].Text != "!" || ask[2].Unit != 1 || ask[3].Unit != 1 || part(ask[2], 0).Name != (Name{"기호", "물음표"}) || part(ask[3], 0).Name != (Name{"기호", "느낌표"}) {
 		t.Fatalf("?!: %+v", ask)
 	}
 }

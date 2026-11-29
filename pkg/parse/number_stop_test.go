@@ -7,7 +7,7 @@ import "testing"
 func TestNumberStop(t *testing.T) {
 	sc := scanOf("31.까지")
 	got := sc.numberStop(3)
-	if len(got) != 1 || got[0].start != 2 || len(got[0].pieces) != 1 || got[0].pieces[0].text != "." || got[0].pieces[0].names != "마침표" || got[0].pieces[0].verdict <= 0 {
+	if len(got) != 1 || got[0].start != 2 || len(got[0].pieces) != 1 || got[0].pieces[0].text != "." || got[0].pieces[0].names != "기호:마침표" || got[0].pieces[0].verdict <= 0 {
 		t.Fatal(got)
 	}
 	for _, c := range []struct {
@@ -27,7 +27,7 @@ func TestNumberStop(t *testing.T) {
 	}
 	var chain bool
 	for _, c := range sc.chains(5, 0, -1) {
-		chain = chain || (c.start == 2 && len(c.pieces) == 2 && c.pieces[0].text == "." && c.pieces[0].names == "마침표" && c.pieces[1].text == "까지")
+		chain = chain || (c.start == 2 && len(c.pieces) == 2 && c.pieces[0].text == "." && c.pieces[0].names == "기호:마침표" && c.pieces[1].text == "까지")
 	}
 	if !chain {
 		t.Fatal("no chain 31+.+까지")

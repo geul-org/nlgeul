@@ -44,7 +44,7 @@ func TestReaderStreamStructure(t *testing.T) {
 	if !reflect.DeepEqual(a[3].Branches[0].Words, drinks) || len(a[3].Branches) != 5 {
 		t.Fatalf("마신다: %+v", a[3].Branches)
 	}
-	dot := []Eojeol{{Parts: []Part{{Text: ".", Name: Name{"마침표", ""}, Stem: false}}, End: 3}}
+	dot := []Eojeol{{Parts: []Part{{Text: ".", Name: Name{"기호", "마침표"}, Stem: false}}, End: 3}}
 	if len(a[4].Branches) != 1 || !reflect.DeepEqual(a[4].Branches[0].Words, dot) {
 		t.Fatalf("closing dot: %+v", a[4].Branches)
 	}
@@ -81,7 +81,7 @@ func TestReaderStreamStructure(t *testing.T) {
 	if d[4].Unit != 3 || !d[4].Glued || !reflect.DeepEqual(d[4].Branches[0].Words, onto) || d[4].Branches[0].Verdict != 1 {
 		t.Fatalf(")을: %+v", d[4])
 	}
-	path := []Eojeol{{Parts: []Part{{Text: "~/a/b", Name: Name{"경로", ""}, Stem: true}, {Text: "를", Name: Name{"목적격", "를"}}}, End: 6}}
+	path := []Eojeol{{Parts: []Part{{Text: "~/a/b", Name: Name{"열", "경로"}, Stem: true}, {Text: "를", Name: Name{"목적격", "를"}}}, End: 6}}
 	if len(d[5].Branches) != 2 || !reflect.DeepEqual(d[5].Branches[0].Words, path) && !reflect.DeepEqual(d[5].Branches[1].Words, path) {
 		t.Fatalf("~/a/b를: %+v", d[5].Branches)
 	}
@@ -97,7 +97,7 @@ func TestReaderStreamStructure(t *testing.T) {
 	}
 
 	g := streamContests(r, "...")
-	signs := []Eojeol{{Parts: []Part{{Text: "...", Name: Name{"줄임표", ""}}}}}
+	signs := []Eojeol{{Parts: []Part{{Text: "...", Name: Name{"기호", "줄임표"}}}}}
 	if len(g) != 1 || g[0].Text != "..." || len(g[0].Branches) != 1 || !reflect.DeepEqual(g[0].Branches[0].Words, signs) || g[0].Plural() {
 		t.Fatalf("signs only: %+v", g)
 	}

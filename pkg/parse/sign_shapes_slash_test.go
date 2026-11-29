@@ -10,7 +10,7 @@ func TestSignShapesSlash(t *testing.T) {
 		text  string
 		ruled bool
 	}{{"1/12", true}, {"1/12", false}, {"3/20", true}, {"3/20", false}} {
-		part, date := c.text+"[나눔]", c.text+"[날짜]"
+		part, date := c.text+"[나눔]", c.text+"[수:날짜]"
 		st := r.Stream(c.text)
 		if !c.ruled {
 			st.rules = nil

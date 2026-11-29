@@ -21,7 +21,7 @@ func TestCompoundFrontRuleGraph(t *testing.T) {
 		{"a noun written apart", rule.Around{Self: self, After: []rule.Near{{Stem: "출자", Kind: "열쇠:체언", Modifiable: true}}}, false},
 		{"a modifying form written onto it", rule.Around{Self: self, After: []rule.Near{{Stem: "하", Kind: "열쇠:동사", Last: "꾸밈:는", Marks: "꾸밈:는", Pred: true, Modifiable: true, Glued: true}}}, false},
 		{"a closing written onto it", rule.Around{Self: self, After: []rule.Near{{Stem: "하", Kind: "열쇠:동사", Last: "맺음:다", Marks: "맺음:다", Pred: true, Glued: true}}}, false},
-		{"a sign written onto it", rule.Around{Self: self, After: []rule.Near{{Stem: ",", Kind: "쉼표", Glued: true}}}, false},
+		{"a sign written onto it", rule.Around{Self: self, After: []rule.Near{{Stem: ",", Kind: "기호:쉼표", Glued: true}}}, false},
 		{"at the end", rule.Around{Self: self}, false},
 	} {
 		if got := graphHolds(t, r, c.around); got != c.want {

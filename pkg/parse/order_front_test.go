@@ -9,13 +9,13 @@ import (
 
 func TestOrderFront(t *testing.T) {
 	num := []string{numName}
-	if at, names := scanOf("제1항").orderFront(1, num); at != 0 || strings.Join(names, ",") != "차례,수" {
+	if at, names := scanOf("제1항").orderFront(1, num); at != 0 || strings.Join(names, ",") != "차례:십진,수" {
 		t.Fatal(at, names)
 	}
 	if at, _ := scanOf("(제3호").orderFront(2, num); at != 1 {
 		t.Fatal("after a sign", at)
 	}
-	if at, names := scanOf("36조제1항").orderFront(4, num); at != 3 || strings.Join(names, ",") != "차례,수" {
+	if at, names := scanOf("36조제1항").orderFront(4, num); at != 3 || strings.Join(names, ",") != "차례:십진,수" {
 		t.Fatal("after a unit", at, names)
 	}
 	if at, _ := scanOf("조의2제3항").orderFront(4, num); at != 3 {

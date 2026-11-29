@@ -204,7 +204,7 @@ const forceRun = 0.25
 // forcePathMarked is the force of the rebuttal "the Hangul after the
 // slash reads as markers alone" against a path read with that Hangul as
 // its name (pathTailName): at 0.5 the verdict is 1/3 and the path with
-// a particle after it (~/a/b/[경로]+에) stays first. forcePathWeak is
+// a particle after it (~/a/b/[열:경로]+에) stays first. forcePathWeak is
 // the force of the rebuttal "no head and one slash" against a path with
 // no head and one slash (pathWeakName).
 const (
@@ -418,7 +418,7 @@ var quotedAdnNames = []string{adnPrefix + "는"}
 // none (nothing follows), a full stop or a question mark (copulaEndRule).
 var (
 	copulaEndNames = []string{"맺음:야", "맺음:라고"}
-	sentenceEnds   = []string{"", "마침표", "물음표"}
+	sentenceEnds   = []string{"", stopName, "기호:물음표"}
 )
 
 // numberKinds are the names of the stem of a number (and of an ordinal
@@ -428,7 +428,14 @@ var (
 // written in (numberNameOf), so each of its names is listed (numberNames;
 // the plain 수 is a number written in other letters); the names 수:2진법
 // and 수:16진법 are not among them.
-var numberKinds = append(slices.Clone(numberNames), "차례")
+var numberKinds = append(slices.Clone(numberNames), orderNumName)
+
+// numberNextNames are the names of the stem of a number or an order, each
+// whole, before which 제 written apart is the prefix of an ordinal
+// (possessiveContractRule): a number of the kind 수 however it is written
+// (but not the numbers a sign joins: joinedForms) and the orders 차례:십진
+// and 차례:한글.
+var numberNextNames = []string{numName, decimalName, bigName, numName + ":" + hanjaForm, romanNumName, englishNumName, numName + ":" + binForm, hexName, orderNumName, orderLetterName}
 
 // copulaNames are the names of the copula 이 written out, contrastNames
 // those of the linking ending 나 after it, and commaNames those of the
@@ -437,7 +444,7 @@ var numberKinds = append(slices.Clone(numberNames), "차례")
 var (
 	copulaNames   = []string{"서술격:이"}
 	contrastNames = []string{"맺음:나"}
-	commaNames    = []string{"쉼표"}
+	commaNames    = []string{"기호:쉼표"}
 )
 
 // forceUnitWord is the force of the rebuttal "the stem begins right

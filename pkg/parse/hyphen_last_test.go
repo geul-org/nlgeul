@@ -9,11 +9,11 @@ import (
 
 func TestHyphenLast(t *testing.T) {
 	cases := []struct{ in, want []string }{
-		{[]string{"붙임", "파일명"}, []string{"파일명", "붙임"}},
-		{[]string{"붙임", "파일명", "도메인"}, []string{"파일명", "도메인", "붙임"}},
-		{[]string{"경로", "붙임", "파일명"}, []string{"경로", "파일명", "붙임"}},
-		{[]string{"파일명", "도메인"}, []string{"파일명", "도메인"}},
-		{[]string{"붙임"}, []string{"붙임"}},
+		{[]string{"열:붙임", "열:파일명"}, []string{"열:파일명", "열:붙임"}},
+		{[]string{"열:붙임", "열:파일명", "열:도메인"}, []string{"열:파일명", "열:도메인", "열:붙임"}},
+		{[]string{"열:경로", "열:붙임", "열:파일명"}, []string{"열:경로", "열:파일명", "열:붙임"}},
+		{[]string{"열:파일명", "열:도메인"}, []string{"열:파일명", "열:도메인"}},
+		{[]string{"열:붙임"}, []string{"열:붙임"}},
 		{nil, nil},
 	}
 	for _, c := range cases {

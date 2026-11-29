@@ -9,17 +9,17 @@ func TestFindMid(t *testing.T) {
 	if len(sc.mid) != 3 || sc.mid[1].candidates[0].Text != "·" || sc.mid[3].candidates[0].Text != "ㆍ" || sc.mid[5].candidates[0].Text != "・" {
 		t.Fatal(sc.mid)
 	}
-	if r := sc.mid[1].candidates; len(r) != 1 || r[0].Name.Kind != "가운뎃점" || r[0].Stem {
+	if r := sc.mid[1].candidates; len(r) != 1 || r[0].Name != nameOf(middleDot) || r[0].Stem {
 		t.Fatal("the candidate", r)
 	}
 	variants := scanOf("가‧나․다•라")
-	if len(variants.mid) != 3 || variants.mid[1].candidates[0].Text != "‧" || variants.mid[3].candidates[0].Text != "․" || variants.mid[5].candidates[0].Text != "•" || variants.mid[5].candidates[0].Name.Kind != "가운뎃점" {
+	if len(variants.mid) != 3 || variants.mid[1].candidates[0].Text != "‧" || variants.mid[3].candidates[0].Text != "․" || variants.mid[5].candidates[0].Text != "•" || variants.mid[5].candidates[0].Name != (Name{"기호", "가운뎃점"}) {
 		t.Fatal("the middle dot variants", variants.mid)
 	}
-	for text, kind := range map[string]string{"여름/가을": "빗금", "여름~가을": "물결표", "서울∼부산": "물결표", "서울～부산": "물결표", "서울〜부산": "물결표", "답이다―누구": "줄표", "답이다—누구": "줄표", "답이다─누구": "줄표"} {
+	for text, kind := range map[string]string{"여름/가을": "기호:빗금", "여름~가을": "기호:물결표", "서울∼부산": "기호:물결표", "서울～부산": "기호:물결표", "서울〜부산": "기호:물결표", "답이다―누구": "기호:줄표", "답이다—누구": "기호:줄표", "답이다─누구": "기호:줄표"} {
 		got := scanOf(text)
 		at := len([]rune(text)) - 3
-		if len(got.mid) != 1 || len(got.mid[at].candidates) != 1 || got.mid[at].candidates[0].Name.Kind != kind {
+		if len(got.mid) != 1 || len(got.mid[at].candidates) != 1 || got.mid[at].candidates[0].Name != nameOf(kind) {
 			t.Errorf("%q: %v, want %s at %d", text, got.mid, kind, at)
 		}
 	}
@@ -31,7 +31,7 @@ func TestFindMid(t *testing.T) {
 			t.Errorf("%q: %v", text, got.mid)
 		}
 	}
-	if run := scanOf("갔다---그리고"); len(run.mid) != 1 || len(run.mid[2].candidates) != 1 || run.mid[2].candidates[0].Text != "---" || run.mid[2].candidates[0].Name.Kind != "줄표" {
+	if run := scanOf("갔다---그리고"); len(run.mid) != 1 || len(run.mid[2].candidates) != 1 || run.mid[2].candidates[0].Text != "---" || run.mid[2].candidates[0].Name != (Name{"기호", "줄표"}) {
 		t.Fatal("a run of two hyphens or more is a dash", run.mid)
 	}
 	for _, text := range []string{"가··나", "·가", "가·", "가나", "가.나"} {
@@ -54,7 +54,7 @@ func TestFindMid(t *testing.T) {
 	if bare := scanOf("값=3").mid[1].candidates; len(bare) != 1 || bare[0].Text != "=" || bare[0].Name != (Name{"기호", "같음"}) || !bare[0].Stem {
 		t.Fatal("a sign with no name of the sign table takes the name of the tables of special letters, a stem still", bare)
 	}
-	if before := scanOf("벌금~300").mid[2].candidates; len(before) != 1 || before[0].Name.Kind != "물결표" {
+	if before := scanOf("벌금~300").mid[2].candidates; len(before) != 1 || before[0].Name != (Name{"기호", "물결표"}) {
 		t.Fatal("a tilde right before a digit", before)
 	}
 	if len(scanOf("값=참").mid) != 1 || len(scanOf("3.~5").mid) != 1 {

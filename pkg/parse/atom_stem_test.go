@@ -6,7 +6,7 @@ import "testing"
 
 func TestAtomStem(t *testing.T) {
 	sc := scanOf("task.py에 L2")
-	if name, v := atomIn(sc, 0, 7); name != "파일명,도메인" || v != 1 {
+	if name, v := atomIn(sc, 0, 7); name != "열:파일명,열:도메인" || v != 1 {
 		t.Fatal(name, v)
 	}
 	if name, v := atomIn(sc, 9, 11); name != runName || v != sc.ix.run {

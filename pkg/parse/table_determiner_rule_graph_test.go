@@ -26,7 +26,7 @@ func TestTableDeterminerRuleGraph(t *testing.T) {
 		{"onto an opening sign", rule.Around{Self: glued, Before: []rule.Near{{Stem: "(", Kind: "열기:1"}}, After: []rule.Near{noun}}, true},
 		{"before an adverb", rule.Around{Self: apart, After: []rule.Near{{Stem: "다시", Kind: "열쇠:부사"}, noun}}, false},
 		{"before a predicate", rule.Around{Self: apart, After: []rule.Near{{Stem: "좋", Kind: "열쇠:형용사", Last: "맺음:다", Pred: true}}}, false},
-		{"before a sign", rule.Around{Self: apart, After: []rule.Near{{Stem: ",", Kind: "쉼표", Glued: true}}}, false},
+		{"before a sign", rule.Around{Self: apart, After: []rule.Near{{Stem: ",", Kind: "기호:쉼표", Glued: true}}}, false},
 		{"at the end", rule.Around{Self: apart}, false},
 		{"onto a word", rule.Around{Self: glued, Before: []rule.Near{{Stem: "학교", Kind: "열쇠:체언", Last: "부사격:에"}}, After: []rule.Near{noun}}, false},
 	} {

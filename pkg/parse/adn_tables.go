@@ -8,7 +8,7 @@ import (
 // no adnominal stands (unmodifiable): the full stop, the question mark
 // and the exclamation mark. A comma, a middle dot and an ellipsis are
 // not here: adnominals are listed with them (경제적, 사회적 요인).
-var stopMarks = []string{"마침표", "물음표", "느낌표"}
+var stopMarks = []string{stopName, "기호:물음표", "기호:느낌표"}
 
 // coordLinks are the names of the linking endings -고 and -며/-으며 that
 // join predicates side by side: a row of adnominals may begin with such

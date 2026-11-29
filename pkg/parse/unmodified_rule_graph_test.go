@@ -15,7 +15,7 @@ func TestUnmodifiedRuleGraph(t *testing.T) {
 	det := rule.Near{Stem: "그", Kind: "관형사:그", Modifiable: true}
 	adn := rule.Near{Stem: "착하", Kind: "열쇠:형용사", Last: "꾸밈:ㄴ", Pred: true, Modifiable: true}
 	adverb := rule.Near{Stem: "및", Kind: "열쇠:부사"}
-	sign := rule.Near{Last: "쉼표", Marks: "쉼표"}
+	sign := rule.Near{Last: "기호:쉼표", Marks: "기호:쉼표"}
 	pred := rule.Near{Stem: "오", Kind: "열쇠:동사", Last: "맺음:다", Pred: true}
 	g := unmodifiedRule().graph
 	for _, c := range []struct {

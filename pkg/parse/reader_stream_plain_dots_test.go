@@ -20,10 +20,10 @@ func TestReaderStreamPlainDots(t *testing.T) {
 	} {
 		seg, _ := r.Stream(c.text).Next()
 		got := streamText(r, c.text)
-		if first := seg.Nodes[0].Contest.Branches[0].String(); !strings.HasPrefix(first, c.nums+"[소수점]") {
+		if first := seg.Nodes[0].Contest.Branches[0].String(); !strings.HasPrefix(first, c.nums+"[수:십진]") {
 			t.Errorf("%s: the decimal stays first: %q", c.text, first)
 		}
-		if strings.Contains(got, "\n"+c.nums+"[날짜]") != c.date || strings.Contains(got, "\n"+c.nums+"[시각]") != c.time {
+		if strings.Contains(got, "\n"+c.nums+"[수:날짜]") != c.date || strings.Contains(got, "\n"+c.nums+"[수:시각]") != c.time {
 			t.Errorf("%s: date %v, time %v\n%s", c.text, c.date, c.time, got)
 		}
 	}

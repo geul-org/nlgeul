@@ -27,7 +27,7 @@ func TestReaderStreamNounSuffixSystem(t *testing.T) {
 		{"요추제1 높다", "", false},
 		{"갑제13 높다", "", false},
 		{"제 생각 높다", "제[열쇠:체언]", false},
-		{"제1조 높다", "제1[차례]+조[단위:조]", false},
+		{"제1조 높다", "제1[차례:십진]+조[단위:조]", false},
 		{"제가 높다", "제[열쇠:체언]+가[주격:가]", false},
 	}
 	for _, c := range cases {

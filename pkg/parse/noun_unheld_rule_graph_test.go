@@ -20,7 +20,7 @@ func TestNounUnheldRuleGraph(t *testing.T) {
 		{"after a particle", before(rule.Near{Stem: "사람", Kind: "열쇠:체언", Last: "부사격:에", Marks: "부사격:에"}), true},
 		{"after a linking closing", before(rule.Near{Stem: "따르", Kind: "열쇠:동사", Last: "맺음:아", Pred: true, Marks: "맺음:아"}), true},
 		{"after an adverb", before(rule.Near{Stem: "또는", Kind: "열쇠:부사"}), true},
-		{"after a comma", before(rule.Near{Stem: "특히", Kind: "열쇠:부사", Last: "쉼표", Marks: "쉼표"}), true},
+		{"after a comma", before(rule.Near{Stem: "특히", Kind: "열쇠:부사", Last: "기호:쉼표", Marks: "기호:쉼표"}), true},
 		{"after a modifying closing", before(rule.Near{Stem: "쓰", Kind: "열쇠:동사", Last: "꾸밈:ㄹ", Pred: true, Marks: "꾸밈:ㄹ"}), false},
 		{"after 의", before(rule.Near{Stem: "사람", Kind: "열쇠:체언", Last: "관형격:의", Marks: "관형격:의"}), false},
 		{"after a determiner", before(rule.Near{Stem: "그", Kind: "관형사:그"}), false},

@@ -17,7 +17,7 @@ func TestLine(t *testing.T) {
 	closing := parse.Part{Text: "다", Hidden: "ㄴ", Name: parse.Name{Kind: "맺음", Form: "ㄴ다"}}
 	modifier := parse.Part{Hidden: "ㄴ", Name: parse.Name{Kind: "꾸밈", Form: "ㄴ"}}
 	adverb := parse.Part{Text: "다", Name: parse.Name{Kind: "열쇠", Form: "부사"}, Stem: true}
-	dot := parse.Part{Text: ".", Name: parse.Name{Kind: "마침표"}}
+	dot := parse.Part{Text: ".", Name: parse.Name{Kind: "기호", Form: "마침표"}}
 	choices := []parse.Contest{
 		{Text: "고양이가", Branches: []parse.Branch{
 			{Words: []parse.Eojeol{{Parts: []parse.Part{noun, subject}, End: 4}}},
@@ -31,13 +31,13 @@ func TestLine(t *testing.T) {
 	}
 
 	got := Line(3, Combination{Number: 1, Score: Score{Verdict: 0.5714, Pref: -17.958}}, choices)
-	want := "3\t성립 0.57 선호 -17.96\t고양이[열쇠:체언]+가[주격:가] | 마시[열쇠:동사]+(ㄴ)[꾸밈:ㄴ] 다[열쇠:부사] | .[마침표]"
+	want := "3\t성립 0.57 선호 -17.96\t고양이[열쇠:체언]+가[주격:가] | 마시[열쇠:동사]+(ㄴ)[꾸밈:ㄴ] 다[열쇠:부사] | .[기호:마침표]"
 	if got != want {
 		t.Fatalf("line\n%q\nwant\n%q", got, want)
 	}
 
 	got = Line(1, Combination{Number: 2, Score: Score{Verdict: 1, Pref: 0}}, choices)
-	want = "1\t성립 1.00 선호 0.00\t고양+이[접미:이]+가[주격:가] | 마시[열쇠:동사]+(ㄴ)다[맺음:ㄴ다] | .[마침표]"
+	want = "1\t성립 1.00 선호 0.00\t고양+이[접미:이]+가[주격:가] | 마시[열쇠:동사]+(ㄴ)다[맺음:ㄴ다] | .[기호:마침표]"
 	if got != want {
 		t.Fatalf("line\n%q\nwant\n%q", got, want)
 	}

@@ -6,11 +6,11 @@ import "testing"
 
 func TestJoinChainHyphen(t *testing.T) {
 	sc := scanOf("geul-goal.md")
-	if a := sc.atoms[0]; a.end != 12 || atomNames(a) != "파일명,붙임" {
+	if a := sc.atoms[0]; a.end != 12 || atomNames(a) != "열:파일명,열:붙임" {
 		t.Fatal(a)
 	}
 	sc = scanOf("h-Cat")
-	if a := sc.atoms[0]; a.end != 5 || atomNames(a) != "붙임" {
+	if a := sc.atoms[0]; a.end != 5 || atomNames(a) != "열:붙임" {
 		t.Fatal(a)
 	}
 }
