@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestUnderClosings — 는 put under a closing's last syllable as ㄴ is one more piece (는) after the closing: after the linking 어서 (먹어선 = 먹+어서+(는)) and 다가 (가다간), after a closing that asks (먹을진 = 먹+을지+(는)), also under a final consonant's closing (갈진 = 가+(ㄹ)지+(는)); nothing at a unit's first letters, under a syllable with no ㄴ, before a Hangul letter (먹어선가), under a syllable that ends none of the closings (먹은), under the bare 어 (먹언), for a pair that is a shortened closing itself (먹진: 진 is 지는), after a closing fused wholly into the stem's syllable (나간 has no 나+(아)+(는)), nor after a closing 는 is not written onto (먹든간: 든가)
+//ff:what TestUnderClosings — 는 put under a closing's last syllable as ㄴ is one more piece (는) after the closing: after the linking 어서 (먹어선 = 먹+어서+(는)) and 다가 (가다간), after a closing that asks (먹을진 = 먹+을지+(는)), also under a final consonant's closing (갈진 = 가+(ㄹ)지+(는)); nothing at a unit's first letters, under a syllable with no ㄴ, before a Hangul letter (먹어선가), under a syllable that ends none of the closings (먹은), under the bare 어 (먹언), for a pair that is a shortened closing itself (먹진: 진 is 지는), after a closing fused wholly into the stem's syllable (나간 has no 나+(아)+(는)), nor after a closing 는 is not written onto (먹으닌: 으니)
 package parse
 
 import (
@@ -37,7 +37,7 @@ func TestUnderClosings(t *testing.T) {
 		{"먹언", 2},
 		{"먹진", 2},
 		{"나간", 2},
-		{"먹든간", 3},
+		{"먹으닌", 3},
 	} {
 		if got := scanOf(c.in).underClosings(c.j); len(got) != 0 {
 			t.Fatalf("%s: %v", c.in, got)

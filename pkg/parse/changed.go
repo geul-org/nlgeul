@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=sequence
-//ff:what changed — the forms a predicate's stem changes into before some tails, each with the kind of change: ㄹ dropped (whatever the irregular types), and by the irregular types the table gives it ㄷ → ㄹ, ㅅ dropped, ㅂ → 우 (돕, 곱 also 오; a stem of three syllables or more that ends in 스럽 also without the 우: 자랑스럽 → 자랑스러, read before the modifying ㄴ), ㅎ dropped (and with 어 fused), 르 → ㄹ르, 러, 우 → ㅡ; and a stem of two syllables or more that ends in 하 without its 하 (clause 40: 원하 → 원, read before 치, 케, 타, 토록, 코자, 컨대), and once more for note 2 when the syllable before 하 ends in a final consonant that sounds [ㄱ], [ㄷ] or [ㅂ] (생각하 → 생각, read before 건대)
+//ff:what changed — the forms a predicate's stem changes into before some tails, each with the kind of change: ㄹ dropped (whatever the irregular types), and by the irregular types the table gives it ㄷ → ㄹ, ㅅ dropped, ㅂ → 우 (돕, 곱 also 오; a stem of three syllables or more that ends in 스럽 also without the 우: 자랑스럽 → 자랑스러, read before the modifying ㄴ), ㅎ dropped (and with 어 fused), 르 → ㄹ르, 러, 우 → ㅡ; a stem that ends in 놓 without its ㅎ (놓 → 노, read before the modifying ㄴ: 논 for 놓은); and a stem of two syllables or more that ends in 하 without its 하 (clause 40: 원하 → 원, read before 치, 케, 타, 토록, 코자, 컨대), and once more for note 2 when the syllable before 하 ends in a final consonant that sounds [ㄱ], [ㄷ] or [ㅂ] (생각하 → 생각, read before 건대)
 package parse
 
 import (
@@ -44,6 +44,9 @@ func changed(key string, irr int) []alt {
 	}
 	if irr&irrU != 0 && jong == 0 && rule.JungOf(last) == jungU {
 		out = append(out, alt{head + string(last+rune((jungEu-jungU)*28)), irrU})
+	}
+	if last == nohEnd {
+		out = append(out, alt{head + string(last-rune(jong)), irrNoh})
 	}
 	if len(r) >= 2 && last == '하' {
 		out = append(out, alt{head, irrHa})

@@ -62,6 +62,21 @@ const (
 // back when a piece is taken out of it (마신 → 마시, 따라 → 따르).
 const restoreName = "줄기:되돌린 끝 음절"
 
+// openStemName names the graph of a predicate's stem of the word table
+// that its unit ends on with no closing after it (a stem alone: 주, or a
+// stem and slots: 되+었): the closing is written in the next unit, or
+// left out as a child says it. soundedName names the graph of a stem's
+// last syllable 지, 찌 or 치 with 어 fused into it written as it sounds
+// (저, 쩌, 처 for 져, 쪄, 쳐: Standard pronunciation, clause 5).
+// apartTailName names the graph of a
+// whole unit read as a predicate's tail written apart from its stem
+// (으니 after 되었: +으+니).
+const (
+	apartTailName = "꼬리:줄기와 띄어 쓴 용언 꼬리"
+	openStemName  = "줄기:맺음 없이 끝난 용언"
+	soundedName   = "줄기:소리대로 적은 끝 음절"
+)
+
 // Kinds of stem, by what may follow them (kindTails). The parts of
 // speech of a word table are folded into these.
 const (
@@ -718,3 +733,20 @@ const forceMisfit = 0.55
 // after it (adverbLoose): the reading stands, behind a nominal of the
 // same letters with the same tail.
 const forceAdverbLoose = 0.25
+
+// forceDropCoda is the force of the rebuttal against a copula stem read
+// as dropped right after a final consonant (codaDropExcept: 불+(이)+야).
+// The dictionary's 이다 has the stem dropped after a vowel only, so
+// after a final consonant the stem mostly stays, as it does before a
+// modifying or a naming closing: the rebuttal is of the same grade as
+// that one (forceDropAdn).
+const forceDropCoda = forceDropAdn
+
+// forceDropLead is the force of the rebuttal against a copula stem read
+// as dropped right after a syllable 이 that begins the unit
+// (leadDropRebuttal: 이+(이)+니). That syllable is far more often the
+// copula's stem itself, said after the unit before (+이+니), so the
+// nominal read is lowered as a dropped stem is where the stem mostly
+// stays (forceDropAdn): at 0.5 its verdict is 1/3, below a new word's,
+// which the stem said after the unit before holds at most (loneOf).
+const forceDropLead = forceDropAdn

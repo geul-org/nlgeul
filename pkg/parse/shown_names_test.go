@@ -14,7 +14,7 @@ func TestShownNames(t *testing.T) {
 	if got := shownNames([]markCandidate{{"자릿수:,", 1}}); !reflect.DeepEqual(got, []markCandidate{{numName, 1}}) {
 		t.Fatal(got)
 	}
-	if got := shownNames([]markCandidate{{"부호:-", 1}, {"돈:$", 1}, {"차례:제", 1}, {"소수점:.", 1}, {"나눔:/", 1}}); !reflect.DeepEqual(got, []markCandidate{{"부호:음", 1}, {"돈:달러", 1}, {orderNumName, 1}, {decimalName, 1}, {"나눔", 1}}) {
+	if got := shownNames([]markCandidate{{"부호:-", 1}, {"돈:$", 1}, {"차례:제", 1}, {"소수점:.", 1}, {fractionKind + ":/", 1}}); !reflect.DeepEqual(got, []markCandidate{{"부호:음", 1}, {"돈:달러", 1}, {orderNumName, 1}, {decimalName, 1}, {fractionKind, 1}}) {
 		t.Fatal(got)
 	}
 	if got := shownNames([]markCandidate{{"버전:.", 0.4}, {"IP:.", 1}, {"버전:/", 0.9}}); !reflect.DeepEqual(got, []markCandidate{{"열:버전", 0.9}, {"열:IP", 1}}) {

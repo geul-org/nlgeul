@@ -1,5 +1,5 @@
 //ff:func feature=parse type=rule control=iteration dimension=1
-//ff:what TestDashGraphStream — end to end, with no word table: a row of hyphens or box-drawing lines written for a dash is 줄표 alone, at a word's edge and between letters (the letters around it are read as words, and the reading that keeps the row in a word stays); one hyphen alone is 줄표 and then 빼기, and 빼기 and then 줄표 between two numbers and inside a bracket; a rule across the page, a table's line, a frame, an arrow, a list's mark, an option, the minus cut between two amounts and one hyphen between letters are not read as a dash
+//ff:what TestDashGraphStream — end to end, with no word table: a row of hyphens or box-drawing lines written for a dash is 줄표 alone, at a word's edge and between letters (the letters around it are read as words, and the reading that keeps the row in a word stays); one hyphen alone is 줄표 and then 빼기, and 빼기 and then 줄표 between two numbers and inside a bracket; a rule across the page, a table's line, a frame, an arrow, a list's mark, an option, the minus cut between two amounts and one hyphen between letters that are not both Hangul are not read as a dash; one hyphen between two Hangul syllables is also read as a dash, beside the readings that keep it in a word
 package parse
 
 import (
@@ -32,12 +32,13 @@ func TestDashGraphStream(t *testing.T) {
 		{"100 - 20", []string{"100[수:십진]", "-[기호:빼기]", "-[기호:줄표]", "20[수:십진]"}},
 		{"3,000원 - 1,000원", []string{"3,000[수:십진]+원[단위:원]", "-[기호:빼기]", "-[기호:줄표]", "1,000[수:십진]+원[단위:원]"}},
 		{"가 × [나 - 다]", []string{"[[열기:1]", "-[기호:빼기]", "-[기호:줄표]", "][닫기:1]"}},
+		{"그는-나는", []string{"그[대명사:그]+는[보조사:는] -[기호:줄표] 나+는[보조사:는]", "그는-나는"}},
 	} {
 		if lines := streamLines(r, c.in); !linesInOrder(lines, c.want) {
 			t.Errorf("%q: %q, want in this order %q", c.in, lines, c.want)
 		}
 	}
-	for _, in := range []string{"---", "제목\n---\n글", "|---|---|", "| 이름 | 값 |\n|---|---|", "-----------", "+-----+-----+", "---- ----", "├────┼──────┤", "┌─┐", "a --> b", "a -> b", "- 항목 하나", "--head 를 준다", "-x 를 준다", "3,000원-1,000원", "가-나", "-고 를 붙인다", "10-20"} {
+	for _, in := range []string{"---", "제목\n---\n글", "|---|---|", "| 이름 | 값 |\n|---|---|", "-----------", "+-----+-----+", "---- ----", "├────┼──────┤", "┌─┐", "a --> b", "a -> b", "- 항목 하나", "--head 를 준다", "-x 를 준다", "3,000원-1,000원", "가-x", "-고 를 붙인다", "10-20"} {
 		named := func(line string) bool {
 			return strings.Contains(line, "[기호:줄표]") || strings.Contains(line, "-["+minusName+"]")
 		}

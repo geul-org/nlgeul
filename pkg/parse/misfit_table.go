@@ -14,12 +14,16 @@ import "github.com/geul-org/nlgeul/pkg/rule"
 // the particle is read against the norm; a particle that attaches
 // anywhere has no pair and no such reading. The pairs are read from the
 // particle table (every row with a condition on the word before it), not
-// listed here.
+// listed here. The suffixes read after a nominal that are such a pair
+// (률 after a final consonant other than ㄴ, 율 after a vowel or ㄴ) are
+// read against the norm the same way (addMisfitSuffixes: 출산률, 보장율).
 var misfitAfter = map[int]int{
 	rule.AfterBatchim: rule.AfterVowel,
 	rule.AfterVowel:   rule.AfterBatchim,
 	rule.AfterHard:    rule.AfterOpen,
 	rule.AfterOpen:    rule.AfterHard,
+	rule.AfterNotN:    rule.AfterOpenN,
+	rule.AfterOpenN:   rule.AfterNotN,
 }
 
 // misfitOwn are the particles of ownParticles that are one form of such

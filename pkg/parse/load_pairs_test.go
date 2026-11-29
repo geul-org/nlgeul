@@ -9,12 +9,12 @@ import (
 )
 
 func TestLoadPairs(t *testing.T) {
-	got, err := loadPairs([]data.Row{rowFor("(", "(", "열기", "-"), rowFor(")", "(", "닫기", "-")})
+	got, err := loadPairs([]data.Row{rowFor("(", "(", "열기", "-", "-"), rowFor(")", "(", "닫기", "-", "-")})
 	if err != nil || len(got) != 2 || !got['('].opens || !got[')'].shuts || got[')'].kind != '(' {
 		t.Fatal(got, err)
 	}
-	_, err = loadPairs([]data.Row{rowFor("(", "(", "열기", "-"), rowFor("(", "(", "열기", "-")})
+	_, err = loadPairs([]data.Row{rowFor("(", "(", "열기", "-", "-"), rowFor("(", "(", "열기", "-", "-")})
 	errHas(t, err, "1번째 칸(꼴)", "앞 줄에 이미 적혀 있다")
-	_, err = loadPairs([]data.Row{rowFor("(", "(", "-", "-")})
+	_, err = loadPairs([]data.Row{rowFor("(", "(", "-", "-", "-")})
 	errHas(t, err, "3번째 칸", "열기와 닫기")
 }

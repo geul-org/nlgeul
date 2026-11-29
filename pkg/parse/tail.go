@@ -18,7 +18,9 @@ import "github.com/geul-org/nlgeul/pkg/rule"
 // wrong form); "" for any other tail. boundTypo tells that a stem of words
 // bound by a slash or a hyphen is read with the words of it that are a
 // wrong way to write another word as the right form (the tail otherwise
-// reads the stem as it stands).
+// reads the stem as it stands). clipped tells that the stem is read
+// from a shortened form of speech that the standard does not take
+// (clippedKinds: 놓 from 논), which its kind's graph is told.
 type tail struct {
 	start     int
 	pieces    []piece
@@ -38,4 +40,5 @@ type tail struct {
 	wrote     string
 	kinds     int
 	boundTypo bool
+	clipped   bool
 }

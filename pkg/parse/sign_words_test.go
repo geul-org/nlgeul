@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=sequence
-//ff:what TestSignWords — a sign between letters is a word of its own after the candidates kept before it, named 기호, with preference 0 and its own verdict 1 (the candidate holds as much as its weakest piece); a run of the sign (——) is one word ending where the run ends, and nothing ends inside it; a place with no such sign adds nothing
+//ff:what TestSignWords — a sign between letters is a word of its own after the candidates kept before it, named 기호, with preference 0 and its own verdict 1 (the candidate holds as much as its weakest piece); a run of the sign (——) is one word ending where the run ends, and nothing ends inside it; one hyphen is no word of its own after a candidate whose last word is a stem alone (joinsBare); a place with no such sign adds nothing
 package parse
 
 import "testing"
@@ -17,6 +17,13 @@ func TestSignWords(t *testing.T) {
 	}
 	if got = sc.signWords(nil, best, 2); len(got) != 0 {
 		t.Fatal("no sign there", got)
+	}
+	hyphen := scanOf("구름-돌")
+	if _, ok := hyphen.mid[2]; !ok {
+		t.Fatal("one hyphen between Hangul syllables is found")
+	}
+	if got = hyphen.signWords(nil, best, 3); len(got) != 0 {
+		t.Fatal("one hyphen after a stem alone joins words", got)
 	}
 	run := scanOf("구름——돌")
 	best = [][]*path{{{verdict: 1}}, nil, nil, nil, nil, nil}

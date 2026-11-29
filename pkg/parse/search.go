@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=2
-//ff:what search — read a unit token by token: at each place look up the markers that end there, and grow every candidate that reaches the place before them (only a candidate a graph rejects is dropped; none is left out for its place among the others); the candidates that reach the end come back, best first, with the candidates of the whole unit as markers that attach to the unit before
+//ff:what search — read a unit token by token: at each place look up the markers that end there, and grow every candidate that reaches the place before them (and the signs between letters read as words of their own: signWords, stopWords; only a candidate a graph rejects is dropped; none is left out for its place among the others); the candidates that reach the end come back, best first, with the candidates of the whole unit as markers that attach to the unit before
 package parse
 
 func (sc *scan) search() []*path {
@@ -18,6 +18,7 @@ func (sc *scan) search() []*path {
 			cands = sc.extend(cands, best, t, j)
 		}
 		cands = sc.signWords(cands, best, j)
+		cands = sc.stopWords(cands, best, j)
 		best[j] = sc.settle(sc.whole(cands, best, j, false))
 	}
 	return sc.settle(append(best[n], sc.attached()...))

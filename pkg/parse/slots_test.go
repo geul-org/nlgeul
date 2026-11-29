@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestSlots — before a closing: 었 alone and 시+었 in 가시었 (and 었 itself as a syllable with a fused ㅆ); a fused ㅆ in 갔 ends the run, once for each stem it may come from; nothing at the start
+//ff:what TestSlots — before a closing: 었 alone and 시+었 in 가시었 (and 었 itself as a syllable with a fused ㅆ); a fused ㅆ in 갔 ends the run, once for each stem it may come from; nothing at the start; a slot right after a digit is a tail no stem takes (digitOnly)
 package parse
 
 import "testing"
@@ -28,6 +28,10 @@ func TestSlots(t *testing.T) {
 	}
 	if !found {
 		t.Fatal("시 after the link vowel")
+	}
+	digit := scanOf("3겠")
+	if got = digit.slots(2, 9); len(got) == 0 || got[0].start != 1 || got[0].only != digitOnly {
+		t.Fatal("a slot right after a digit is a tail no stem takes", got)
 	}
 	ws := wordsScan("가쟀간댔", layerCost)
 	if got := ws.slots(2, 9); len(got) == 0 || got[0].gate != ws.ix.pred {

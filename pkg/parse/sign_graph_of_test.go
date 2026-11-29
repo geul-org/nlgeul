@@ -14,7 +14,7 @@ func TestSignGraphOf(t *testing.T) {
 	for sign, want := range map[rune]struct {
 		edges int
 		stand bool
-	}{'―': {0, true}, '—': {0, true}, '─': {2, false}, '-': {7, false}} {
+	}{'―': {0, true}, '—': {0, true}, '─': {2, false}, '-': {8, false}} {
 		g, edges := signGraphOf(sign, "기호:줄표")
 		ctx := toulmin.NewContext()
 		ctx.Set(rule.KeyMark, m)

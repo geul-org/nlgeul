@@ -1,5 +1,5 @@
 //ff:func feature=parse type=rule control=sequence
-//ff:what TestAddFused — the honorific under a fused letter stands after a vowel, the link vowel after a consonant, 잖 after a stem; with a word table the link vowel has one graph more, which stands after a stem's ㄹ, rebutted; a fused form with a fixed word is judged as the particle under it is in a chain, and is counted as that particle (내게 as 에게, 어디다 as 에다, 저기다가 as 에다가)
+//ff:what TestAddFused — the honorific under a fused letter stands after a vowel, the link vowel after a consonant, 잖 after a stem; with a word table the link vowel has one graph more, which stands after a stem's ㄹ, rebutted; a fused form with a fixed word is judged as the particle under it is in a chain (eight of them are read only after a modifying closing, an edge more each, and five end in the subject particle and take 야 after them, an edge more each; 이게 stands before 야 by its name and not before another topic particle), and is counted as that particle (내게 as 에게, 어디다 as 에다, 저기다가 as 에다가)
 package parse
 
 import (
@@ -17,7 +17,7 @@ func TestAddFused(t *testing.T) {
 	graphs, edges, total := ix.graphs, ix.edges, ix.total
 	ix.addFused()
 	ok := func(e *entry, p rule.Piece) bool { v, _ := verdictOf(e.g, p, "x", false); return v > 0 }
-	if ix.graphs != graphs+2+len(contracts) || ix.edges != edges+4+len(contracts)+7 || ix.total != total || len(ix.fixed) != len(contracts) {
+	if ix.graphs != graphs+2+len(contracts) || ix.edges != edges+4+len(contracts)+8+5 || ix.total != total || len(ix.fixed) != len(contracts) {
 		t.Fatal(ix.graphs-graphs, ix.edges-edges)
 	}
 	if !ok(ix.honor, rule.Piece{HasStem: true, Prev: '가', Next: -1}) || ok(ix.honor, rule.Piece{HasStem: true, Prev: '읽', Next: -1}) || ok(ix.honor, rule.Piece{Prev: '가', Next: -1}) {
@@ -31,6 +31,10 @@ func TestAddFused(t *testing.T) {
 	}
 	if !ok(ix.neg, rule.Piece{HasStem: true, Next: -1}) || ok(ix.neg, rule.Piece{Next: -1}) || ix.ji.g == nil {
 		t.Fatal("neg")
+	}
+	this := ix.fixed[0]
+	if !ok(this, rule.Piece{HasStem: true, Slot: rule.LinkCase, Next: rule.LinkTopic, After: stressNames[0]}) || ok(this, rule.Piece{HasStem: true, Slot: rule.LinkCase, Next: rule.LinkTopic, After: "보조사:도"}) {
+		t.Fatal("이게 before 야")
 	}
 	lexed := &index{byKey: map[rune][]*entry{}, words: map[string]*entry{}, closed: map[string]int{}, lexed: true}
 	lexed.addParticles()

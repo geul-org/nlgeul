@@ -45,7 +45,7 @@ func TestGrowWord(t *testing.T) {
 	}
 	bound := scanOf("한건")
 	bound.adnEnds[1] = true
-	geon := bound.fixed(2, -1)[0]
+	geon := bound.fixed(2, -1, "")[0]
 	e = bound.stepsOf(1, 2, geon)[0]
 	if got := bound.growWord(nil, kept[:2], geon, e, 1, 2); len(got) != 1 || got[0].prev != kept[1] {
 		t.Fatal("a tail read only after a modifying closing", got)

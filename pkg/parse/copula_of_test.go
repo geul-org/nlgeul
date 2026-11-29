@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=sequence
-//ff:what TestCopulaOf — the stem said as a syllable 이 or under a fused piece, the stem dropped after any letter before the closing of a whole tail or under a fused piece that asks for no stem, and no candidate for a tail with no closing, a closing that holds the stem, nothing before it, a fused piece that asks for a predicate's stem, or a tail that asks for a changed stem; what the stem is dropped before (a closing it allows, not a slot, the closings of droppableKnown only with a word table) and whether a vowel stands before it are left to the dropped stem's graph, so the candidate is offered for those alike (TestCopulas sees the graph turn them down)
+//ff:what TestCopulaOf — the stem said as a syllable 이 or under a fused piece, the stem dropped after any letter before the closing of a whole tail or under a fused piece that asks for no stem, and no candidate for a tail with no closing, a closing that holds the stem, nothing before it (but for a quoting closing at the head of a unit read as attaching, where the stem is dropped after the unit before: dropsApart), a fused piece that asks for a predicate's stem, or a tail that asks for a changed stem; what the stem is dropped before (a closing it allows, not a slot, the closings of droppableKnown only with a word table) and whether a vowel stands before it are left to the dropped stem's graph, so the candidate is offered for those alike (TestCopulas sees the graph turn them down)
 package parse
 
 import "testing"
@@ -56,6 +56,15 @@ func TestCopulaOf(t *testing.T) {
 	}
 	if _, _, ok := scanOf("다").copulaOf(tail{start: 0, pieces: one, close: da}); ok {
 		t.Fatal("nothing before")
+	}
+	apart := wordsScan("라는", layerCost)
+	quote := tail{pieces: []piece{{text: "라는", names: "꾸밈:라는"}}, close: &entry{name: "꾸밈:라는"}}
+	if _, _, ok := apart.copulaOf(quote); ok {
+		t.Fatal("a quoting closing at the head of a unit that does not attach")
+	}
+	apart.attach = true
+	if at, e, ok := apart.copulaOf(quote); !ok || at != 0 || e != apart.ix.dropped {
+		t.Fatal("dropped at the head of a unit that attaches, before a quoting closing", at)
 	}
 	ne := tail{start: 1, pieces: one, close: &entry{name: "맺음:네"}}
 	if at, e, ok := wordsScan("거네", layerCost).copulaOf(ne); !ok || at != 1 || e == nil || e.name != droppedName {

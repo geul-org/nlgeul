@@ -17,7 +17,7 @@ func TestGrown(t *testing.T) {
 	}
 	bound := scanOf("가건")
 	bound.adnEnds[1] = true
-	if got := bound.grown(nil, kept, bound.fixed(2, -1)[0], 1, 2); len(got) != 1 || got[0].prev != kept[1] {
+	if got := bound.grown(nil, kept, bound.fixed(2, -1, "")[0], 1, 2); len(got) != 1 || got[0].prev != kept[1] {
 		t.Fatal("only after a modifying closing", got)
 	}
 	ws := wordsScan("학교래", layerCost)

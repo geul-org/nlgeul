@@ -10,7 +10,7 @@ import (
 func TestAgain(t *testing.T) {
 	bound := scanOf("한건")
 	bound.adnEnds[1] = true
-	got := bound.fixed(2, -1)
+	got := bound.fixed(2, -1, "")
 	if len(got) != 1 || got[0].again == nil || got[0].facts == nil {
 		t.Fatal(got)
 	}

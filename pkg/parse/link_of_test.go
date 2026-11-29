@@ -17,7 +17,7 @@ func TestLinkOf(t *testing.T) {
 		{"주격", "가", 3, rule.LinkCase}, {"목적격", "를", 3, rule.LinkCase}, {"주격", "께서", 3, rule.LinkHonor},
 		{"주격", "에서", 1, rule.LinkHonor}, {"부사격", "에서", 1, rule.LinkAdv}, {"보조사", "요", 5, rule.LinkYo},
 		{"부사격", "엔", 4, rule.LinkTopic}, {"부사격", "으로", 1, rule.LinkDir}, {"부사격", "처럼", 1, rule.LinkComp},
-		{"부사격", "와", 1, rule.LinkWith}, {"보조사", "까지", 2, rule.LinkRange}, {"부사격", "대로", 2, rule.LinkRange},
+		{"부사격", "와", 1, rule.LinkWith}, {"부사격", "하고", 1, rule.LinkWith}, {"보조사", "까지", 2, rule.LinkRange}, {"부사격", "대로", 2, rule.LinkRange},
 		{"부사격", "토록", 2, rule.LinkAdv}, {"보조사", "는", 4, rule.LinkTopic},
 	}
 	for _, c := range cases {

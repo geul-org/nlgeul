@@ -31,6 +31,7 @@ const (
 	irrHa              // 제40항: 원하 → 원 (원치 = 원하+치), ㅏ of 하 dropped, its ㅎ fused into the closing's first consonant
 	irrHaW             // 제40항 붙임 2: 생각하 → 생각 (생각건대 = 생각하+건대), 하 dropped wholly after a voiceless final consonant
 	irrSeu             // ㅂ, a stem that ends in 스럽 only: 스러 before the modifying ㄴ (자랑스런 for 자랑스러운, a shortened form in wide use that the standard does not take)
+	irrNoh             // a stem that ends in 놓 only: 노 before the modifying ㄴ (논 for 놓은, a shortened form of speech that the standard does not take; the standard takes 놔 for 놓아)
 )
 
 // typeIrr reads the irregular type a word table gives a predicate.
@@ -67,6 +68,7 @@ var irrHeads = map[int]int{
 	irrHa:  headHa,
 	irrHaW: headHaW,
 	irrSeu: headAdn,
+	irrNoh: headAdn,
 }
 
 // roundB are the two ㅂ stems whose 어 is 아 (도와, 고와); every other
@@ -77,11 +79,29 @@ var roundB = []string{"돕", "곱"}
 var wideH = []string{"그렇", "이렇", "저렇", "어떻"}
 var eoStems = map[string]string{"그러": "그래", "이러": "이래", "저러": "저래", "어쩌": "어째"}
 
+// majiNexts are the words written right after 마지, the stem 말 with its
+// ㄹ dropped before the closing 지 (clause 18 of the orthography, the
+// note: 마지못하다, 마지않다, and 마지아니하다 with 않 written out).
+var majiNexts = []string{"아니하", "않", "못하"}
+
 // seuEnd is the suffix of the ㅂ stems that are also written without
 // the 우 of their changed form before the modifying ㄴ (스러운 → 스런),
 // and nameHeads what the closings so named begin a tail with besides
 // what their letters tell (headOf): the modifying ㄴ is headAdn.
 const seuEnd = "스럽"
+
+// nohEnd is the last syllable of the stems (놓, 내놓, 늘어놓) that are
+// also written without their ㅎ before the modifying ㄴ, as speech
+// shortens them (논 for 놓은, 내논 for 내놓은): the stem clause 35 of the
+// orthography shortens with 아 (놔 for 놓아, vowelRestores).
+const nohEnd = '놓'
+
+// clippedKinds are the changes that are shortened forms of speech the
+// standard does not take and whose letters are often another word's
+// (논 is 놀+ㄴ and the noun 논): a stem read by one is rebutted
+// (clippedRebuttal), so that it stands behind the readings the standard
+// gives the same letters.
+const clippedKinds = irrNoh
 
 var nameHeads = map[string]int{"꾸밈:ㄴ": headAdn}
 
@@ -120,4 +140,8 @@ const (
 	jungEo  = 4  // ㅓ
 	choN    = 2  // ㄴ
 	choS    = 9  // ㅅ
+	jungI   = 20 // ㅣ
+	choJ    = 12 // ㅈ
+	choJJ   = 13 // ㅉ
+	choCH   = 14 // ㅊ
 )

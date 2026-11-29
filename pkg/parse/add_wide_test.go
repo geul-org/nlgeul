@@ -24,8 +24,11 @@ func TestAddWide(t *testing.T) {
 	if !ok(ix.wide['심'], rule.RightParticle) || ok(ix.wide['심'], rule.RightOther) || !ok(ix.wide['세'], rule.RightDone) {
 		t.Fatal("심, 세")
 	}
-	if ix.graphs != graphs+3+4+23+len(shortSlots)+1+2+len(closingNames(gatedClosings...))+len(looseClosings)+1+1+len(nounSuffixes)+len(politeSlots) || len(ix.polite) != len(politeSlots) || ix.polite[0].g == nil || ix.polite[0].name != "선어말:오" || len(ix.byKey['옵']) != 0 || !slices.Contains(ix.heads['에'], "에서") || ix.pred == nil || ix.nominal == nil || ix.nominalNew == nil || ix.nominalNew.name != nominalNewGate {
+	if ix.graphs != graphs+3+4+23+len(shortSlots)+1+2+len(closingNames(gatedClosings...))+len(looseClosings)+1+1+len(nounSuffixes)+1+len(politeSlots) || len(ix.polite) != len(politeSlots) || ix.polite[0].g == nil || ix.polite[0].name != "선어말:오" || len(ix.byKey['옵']) != 0 || !slices.Contains(ix.heads['에'], "에서") || ix.pred == nil || ix.nominal == nil || ix.nominalNew == nil || ix.nominalNew.name != nominalNewGate {
 		t.Fatal(ix.graphs - graphs)
+	}
+	if over := ix.named('여', overName); over == nil || over.gate != ix.suffixGate || over.g == nil || over.class != classParticle || over.slot != rule.LinkSuffix || over.after != rule.AfterAny {
+		t.Fatal("여 after a nominal", over)
 	}
 	ryul := ix.named('률', "접미:률")
 	if ix.suffixGate == nil || ix.suffixGate.name != nominalGate || ryul.gate != ix.suffixGate || ryul.g == nil || ryul.class != classParticle || ryul.slot != rule.LinkSuffix || ryul.after != rule.AfterNotN || ryul.count != 0 {

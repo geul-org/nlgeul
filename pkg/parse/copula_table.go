@@ -51,8 +51,15 @@ var droppableNew = closingSets[setDropNew]
 
 // dropAdn are the closings before which a dropped stem is rebutted: in
 // front of a modifying or a naming form the stem mostly stays (의사인,
-// not 의산; 의사이기, not 의사기), at the force forceDropAdn.
-var dropAdn = append([]string{bareAdn}, nounHeads...)
+// not 의산; 의사이기, not 의사기), at the force forceDropAdn. So it does
+// before the closing 어 (droppedEo), where the stem and the closing are
+// written as one syllable 여 after a vowel (마찬가지여) and the stem left
+// out is speech and older writing (마찬가지어: setDropKnown).
+var dropAdn = append([]string{bareAdn, droppedEo}, nounHeads...)
+
+// droppedEo is the closing 어 written as it is right after a nominal
+// that ends in a vowel, with the copula's stem left out.
+const droppedEo = "맺음:어"
 
 // dropNaming are the naming closings before which a dropped stem does
 // not stand, unless a particle is written right after the closing
@@ -72,6 +79,14 @@ var dropNaming = nounHeads
 // (dropBarred: '묘지'+(이)+다, "…"+(이)+냐고), beside the closing read
 // alone there (+다).
 var droppableRun = []string{"맺음:야"}
+
+// droppableCoda are the closings a dropped stem is read before right
+// after a final consonant as well, with a word table and after a
+// nominal of it (setDropCoda: 불야 for 불이야): 야 attaches to the
+// copula's stem alone and no particle 야 stands after a final consonant,
+// so the letters leave no other reading; the rebuttal forceDropCoda
+// lowers it, for the stem mostly stays there.
+var droppableCoda = closingSets[setDropCoda]
 
 // digitOnly is the stem no letters are: a closing written right after a
 // digit has no stem there (a number is no predicate's stem), so its tail
@@ -93,9 +108,9 @@ var (
 const notOnly = "아니"
 
 // copulaSuffixes are the suffixes the copula stands after (꽃들이다,
-// 배씩이다, 너희끼리다, and with a word table 보장률이다, 수리율이다, 보장사이다, 사업용이다, 지역별이다, 연봉제이다, 환매권이다). 쯤 and the
+// 배씩이다, 너희끼리다, and with a word table 보장률이다, 수리율이다, 보장사이다, 사업용이다, 지역별이다, 연봉제이다, 환매권이다, and the 째 read after a nominal: 두 그릇째다). 쯤 and the
 // suffix 이 of a name are not among them.
-var copulaSuffixes = []string{"접미:들", "접미:씩", "접미:끼리", "접미:률", "접미:율", "접미:사", "접미:용", "접미:별", "접미:제", "접미:권"}
+var copulaSuffixes = []string{"접미:들", "접미:씩", "접미:끼리", "접미:률", "접미:율", "접미:사", "접미:용", "접미:별", "접미:제", "접미:권", orderName}
 
 // copulaParticles are the particles the copula stands after: the
 // range particle 대로 (뜻대로지, 마음대로다) and the range particles 까지

@@ -19,7 +19,7 @@ func (ix *index) addSentence() {
 	ix.sentence = append(ix.sentence, quotedAdnRule())
 	ix.sentence = append(ix.sentence, copulaEndRule())
 	ix.sentence = append(ix.sentence, numberQuoteRule())
-	ix.sentence = append(ix.sentence, droppedAfterRunRule(), droppedAfterShutRule())
+	ix.sentence = append(ix.sentence, droppedAfterRunRule(ix.lex), droppedAfterShutRule())
 	ix.sentence = append(ix.sentence, copulaCommaRule())
 	// A modifying form right before a dependent noun (boundBeforeRule).
 	ix.sentence = append(ix.sentence, boundBeforeRule(boundNext, boundNominal))

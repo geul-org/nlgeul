@@ -31,8 +31,12 @@ func TestUnits(t *testing.T) {
 	if len(scanOf("㉠번").units(2, 0, true)) != 0 {
 		t.Fatal("a unit after a circled Hangul letter")
 	}
-	if len(scanOf("L2개").units(3, 0, true)) != 0 || len(scanOf("시대").units(2, 0, true)) != 0 || len(scanOf("3째개").units(3, 0, true)) != 0 || len(scanOf("개").units(1, 0, true)) != 0 || len(scanOf("3개").units(2, placeUnit, true)) != 0 {
+	if len(scanOf("L개").units(2, 0, true)) != 0 || len(scanOf("시대").units(2, 0, true)) != 0 || len(scanOf("3째개").units(3, 0, true)) != 0 || len(scanOf("개").units(1, 0, true)) != 0 || len(scanOf("3개").units(2, placeUnit, true)) != 0 {
 		t.Fatal("read where it should not be")
+	}
+	got = scanOf("L2개").units(3, 0, true)
+	if len(got) != 1 || got[0].start != 2 || got[0].pieces[0].names != "단위:개" || got[0].pieces[0].verdict != 1 {
+		t.Fatal("a unit after the digits a run of Latin letters ends in", got)
 	}
 	got = scanOf("세명").units(2, 0, true)
 	if len(got) != 1 || got[0].only != "세" || got[0].as != numName || got[0].weight >= 0 {

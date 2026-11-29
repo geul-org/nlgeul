@@ -26,14 +26,16 @@ import (
 // So are the 가 of emphasis after the linking 지 (먹지가 않다: the
 // dictionary's 가 after the linking ending -지) and 그려, which the
 // dictionary gives after some final endings (갑니다그려): both are read
-// only right after the closings of their rows (closingParticles).
+// only right after the closings of their rows (closingParticles). 고
+// after an adverbial particle (무엇에고, anyName) is read where the
+// emphatic 가 is, after the particles of anyAfter.
 const emphName = "보조사:가(강조)"
 
 // comparing, together, directional and shortTopics tell kinds of particle apart for
-// chains (linkOf): the particles of comparison, those of company, and
-// the shortened forms that end in 는.
+// chains (linkOf): the particles of comparison, those of company (하고
+// too: 나하고, 나하고는), and the shortened forms that end in 는.
 var comparing = []string{"보다", "처럼", "같이", "만큼"}
-var together = []string{"과", "와", "이랑", "랑"}
+var together = []string{"과", "와", "이랑", "랑", "하고"}
 var directional = []string{"으로", "로", "으로부터", "로부터"}
 var shortTopics = []string{"엔", "에선", "에겐", "한텐", "까진", "보단"}
 
@@ -89,6 +91,7 @@ var ownParticles = []entry{
 	{name: "보조사:야", form: "야", class: classParticle, after: rule.AfterBatchim, slot: rule.LinkTopic, ended: true},
 	{name: "보조사:가", form: "가", class: classParticle, slot: rule.LinkTopic, ended: true},
 	{name: "보조사:그려", form: "그려", class: classParticle, slot: rule.LinkTopic, ended: true},
+	{name: anyName, form: "고", class: classParticle, slot: rule.LinkEmph},
 }
 
 func (ix *index) addParticles() {

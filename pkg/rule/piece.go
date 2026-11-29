@@ -77,6 +77,13 @@ package rule
 // mark: 는 in 간다"는). Called tells that the piece ends the letters of
 // its unit that are read and that a comma or an exclamation mark stands
 // right after it (where one who is called is written: 영숙이, 영숙이!).
+// Leads tells that the piece is the copula's stem read as dropped right
+// after a syllable 이 that begins the unit (이+(이)+니: the syllable is
+// then the nominal 이, a person or a thing pointed at), where that
+// syllable is far more often the copula's stem itself, said after the
+// unit before (+이+니).
+// Clipped tells that the piece is a stem read from a shortened form of
+// speech that the standard does not take (놓 from 논 for 놓은).
 type Piece struct {
 	Form     string
 	HasStem  bool
@@ -114,4 +121,6 @@ type Piece struct {
 	Main     bool
 	Quoted   bool
 	Called   bool
+	Leads    bool
+	Clipped  bool
 }

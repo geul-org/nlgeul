@@ -18,7 +18,7 @@ func sideAgainst(sign rune, row pairRow, name string) int {
 		return rule.MarkAfterWord | rule.MarkQuoted
 	case name == openName && strings.ContainsRune(swapShuts, sign):
 		return rule.MarkShutSide
-	case name == shutName && strings.ContainsRune(quoteSigns, sign):
+	case name == shutName && row.quote != 0:
 		return rule.MarkOpenSide
 	}
 	return 0

@@ -54,7 +54,7 @@ func TestCopulas(t *testing.T) {
 	if got = scanOf("거네").copulas([]tail{{start: 1, pieces: []piece{{text: "네", names: "맺음:네"}}, close: ne}}, false); len(got) != 0 {
 		t.Fatal("before 네 no dropped stem without a word table", got)
 	}
-	if got = wordsScan("곰이네", layerCost).copulas([]tail{{start: 2, pieces: []piece{{text: "네", names: "맺음:네"}}, close: ne}}, false); len(got) != 2 || got[0].pieces[0].text != "이" || got[0].gate != nil || got[1].pieces[0].text != "(이)" {
+	if got = wordsScan("마당이네", layerCost).copulas([]tail{{start: 3, pieces: []piece{{text: "네", names: "맺음:네"}}, close: ne}}, false); len(got) != 2 || got[0].pieces[0].text != "이" || got[0].gate != nil || got[1].pieces[0].text != "(이)" {
 		t.Fatal("the stem said before 네 asks for nothing", got)
 	}
 	if got = wordsScan("학교다", layerCost).copulas([]tail{{start: 2, pieces: []piece{{text: "다", names: "맺음:다"}}, close: da}}, false); len(got) != 1 || got[0].pieces[0].text != "(이)" || got[0].gate != nil {

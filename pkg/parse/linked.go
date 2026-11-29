@@ -7,10 +7,13 @@ import "github.com/geul-org/nlgeul/pkg/rule"
 // start is where the pieces begin and after the name of the first.
 func (sc *scan) linked(start int, ps []piece, after string, slots bool) []tail {
 	at := start - 1
-	if at < 1 || sc.s[at] != '으' {
+	if at < 0 || (at == 0 && !sc.attach) || sc.s[at] != '으' {
 		return nil
 	}
 	eu := piece{"으", euName, 0, sc.ix.pref(euCount, "으"), rule.TailPred, false, ""}
+	if at == 0 {
+		return sc.linkedApart(eu, ps, after)
+	}
 	facts := rule.Piece{Form: "으", HasStem: true, Prev: sc.s[at-1], Next: -1, After: after}
 	if v := sc.judge(sc.ix.eu, at, start, facts); v > 0 {
 		eu.verdict = v

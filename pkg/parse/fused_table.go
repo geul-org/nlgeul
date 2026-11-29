@@ -29,7 +29,8 @@ const (
 // 좋다고만; and the linking 다가, 고서 and 려고: 했다가도, 하고서야,
 // 가려고는; and 면: 보면은; and, added after them, the linking 지만, 건만,
 // 거니, 다면 (ㄴ다면, 는다면), 어다가 and 려다가: 아니지만은, 있었건만은,
-// 있거니만, 드려다가는). The particles are 도, 는, 만, 야 and, added
+// 있거니만, 드려다가는; and the quoting 리라고 and 으리라고: 가리라고는,
+// 받으리라고도). The particles are 도, 는, 만, 야 and, added
 // after them, 까지, 라도 and 은 (늦게까지, 하면서라도, 보면은), and then
 // the range particles 부터 and 조차 (알면서부터, 대해서조차): school
 // grammar writes an auxiliary particle after a linking ending as after a
@@ -41,14 +42,16 @@ const (
 // (closingNames).
 const linkAuxName = "사슬:맺음 뒤 보조사"
 
-var auxClosings = closingNames(Marker{Form: "지"}, Marker{Form: "고"}, Marker{Form: "게"}, Marker{Lead: rule.LeadVowel}, Marker{Form: "서", Lead: rule.LeadVowel}, Marker{Form: "면서", Eu: true}, Marker{Form: "다고"}, Marker{Form: "다고", Lead: rule.JongN}, Marker{Form: "는다고", After: rule.AfterBatchim}, Marker{Form: "라고"}, Marker{Form: "자고"}, Marker{Form: "냐고"}, Marker{Form: "느냐고"}, Marker{Form: "다가"}, Marker{Form: "고서"}, Marker{Form: "려고", Eu: true}, Marker{Form: "면", Eu: true}, Marker{Form: "지만"}, Marker{Form: "건만"}, Marker{Form: "거니"}, Marker{Form: "다면"}, Marker{Form: "다면", Lead: rule.JongN}, Marker{Form: "는다면", After: rule.AfterBatchim}, Marker{Form: "다가", Lead: rule.LeadVowel}, Marker{Form: "려다가", Eu: true})
+var auxClosings = closingNames(Marker{Form: "지"}, Marker{Form: "고"}, Marker{Form: "게"}, Marker{Lead: rule.LeadVowel}, Marker{Form: "서", Lead: rule.LeadVowel}, Marker{Form: "면서", Eu: true}, Marker{Form: "다고"}, Marker{Form: "다고", Lead: rule.JongN}, Marker{Form: "는다고", After: rule.AfterBatchim}, Marker{Form: "라고"}, Marker{Form: "자고"}, Marker{Form: "냐고"}, Marker{Form: "느냐고"}, Marker{Form: "리라고", Eu: true}, Marker{Form: "다가"}, Marker{Form: "고서"}, Marker{Form: "려고", Eu: true}, Marker{Form: "면", Eu: true}, Marker{Form: "지만"}, Marker{Form: "건만"}, Marker{Form: "거니"}, Marker{Form: "다면"}, Marker{Form: "다면", Lead: rule.JongN}, Marker{Form: "는다면", After: rule.AfterBatchim}, Marker{Form: "다가", Lead: rule.LeadVowel}, Marker{Form: "려다가", Eu: true})
 var auxParticles = []string{"보조사:도", "보조사:는", "보조사:만", "보조사:야", "보조사:까지", "보조사:라도", "보조사:은", "보조사:부터", "보조사:조차"}
 
 // A particle is written onto the closings that ask or wonder too
 // (맞는지를, 좋은지는, 갈지도, 누구인지가, 버티느냐가, 옳으냐에, 하느냐를,
-// 옳은가에 is not among them): the clause they close is used as a nominal
+// 옳은가에): the clause they close is used as a nominal
 // is. askClosings are those closings, ㄴ지, 는지, 은지, ㄹ지, 을지, 냐,
-// 느냐 and 는가, and after them ㄹ는지 and 을는지 (타계했을는지도), and askParticles the forms of the particles read
+// 느냐 and 는가, and after them ㄹ는지 and 을는지 (타계했을는지도), and then
+// ㄴ가 and 은가, the forms of 는가 an adjective's stem and the copula take
+// (온전한가를, 것인가는), and askParticles the forms of the particles read
 // right after them: the auxiliary particles of auxParticles and the
 // case particles 가, 를, 에 and 와, and, added after them, 의 (저촉되는가의
 // 여부, 하는지의 문제), and then the adverbial 로 (가느냐로 갈리다: what
@@ -56,7 +59,7 @@ var auxParticles = []string{"보조사:도", "보조사:는", "보조사:만", "
 // chain's kinds allow (는지에+는).
 const askAuxName = "사슬:물음 맺음 뒤 조사"
 
-var askClosings = closingNames(Marker{Form: "지", Lead: rule.JongN}, Marker{Form: "는지"}, Marker{Form: "은지", After: rule.AfterBatchim}, Marker{Form: "지", Lead: rule.JongL}, Marker{Form: "을지", After: rule.AfterBatchim}, Marker{Form: "냐"}, Marker{Form: "느냐"}, Marker{Form: "는가"}, Marker{Form: "는지", Lead: rule.JongL}, Marker{Form: "을는지", After: rule.AfterBatchim})
+var askClosings = closingNames(Marker{Form: "지", Lead: rule.JongN}, Marker{Form: "는지"}, Marker{Form: "은지", After: rule.AfterBatchim}, Marker{Form: "지", Lead: rule.JongL}, Marker{Form: "을지", After: rule.AfterBatchim}, Marker{Form: "냐"}, Marker{Form: "느냐"}, Marker{Form: "는가"}, Marker{Form: "는지", Lead: rule.JongL}, Marker{Form: "을는지", After: rule.AfterBatchim}, Marker{Form: "가", Lead: rule.JongN}, Marker{Form: "은가"})
 var askParticles = []string{"도", "는", "만", "야", "가", "를", "에", "와", "의", "로"}
 
 // The auxiliary particle 는 is put under the last syllable of a closing
@@ -139,10 +142,10 @@ var haoSplits = map[string][]split{
 
 // contracts are the fused forms whose first word is fixed, a closed
 // set: only what is listed is read. A particle put under a pronoun as
-// a final consonant is read for the listed pronouns only (누군 here,
-// and the one-syllable ones of shortPronouns), not after any word (a
-// choice that keeps candidates few: the particles ㄴ and ㄹ do attach to
-// any word that ends in a vowel). The last three are the dependent
+// a final consonant is read here for the listed pronouns (누군 here,
+// and the one-syllable ones of shortPronouns); under any other nominal
+// of the word table it is read by underStems, where the letters as they
+// are written are no word of the table. The last three are the dependent
 // noun 거 with a particle under it, written onto a modifying closing
 // (한건, 하는게, 할걸): they are read only right after such a closing,
 // next to the closings and words of the same letters. 내게, 네게 and
@@ -158,7 +161,20 @@ var haoSplits = map[string][]split{
 // 이걸로, 그걸로 and 저걸로 are 이것, 그것 and 저것 with the particle 으로
 // shortened onto them. 데다 and 데다가 are the dependent noun 데 with 에다
 // and 에다가 whose 에 is left out (오는 데다), read as 게, 건 and 걸 are,
-// only right after a modifying closing.
+// only right after a modifying closing. 아냐 is the adjective 아니 with
+// the closing 야 (아니야 shortened): the one row whose second piece is a
+// closing, not a particle. It makes a predicate tail, and no particle
+// follows it (linkOf).
+// A fused form that ends in the subject particle (이게, 그게, 저게, 게,
+// 누가: stressLabel) takes the auxiliary particle 야 of emphasis right
+// after it (그게야 뭐: stressNames), which the kinds of a chain do not
+// let follow a case particle written out: after a consonant the letters
+// 이야 are the particle 이야 itself, and after a vowel 가야 is read as
+// other words are. The dictionary gives 야 after a particle too.
+const stressLabel = "주격"
+
+var stressNames = []string{"보조사:야"}
+
 // contractLists are the fused forms as their table gives them, set by
 // set (contracts.tsv).
 var contractLists = data.Must(loadContracts(data.Must(data.Rows("contracts", 7))))

@@ -18,6 +18,8 @@ func (sc *scan) closings(j int, more, chained bool) []tail {
 		out = append(out, sc.closingTails(pieces[k], from[k], starts[k])...)
 	}
 	out = append(out, sc.irrTails(j, more)...)
+	out = append(out, sc.euDrops(j, more)...)
+	out = append(out, sc.majiTails(j)...)
 	out = append(out, sc.haTails(j, more)...)
 	out = append(out, sc.loneHonors(j, false)...)
 	out = append(out, sc.helped(out)...)

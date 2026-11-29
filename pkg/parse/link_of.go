@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=selection
-//ff:what linkOf — the kind of a particle candidate for chains, from its case candidate, its form and its place in the particle table
+//ff:what linkOf — the kind of a particle candidate for chains, from its case candidate, its form and its place in the particle table; a closing a fused form holds (아냐: 아니 and 야) is of the kind no particle follows
 package parse
 
 import (
@@ -15,11 +15,14 @@ import (
 // goes the way of 께서; the subject markers 이/가 do not (이는 is no
 // chain). The shortened forms
 // that end in 는 (엔, 에선, 까진 …) close a chain as a topic particle
-// does.
+// does. A closing that a fused form with a fixed first word holds
+// (contracts: 아냐) closes its word: it is given the kind nothing follows.
 func linkOf(label, form string, slot int) int {
 	switch {
 	case label == "접미":
 		return rule.LinkSuffix
+	case label == "맺음":
+		return rule.LinkLast
 	case label == "호격":
 		return rule.LinkVoc
 	case label == "관형격":

@@ -13,7 +13,11 @@ var tailNames = map[string]int{"-": 0, "형용사": rule.TailAdj, "동사": rule
 
 var pairRoles = map[string]int{"열기": pairOpens, "닫기": pairShuts}
 
-var pairBars = map[string]int{"헷갈림": pairUnsure, "낱말 속 안 됨": barWord, "띄어 쓴 자리 안 됨": barApart}
+var pairBars = map[string]int{"헷갈림": pairUnsure, "낱말 속 안 됨": barWord, "띄어 쓴 자리 안 됨": barApart, "숫자 뒤 안 됨": barDigit}
+
+// pairQuotes tell which quotation mark a sign of a pair is (- for a
+// sign that is none): a double one or a single one, whatever its shape.
+var pairQuotes = map[string]int{"-": 0, "큰": quoteDouble, "작은": quoteSingle}
 
 // What a sign of a pair does, as the table's column gives it, and the
 // bit that marks an unsure sign among what keeps it from being one.
@@ -50,6 +54,7 @@ const (
 	setQuoted      = "닫는 따옴표 뒤"
 	setNumberNoun  = "수 뒤 이름 맺음"
 	setShutBare    = "닫는 기호 뒤 서술격 없이"
+	setDropCoda    = "서술격 빠짐(받침 뒤)"
 	setVerbExist   = "동사·있다·없다·계시다"
 	setNegAdverb   = "부정 부사"
 	setNumDet      = "수 관형사"

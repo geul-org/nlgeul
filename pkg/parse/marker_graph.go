@@ -47,7 +47,7 @@ import (
 // own: its reason tells it from a closed-set word in a trace, and the
 // rows it carries (caseRows) tell which row applied. The graph of a closing written
 // wrong (wrote) also rebuts its claim as a misspelt form, as the graphs
-// of the kinds of stem do, and no exception lifts that. The number of edges is returned.
+// of the kinds of stem do, and no exception lifts that. The graph of 여 read after a nominal (어림:여: 달여) rebuts its claim with the force of a new word, as the graph of a unit read with no number does (loneUnitGraph): no number stands on the word. The number of edges is returned.
 func markerGraph(e *entry, whole []string, cases []caseException, lexed bool) int {
 	g := toulmin.NewGraph(e.name)
 	claim := g.Rule(rule.PieceRead).With(&rule.Claim{Name: e.name, Concludes: "표지"})
@@ -134,6 +134,10 @@ func markerGraph(e *entry, whole []string, cases []caseException, lexed bool) in
 	}
 	if e.wrote != "" {
 		edges += misspeltRebuttal(g, claim)
+	}
+	if e.name == overName {
+		g.Counter(rule.PieceRead).With(&rule.Claim{Name: whyNoNumber, Concludes: "반박"}).Attacks(claim, forceNew)
+		edges++
 	}
 	e.g = g
 	return edges

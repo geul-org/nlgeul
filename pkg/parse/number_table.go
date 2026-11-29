@@ -107,7 +107,9 @@ const (
 // many (57:23:20; of three numbers that fit a time the time is named
 // first: 10:30:15).
 // A join is printed as shownAs names it: 자릿수 as a number, 범위 as
-// 수:범위, 전화 as 열:전화 (shownNames).
+// 수:범위, 전화 as 열:전화 (shownNames). The fraction's join is printed
+// as no name of its own: its word is sent up as the two numbers and the
+// slash between them (fractionWord).
 var signShapes = tildeShapes(map[rune][]rule.Shape{
 	',': {{Of: "자릿수:,", Min: 2, Lens: [][2]int{{1, 3}, {3, 3}}}},
 	'–': {
@@ -127,7 +129,7 @@ var signShapes = tildeShapes(map[rune][]rule.Shape{
 		{Of: "비율::", Min: 2},
 	},
 	'/': {
-		{Of: "나눔:/", Min: 2, Max: 2},
+		{Of: fractionKind + ":/", Min: 2, Max: 2},
 		{Of: "날짜:/", Min: 2, Max: 2, Lens: [][2]int{{1, 2}}, Vals: [][2]int{{1, 12}, {1, 31}}},
 	},
 	'.': {
@@ -135,6 +137,19 @@ var signShapes = tildeShapes(map[rune][]rule.Shape{
 		{Of: "IP:.", Min: 4, Max: 4, Lens: [][2]int{{1, 3}}, Vals: [][2]int{{0, 255}}},
 	},
 })
+
+// fractionKind names two numbers joined by a slash while a unit is
+// read: the atom of the two stands as the stem of one word under this
+// name, and that word is sent up with the stem as three parts
+// (fractionWord): the number before the slash, the slash, named
+// slashName as a slash that stands alone is, and the number after it
+// (1[수:십진]+/[기호:빗금]+3[수:십진]). The name is not printed. Only
+// an atom whose letters are two numbers and one slash keeps it
+// (fractionSides, fractionNames).
+const (
+	fractionKind = "나눔"
+	slashName    = "기호:빗금"
+)
 
 // stopShapes are the shapes of a date of two numbers joined by a full
 // stop, read only where a full stop stands right after the second

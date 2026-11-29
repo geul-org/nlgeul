@@ -43,15 +43,24 @@ const stopSigns = ".,…，"
 // as a word of their own (a candidate added beside the one that keeps
 // them in the word): the middle dots and their variants (‧ ․ •), the
 // slash, the tilde and its variants (∼ ～ 〜), the dashes (― —) and the
-// colon (when its sides are not both Latin letters or digits: EPI:입자)
-// and the signs of bareApart;
+// colon (when its sides are not both Latin letters or digits: EPI:입자),
+// the signs of bareApart, and the question mark and the exclamation
+// mark (askSigns: 왔나?그래 is 왔나, ? and 그래);
 // the slash and the tildes only with Hangul on both sides (their graphs).
 // cutSigns are the signs that cut a sentence into units where they stand
 // between letters (cutter): the plus and its full-width form (＋).
 const (
-	apartSigns = "·ㆍ・‧․•/" + tildeSigns + "―—:" + plainDashes + bareApart
+	apartSigns = "·ㆍ・‧․•/" + tildeSigns + "―—:" + plainDashes + bareApart + askSigns
 	cutSigns   = "+＋"
 )
+
+// askSigns are the marks that end a sentence that asks or exclaims: the
+// question mark and the exclamation mark. Between letters of a unit each
+// is also read as a word of its own (apartSigns), named as it is at a
+// unit's edge (?[기호:물음표], ![기호:느낌표]); a mark that closes the word
+// before it (stopSigns) right after one closes that word of a sign
+// (stopWords: 교차?…다음 is 교차, ?+… and 다음).
+const askSigns = "?!"
 
 // bareApart are the signs with no name that are also read as a word of
 // their own between letters of a unit (apartGraph): the equals sign with
@@ -73,8 +82,16 @@ const (
 // place that speaks against the dash leaves the letters with no name.
 // Between letters of a unit a row of two hyphens or more and the
 // box-drawing line are also read as a word of their own (apartSigns);
-// one hyphen there is not (it binds words: 원-달러).
+// one hyphen there is so read only between two Hangul syllables
+// (그는-나에게는), beside the candidates that keep it in a word (it
+// binds words too: 원-달러).
 const plainDashes = "-─"
+
+// jointName is the candidate of the one hyphen the cutter cuts out
+// between two amounts written with no space (minusCut: 2021년-2030년),
+// read as the hyphen that joins the two (-[붙임:-]), behind its letters
+// with no name (jointGraph, jointBranches).
+const jointName = "붙임:-"
 
 // minusName is the candidate of one hyphen alone as the minus of a sum
 // (가 - 나), printed as the minus between two numbers is

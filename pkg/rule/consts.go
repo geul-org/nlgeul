@@ -164,6 +164,8 @@ const (
 	PieceMain                 // it is a main verb's stem that begins its unit, and its word ends in the linking 어/아 right before an auxiliary verb's stem written onto it (가 in 가봐)
 	PieceQuoted               // it stands right after a quotation mark that closes (는 in 간다"는)
 	PieceCalled               // it ends the letters of its unit that are read, and a comma or an exclamation mark stands right after it (where one who is called is written: 영숙이, 영숙이!)
+	PieceLeads                // it is the copula's stem read as dropped right after a syllable 이 that begins its unit (이+(이)+니: the syllable read as the nominal 이)
+	PieceClipped              // it is a stem read from a shortened form of speech that the standard does not take (놓 from 논 for 놓은)
 )
 
 // Yes/no facts of a sign that MarkIs tests.
@@ -192,6 +194,8 @@ const (
 	MarkDrawn                  // a sign that is no punctuation mark of a sentence stands in the run of signs it is in (-->, <!--, |---|, ├──┼): the signs draw something together
 	MarkSum                    // it stands alone where a sum is written: inside a bracket still open, or between two numbers with a space on each side
 	MarkTouched                // a sign other than itself that is no punctuation mark of a sentence stands right next to it (=>, |-, ★☆; a sign of the unit table read with the number before it is none: 5%↓)
+	MarkMateOpened             // no sign of its pair's kind stands open before it, and a quotation mark of another shape of its own mark does (a double mark for a double one, a single mark for a single one: “ before ", ' before ’)
+	MarkJoins                  // it is one hyphen cut out as a unit of its own between two amounts written with no space: a word of the unit table right after a digit stands right before it and a digit right after it (2021년-2030년)
 )
 
 // The facts a list is asked for (List.Of).

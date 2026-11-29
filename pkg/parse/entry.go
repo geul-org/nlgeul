@@ -27,7 +27,8 @@ import "github.com/park-jun-woo/toulmin/go/pkg/toulmin"
 // split marks a closing whose graph lifts the exception of a closed-set
 // word written with the same letters when a predicate's stem of the word
 // table stands before the closing (markerGraph): judge then hands the
-// graph the kinds of the letters before it.
+// graph the kinds of the letters before it. mate marks the candidate of
+// a quotation mark that closes a mark of another shape (addMateShut).
 type entry struct {
 	name   string
 	form   string
@@ -54,5 +55,6 @@ type entry struct {
 	wrote  string
 	right  string
 	split  bool
+	mate   bool
 	g      *toulmin.Graph
 }

@@ -13,20 +13,37 @@ import (
 // closing sign is read as one (함수(인자)를). pairRows give, sign by
 // sign, the opening sign of its kind, whether it opens, whether it
 // closes, whether it is unsure (read as its letter beside its candidates
-// as a sign of a pair), and what keeps it from being such a sign
-// (bar…). A quotation mark written the same way at both ends opens
+// as a sign of a pair), what keeps it from being such a sign
+// (bar…), and which quotation mark it is (quote…, 0 for none). A quotation mark written the same way at both ends opens
 // when none of its kind may stand open, and closes when one may.
-var pairRows = data.Must(loadPairs(data.Must(data.Rows("pairs", 4))))
+var pairRows = data.Must(loadPairs(data.Must(data.Rows("pairs", 5))))
 
 // pairOrder is the order the graphs of the signs are made in.
-var pairOrder = data.Must(data.Runes("pairs", 4))
+var pairOrder = data.Must(data.Runes("pairs", 5))
 
 // What keeps a sign from being read as a sign of a pair: it stands
 // inside a word (it's, O'Brien); a space stands on both sides of it,
-// or a hyphen or an equals sign right next to it (x < y, ->, =>, <=).
+// or a hyphen or an equals sign right next to it (x < y, ->, =>, <=);
+// a digit stands right before it (3″, 5′: the sign is the number's
+// unit of measure there, the unit table's).
 const (
 	barWord = 1 << iota
 	barApart
+	barDigit
+)
+
+// Which quotation mark a sign of a pair is, whatever its shape (the
+// table's last column): a double one (" “ ” ″) or a single one (' ‘ ’
+// ′). A text may open a quotation with one shape and close it with
+// another of the same mark (“…", '…’, ’…′): a closing mark with none of
+// its kind open closes the nearest open mark of another shape of its
+// own (mateShutGraph, mateAt). The same mark is not written inside
+// itself (the orthography writes a single mark inside a double one), so
+// an opening mark with one of its kind open is also read as beginning
+// anew at that mark's depth, the earlier one left unclosed (readings).
+const (
+	quoteDouble = iota + 1
+	quoteSingle
 )
 
 // loneShuts are the quotation marks that close a pair with none of
@@ -41,10 +58,6 @@ const loneShuts = "\"'”’"
 // of loneShuts and the closing corner brackets. An ending of the quoting
 // verb may be written right onto one of them (quotedClosings).
 const quoteShuts = loneShuts + "」』｣"
-
-// quoteSigns are the quotation marks among the signs of a pair: a reading
-// of one is lowered where its place speaks against it (pairGraph).
-const quoteSigns = "\"'“”‘’"
 
 // swapOpens are the round quotation marks drawn as closing ones that are
 // also read as opening where an opening mark is written (a space or the

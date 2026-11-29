@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestReaderStreamDropAfterI — end to end with the word table of testdata, after a nominal of the table that ends in the syllable 이 the copula's stem is read as dropped (고양이다, 고양이면, 고양이라는), beside the reading with the syllable as the stem said; not after a word no table has (뚜루이다), not when 이 begins the unit (이다), and not without a word table
+//ff:what TestReaderStreamDropAfterI — end to end with the word table of testdata, after a nominal of the table that ends in the syllable 이 the copula's stem is read as dropped (고양이다, 고양이면, 고양이라는), beside the reading with the syllable as the stem said; not after a word no table has (뚜루이다), and not without a word table; when 이 begins the unit (이다) the nominal 이 with the stem dropped stands behind the stem said after the unit before (+이+다)
 package parse
 
 import (
@@ -26,9 +26,12 @@ func TestReaderStreamDropAfterI(t *testing.T) {
 			t.Errorf("%s without a word table\n%s", in, got)
 		}
 	}
-	for _, in := range []string{"뚜루이다", "이다"} {
-		if got := streamText(r, in); strings.Contains(got, "이+(이)[서술격:이(빠짐)]") || strings.Contains(got, "이[열쇠:체언]+(이)[서술격:이(빠짐)]") {
-			t.Errorf("%s: a stem dropped after 이\n%s", in, got)
-		}
+	if got := streamText(r, "뚜루이다"); strings.Contains(got, "이+(이)[서술격:이(빠짐)]") || strings.Contains(got, "이[열쇠:체언]+(이)[서술격:이(빠짐)]") {
+		t.Errorf("뚜루이다: a stem dropped after 이\n%s", got)
+	}
+	got := streamText(r, "이다")
+	said, gone := strings.Index(got, "\n+이[서술격:이]+다[맺음:다]\n"), strings.Index(got, "\n이[열쇠:체언]+(이)[서술격:이(빠짐)]+다[맺음:다]\n")
+	if said < 0 || gone < said {
+		t.Errorf("이다: the nominal 이 with the stem dropped stands behind the stem said\n%s", got)
 	}
 }

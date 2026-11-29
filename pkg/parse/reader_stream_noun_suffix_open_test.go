@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestReaderStreamNounSuffixOpen — end to end with the small table of testdata: 율 right after a nominal of the table that ends in a vowel or ㄴ is read as the suffix 접미:율 and comes first (증가율은, 출산율이, 증가율이다 with the copula after the suffix, 출산율); where the stem and 율 together are a word of the table (비율), after another final consonant (보장율), after a word the table does not hold (야투율), and in words with no 율, it is not read; with no word table it is never read
+//ff:what TestReaderStreamNounSuffixOpen — end to end with the small table of testdata: 율 right after a nominal of the table that ends in a vowel or ㄴ is read as the suffix 접미:율 and comes first (증가율은, 출산율이, 증가율이다 with the copula after the suffix, 출산율); where the stem and 율 together are a word of the table (비율), after a word the table does not hold (야투율), and in words with no 율, it is not read; after another final consonant (보장율), where 률 is the right form, it is read against the norm (addMisfitSuffixes); with no word table it is never read
 package parse
 
 import (
@@ -25,7 +25,7 @@ func TestReaderStreamNounSuffixOpen(t *testing.T) {
 		{"증가율이다", "증가[열쇠:체언]+율[접미:율]+이[서술격:이]+다[맺음:다]", true},
 		{"출산율", "출산[열쇠:체언]+율[접미:율]", true},
 		{"비율이 높다", "비율[열쇠:체언]+이[주격:이]", false},
-		{"보장율은 틀렸다", "", false},
+		{"보장율은 틀렸다", "", true},
 		{"야투율은 낮다", "", false},
 		{"학교가 높다", "학교[열쇠:체언]+가[주격:가]", false},
 	}

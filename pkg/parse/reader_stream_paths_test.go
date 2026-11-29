@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestReaderStreamPaths — the readings of a path that the letters alone do not settle, as the stream sends them: the Hangul after a path's last slash is its name first, and the path cut at the slash with a word after it and the new word of the whole letters stay behind; a particle on a directory's slash stays first before the name reading (so do a contracted particle and the copula with a closing fused into it, and the path is not cut from them as from a word); a path with no head and one slash whose name holds Hangul joined by a sign is a path first; a path's head alone is a path and a slash alone the sign; a hidden name with a slash is a path and a name with the extension bat a file name; two names joined by one slash keep the reading with no name; the readings that were there stay (words set side by side by a slash, a path with a particle, a path's name joined by a hyphen, a directory's slash, a slash before a word)
+//ff:what TestReaderStreamPaths — the readings of a path that the letters alone do not settle, as the stream sends them: the Hangul after a path's last slash is its name first, and the path cut at the slash with a word after it and the new word of the whole letters stay behind; a particle on a directory's slash stays first before the name reading (so do a contracted particle and the copula with a closing fused into it, and the path is not cut from them as from a word); a path with no head and one slash whose name holds Hangul joined by a sign is a path first; a path's head alone is a path and a slash alone the sign; a hidden name with a slash is a path and a name with the extension bat a file name; two names joined by one slash keep the reading with no name; the readings that were there stay (words set side by side by a slash, a path with a particle, a path's name joined by a hyphen, a directory's slash), and a slash before a word is the sign 빗금 and the word first, with the new word of the whole letters behind
 package parse
 
 import (
@@ -34,7 +34,7 @@ func TestReaderStreamPaths(t *testing.T) {
 		{"~/a/b-가격표 본다", "~/a/b-가격표[열:경로]", nil, nil},
 		{"pkg/parser/ 를 본다", "pkg/parser/[열:경로]", nil, nil},
 		{"files/ 를 본다", "files[열:영숫자]", []string{"\n/[기호:빗금]\n"}, []string{"[열:경로]"}},
-		{"/창고 본다", "/창+고[맺음:고]", []string{"\n/창고\n"}, []string{"[열:경로]"}},
+		{"/창고 본다", "/[기호:빗금] 창+고[맺음:고]", []string{"\n/[기호:빗금] 창고\n", "\n/창고\n"}, []string{"[열:경로]"}},
 		{"TV/라디오 광고", "TV/라디오", nil, []string{"[열:경로]"}},
 	} {
 		lines := streamLines(r, c.in)

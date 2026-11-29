@@ -31,7 +31,7 @@ func TestExtend(t *testing.T) {
 	}
 	adn := scanOf("간건")
 	adn.adnEnds[1] = true
-	only := adn.fixed(2, -1)
+	only := adn.fixed(2, -1, "")
 	if len(only) != 1 || only[0].again == nil {
 		t.Fatal("건 as 거 and 는, read only after a modifying closing", only)
 	}

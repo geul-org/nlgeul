@@ -12,9 +12,9 @@ func TestTables(t *testing.T) {
 	cols := map[string]int{
 		"case-exceptions": 6, "spacing-words": 2, "closed-words": 2, "bound-nouns": 5, "closing-counts": 2, "closing-pieces": 2,
 		"closing-sets": 2, "closings": 5, "contracts": 7, "gated-closings": 4,
-		"extensions": 1, "noun-suffixes": 3, "number-heads": 3, "pairs": 4, "particle-counts": 2,
+		"extensions": 1, "noun-suffixes": 3, "number-heads": 3, "pairs": 5, "particle-counts": 2,
 		"particles": 5, "short-closings": 6, "short-particles": 4, "short-slots": 4,
-		"signs": 3, "special-etc": 5, "special-forms": 5, "special-groups": 5, "spoken-markers": 3, "top-domains": 1, "typo-closings": 2, "typo-words": 2,
+		"signs": 3, "special-etc": 5, "special-forms": 5, "special-groups": 5, "spoken-markers": 3, "spoken-words": 2, "top-domains": 1, "typo-closings": 2, "typo-words": 2,
 		"unit-suffixes": 2, "units": 2,
 		"after-unit-words": 1, "sino-units": 1, "closing-chains": 2, "number-suffixes": 1, "long-stem-suffixes": 1,
 		"polite-slots":      2,
