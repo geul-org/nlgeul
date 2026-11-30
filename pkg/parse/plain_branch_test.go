@@ -17,4 +17,8 @@ func TestPlainBranch(t *testing.T) {
 	if same, changed := plainBranch(other); changed || same.String() != "그[관형사:그]" {
 		t.Fatal(same, changed)
 	}
+	path := Branch{Words: []Eojeol{{Parts: []Part{{Text: "a/b", Name: Name{"열", "경로"}, Stem: true}, {Text: "를", Name: Name{"목적격", "를"}}}}}}
+	if got, changed := plainBranch(path); !changed || got.String() != "a/b[열:URI]+를[목적격:를]" || path.Words[0].Parts[0].Name.Form != "경로" {
+		t.Fatal("a path is sent up as a URI, the candidate itself left as it was", got)
+	}
 }

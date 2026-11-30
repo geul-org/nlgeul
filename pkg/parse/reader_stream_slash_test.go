@@ -14,7 +14,7 @@ func TestReaderStreamSlash(t *testing.T) {
 	}
 	st := r.Stream("VR/AR을 본다")
 	seg, ok := st.Next()
-	if !ok || seg.Region != (Span{0, 6}) || firstLine(seg) != "VR/AR[열:경로]+을[목적격:을]" || seg.Ways.Int64() < 2 {
+	if !ok || seg.Region != (Span{0, 6}) || firstLine(seg) != "VR/AR[열:URI]+을[목적격:을]" || seg.Ways.Int64() < 2 {
 		t.Fatal(firstLine(seg))
 	}
 	if got := streamText(r, "VR/AR을 본다"); !strings.Contains(got, "\nVR[열:영숫자] /[기호:빗금] AR[열:영숫자]+을[목적격:을]\n") {

@@ -81,7 +81,7 @@ func TestReaderStreamStructure(t *testing.T) {
 	if d[4].Unit != 3 || !d[4].Glued || !reflect.DeepEqual(d[4].Branches[0].Words, onto) || d[4].Branches[0].Verdict != 1 {
 		t.Fatalf(")을: %+v", d[4])
 	}
-	path := []Eojeol{{Parts: []Part{{Text: "~/a/b", Name: Name{"열", "경로"}, Stem: true}, {Text: "를", Name: Name{"목적격", "를"}}}, End: 6}}
+	path := []Eojeol{{Parts: []Part{{Text: "~/a/b", Name: Name{"열", "URI"}, Stem: true}, {Text: "를", Name: Name{"목적격", "를"}}}, End: 6}}
 	if len(d[5].Branches) != 2 || !reflect.DeepEqual(d[5].Branches[0].Words, path) && !reflect.DeepEqual(d[5].Branches[1].Words, path) {
 		t.Fatalf("~/a/b를: %+v", d[5].Branches)
 	}

@@ -23,7 +23,7 @@ func TestReaderStreamJoinedNames(t *testing.T) {
 		{"02-123-4567 이다", []string{"02-123-4567[열:전화]"}},
 		{"192.168.0.1 이다", []string{"192.168.0.1[열:IP]", "192.168.0.1[열:버전]"}},
 		{"a@b.com 이다", []string{"a@b.com[열:전자우편]"}},
-		{"https://a.b/c 다", []string{"https://a.b/c[열:주소]"}},
+		{"https://a.b/c 다", []string{"https://a.b/c[열:URI]"}},
 		{"--help 다", []string{"--help[열:옵션]"}},
 		{"3:2 다", []string{"3:2[수:비율]"}},
 		{"10:30 다", []string{"10:30[수:시각]", "10:30[수:비율]"}},

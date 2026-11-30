@@ -19,4 +19,8 @@ func TestPlainBranches(t *testing.T) {
 	if got := plainBranches(nil); got != nil {
 		t.Fatal(got)
 	}
+	uri := plainBranches([]Branch{of("a/b.txt", "열", "경로", 1), of("a/b.txt", "열", "파일명", 1), of("a/b.txt", "추정", "체언", 0.4)})
+	if len(uri) != 2 || uri[0].String() != "a/b.txt[열:URI]" || uri[1].String() != "a/b.txt[추정:체언]" {
+		t.Fatal("a path and a file's name of the same letters are one candidate", uri)
+	}
 }
