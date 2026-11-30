@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=sequence
-//ff:what TestStepOf — the word from b to end that tail t makes as the stem is read: the stem and the pieces as parts with their names, hidden letters and written forms; the least verdict (a stem that does not stand has the new word's); the preference of the stem and the pieces, or the tail's weight; whether it ends in a modifying closing, is a determiner, or ends in the linking closing; an auxiliary verb's stem printed with its name
+//ff:what TestStepOf — a name bound by hyphens read as its pieces is valued as its runs are (piecesPref); the word from b to end that tail t makes as the stem is read: the stem and the pieces as parts with their names, hidden letters and written forms; the least verdict (a stem that does not stand has the new word's); the preference of the stem and the pieces, or the tail's weight; whether it ends in a modifying closing, is a determiner, or ends in the linking closing; an auxiliary verb's stem printed with its name
 package parse
 
 import (
@@ -52,5 +52,9 @@ func TestStepOf(t *testing.T) {
 	as := tail{start: 3, as: numName, weight: -1.5, pieces: []piece{{"명", "단위:명", 1, -1, 0, false, ""}}}
 	if e = sc.stepOf(0, 4, as, other); e.pref != -1.5-costPiece+(-1) {
 		t.Fatal("a tail with its own weight", e.pref)
+	}
+	pieces := stemCandidate{kindCandidate{0, boundPiecesKind, 0.9}, "foo-35", ""}
+	if e = sc.stepOf(0, 6, tail{start: 6}, pieces); e.pref != sc.ix.piecesPref("foo-35")-sc.ix.structure(0, nil) || e.verdict != 0.9 || e.word.Parts[0].Name != (Name{Kind: boundPiecesKind}) {
+		t.Fatal("a name bound by hyphens read as its pieces is valued as its runs are", e)
 	}
 }
