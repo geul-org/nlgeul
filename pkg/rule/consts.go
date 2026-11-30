@@ -138,34 +138,35 @@ const (
 
 // Yes/no facts of a piece that PieceIs tests.
 const (
-	PieceStem     = 1 << iota // a stem stands before it (for a stem's restored syllable: letters of the stem stand before it)
-	PieceNum                  // a number stands right before it
-	PieceLone                 // that number is a lone Sino-Korean digit read with no word table
-	PieceWhole                // that number and the piece together are a word (for a suffix read after a nominal: the stem before it and the suffix together are a word of the word table)
-	PieceAdn                  // the word right before it ends in a modifying closing
-	PieceTurned               // its own word is a modifying or a naming form
-	PieceMarked               // it is a new word after a boundary whose letters read as markers
-	PieceLast                 // no piece follows it
-	PieceKeeps                // it is a stem that keeps its last vowel before 어/아 (a 르 or 러 irregular)
-	PieceSole                 // it is a stem whose word is the whole of its unit
-	PieceDet                  // the word right before it is a determiner
-	PieceClosed               // it stands right on its stem and ends its unit, and a sign that ends a sentence (. ? !) stands right after it
-	PieceSame                 // it is a restored syllable that stands in the letters as it is (the piece fused into it left no trace)
-	PieceMisspelt             // it is a stem or a marker whose letters are a wrong way to write another word (the word table gives the stem so; the marker is a closing of the table of closings written wrong)
-	PieceYoOpen               // the particle 요 stands right after it, and it stands right on a stem that ends in a Hangul syllable with no final consonant or right after the suffix 이 on a stem
-	PieceOrder                // the number right before it begins with the prefix 제, or a joint to a following number (의 or 제 and a digit) stands right after it
-	PieceApart                // its letters hold, right after a run of Latin letters, a word the spacing articles write apart
-	PieceConn                 // the word right before it ends in the linking 어/아 and it is an auxiliary's stem with a predicate tail
-	PieceChange               // it is a new word over a place where a run of Latin letters and digits meets a Hangul syllable, and the two sides cut there each read as a known word or such a run
-	PieceGlossed              // its unit's letters are Hangul syllables, and right after them stands a round bracket that holds Han characters alone, as many as those syllables (the letters are their sound: 대곤(大棍))
-	PieceUnitWord             // it is a stem that begins right after a number, and its letters are a unit of the unit table and then a word written after a unit (5년간)
-	PieceBound                // the word right before it ends in a modifying closing and it is the stem of a dependent noun that stands on its modifier (것, 거)
-	PieceModifier             // it is a new word whose letters are a modifier and a known word it modifies written together (못와, 두손, 좀더, 할거): a rebuttal of the new word, which stands behind the two words read apart
-	PieceMain                 // it is a main verb's stem that begins its unit, and its word ends in the linking 어/아 right before an auxiliary verb's stem written onto it (가 in 가봐)
-	PieceQuoted               // it stands right after a quotation mark that closes (는 in 간다"는)
-	PieceCalled               // it ends the letters of its unit that are read, and a comma or an exclamation mark stands right after it (where one who is called is written: 영숙이, 영숙이!)
-	PieceLeads                // it is the copula's stem read as dropped right after a syllable 이 that begins its unit (이+(이)+니: the syllable read as the nominal 이)
-	PieceClipped              // it is a stem read from a shortened form of speech that the standard does not take (놓 from 논 for 놓은)
+	PieceStem      = 1 << iota // a stem stands before it (for a stem's restored syllable: letters of the stem stand before it)
+	PieceNum                   // a number stands right before it
+	PieceLone                  // that number is a lone Sino-Korean digit read with no word table
+	PieceWhole                 // that number and the piece together are a word (for a suffix read after a nominal: the stem before it and the suffix together are a word of the word table)
+	PieceAdn                   // the word right before it ends in a modifying closing
+	PieceTurned                // its own word is a modifying or a naming form
+	PieceMarked                // it is a new word after a boundary whose letters read as markers
+	PieceLast                  // no piece follows it
+	PieceKeeps                 // it is a stem that keeps its last vowel before 어/아 (a 르 or 러 irregular)
+	PieceSole                  // it is a stem whose word is the whole of its unit
+	PieceDet                   // the word right before it is a determiner
+	PieceClosed                // it stands right on its stem and ends its unit, and a sign that ends a sentence (. ? !) stands right after it
+	PieceSame                  // it is a restored syllable that stands in the letters as it is (the piece fused into it left no trace)
+	PieceMisspelt              // it is a stem or a marker whose letters are a wrong way to write another word (the word table gives the stem so; the marker is a closing of the table of closings written wrong)
+	PieceYoOpen                // the particle 요 stands right after it, and it stands right on a stem that ends in a Hangul syllable with no final consonant or right after the suffix 이 on a stem
+	PieceOrder                 // the number right before it begins with the prefix 제, or a joint to a following number (의 or 제 and a digit) stands right after it
+	PieceApart                 // its letters hold, right after a run of Latin letters, a word the spacing articles write apart
+	PieceConn                  // the word right before it ends in the linking 어/아 and it is an auxiliary's stem with a predicate tail
+	PieceChange                // it is a new word over a place where a run of Latin letters and digits meets a Hangul syllable, and the two sides cut there each read as a known word or such a run
+	PieceGlossed               // its unit's letters are Hangul syllables, and right after them stands a round bracket that holds Han characters alone, as many as those syllables (the letters are their sound: 대곤(大棍))
+	PieceUnitWord              // it is a stem that begins right after a number, and its letters are a unit of the unit table and then a word written after a unit (5년간)
+	PieceBound                 // the word right before it ends in a modifying closing and it is the stem of a dependent noun that stands on its modifier (것, 거)
+	PieceModifier              // it is a new word whose letters are a modifier and a known word it modifies written together (못와, 두손, 좀더, 할거): a rebuttal of the new word, which stands behind the two words read apart
+	PieceMain                  // it is a main verb's stem that begins its unit, and its word ends in the linking 어/아 right before an auxiliary verb's stem written onto it (가 in 가봐)
+	PieceQuoted                // it stands right after a quotation mark that closes (는 in 간다"는)
+	PieceCalled                // it ends the letters of its unit that are read, and a comma or an exclamation mark stands right after it (where one who is called is written: 영숙이, 영숙이!)
+	PieceLeads                 // it is the copula's stem read as dropped right after a syllable 이 that begins its unit (이+(이)+니: the syllable read as the nominal 이)
+	PieceClipped               // it is a stem read from a shortened form of speech that the standard does not take (놓 from 논 for 놓은)
+	PieceQuoteShut             // it stands right after a quotation mark that may close what is quoted, drawn as a closing mark or as an opening one written the wrong way round (고 in 간다"고, 좋겠다“고)
 )
 
 // Yes/no facts of a sign that MarkIs tests.

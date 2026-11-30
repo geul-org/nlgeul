@@ -28,8 +28,19 @@ import (
 // dictionary gives after some final endings (갑니다그려): both are read
 // only right after the closings of their rows (closingParticles). 고
 // after an adverbial particle (무엇에고, anyName) is read where the
-// emphatic 가 is, after the particles of anyAfter.
+// emphatic 가 is, after the particles of anyAfter. The last 고 is the
+// particle of quotation (the dictionary's 고, a case particle that marks
+// what stands before it as quoted: "간다"고 했다): the particle table
+// has it not, since on a stem its letters are the closing 고, and it is
+// read only right after a quotation mark that may close (quoted:
+// quoteShuts, and swapShuts, the opening shapes a text writes where
+// the closing one belongs; what the mark closes is what is quoted). The closing 고
+// read there stays beside it ('사과'고 '배'다).
 const emphName = "보조사:가(강조)"
+
+// quoteGoName is the particle of quotation 고 written right onto a sign
+// that closes what is quoted ("간다"+고[부사격:고]).
+const quoteGoName = "부사격:고"
 
 // comparing, together, directional and shortTopics tell kinds of particle apart for
 // chains (linkOf): the particles of comparison, those of company (하고
@@ -92,6 +103,7 @@ var ownParticles = []entry{
 	{name: "보조사:가", form: "가", class: classParticle, slot: rule.LinkTopic, ended: true},
 	{name: "보조사:그려", form: "그려", class: classParticle, slot: rule.LinkTopic, ended: true},
 	{name: anyName, form: "고", class: classParticle, slot: rule.LinkEmph},
+	{name: quoteGoName, form: "고", class: classParticle, slot: rule.LinkAdv, quoted: true},
 }
 
 func (ix *index) addParticles() {

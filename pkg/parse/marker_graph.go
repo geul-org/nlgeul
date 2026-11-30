@@ -86,6 +86,10 @@ func markerGraph(e *entry, whole []string, cases []caseException, lexed bool) in
 		except(g, rule.PieceIs, whyUncalled, fact(rule.PieceCalled), not).Attacks(claim)
 		edges++
 	}
+	if e.quoted {
+		except(g, rule.PieceIs, whyUnquoted, fact(rule.PieceQuoteShut), not).Attacks(claim)
+		edges++
+	}
 	if e.class == classSlot {
 		except(g, rule.SlotOrder, whySlot).Attacks(claim)
 		edges++

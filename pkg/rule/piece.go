@@ -123,4 +123,9 @@ type Piece struct {
 	Called   bool
 	Leads    bool
 	Clipped  bool
+	// QuoteShut tells that the piece stands right after a quotation
+	// mark that may close what is quoted: one drawn as a closing mark
+	// (Quoted) or one drawn as an opening mark, which a text may write
+	// where the closing one belongs (좋겠다“고).
+	QuoteShut bool
 }
