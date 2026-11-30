@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=2
-//ff:what growAlone — the candidates kept at b, each grown by one word from b to j of no markers; a word of the word table that only stands alone grows none of the candidates whose last word ends in a modifying closing or is a determiner (afterAdn, for the kind the stem stands as), and where a determiner ends is kept
+//ff:what growAlone — the candidates kept at b, each grown by one word from b to j of no markers; a word of the word table that only stands alone grows none of the candidates whose last word ends in a modifying closing or is a determiner (afterAdn, for the kind the stem stands as), and where a determiner ends, and where a nominal of the word table ends (nounEnds), is kept
 package parse
 
 func (sc *scan) growAlone(cands []*path, kept []*path, e step, b, j int) []*path {
@@ -13,6 +13,7 @@ func (sc *scan) growAlone(cands []*path, kept []*path, e step, b, j int) []*path
 			cands = append(cands, grow(p, r))
 		}
 		sc.detEnds[j] = sc.detEnds[j] || e.det
+		sc.nounEnds[j] = sc.nounEnds[j] || e.kind == kindNominal
 	}
 	return cands
 }

@@ -24,7 +24,9 @@ import "github.com/geul-org/nlgeul/pkg/rule"
 // tells that a mark that closes the words before it (stopAt) ends the
 // tail: the readers that ask how letters read see such a tail, but no
 // word grows with it (extend), as the mark is a word of its own
-// (stopWords).
+// (stopWords). nounAfter tells that a fused form of 거 read only after a
+// modifying closing stands right after a nominal with no marker too
+// (holdsBound: 우리+거+(는)).
 type tail struct {
 	start     int
 	pieces    []piece
@@ -46,4 +48,5 @@ type tail struct {
 	boundTypo bool
 	clipped   bool
 	stopped   bool
+	nounAfter bool
 }

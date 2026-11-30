@@ -4,6 +4,7 @@ package parse
 
 func (sc *scan) prepare() {
 	sc.inside, sc.atoms, sc.numEnds, sc.adnEnds, sc.detEnds, sc.connEnds = make([]bool, len(sc.s)+1), map[int]atom{}, map[int]bool{}, map[int]bool{}, map[int]bool{}, map[int]bool{}
+	sc.nounEnds = map[int]bool{}
 	sc.ordEnds = map[int]bool{}
 	sc.marks = make([]map[int]bool, len(sc.s)+1)
 	whole := runsOf(sc.s)
