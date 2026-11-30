@@ -16,7 +16,7 @@ func TestReaderStreamPlainDots(t *testing.T) {
 		{"6.25", "6.25", true, true}, {"7.4", "7.4", true, false}, {"1971.3", "1971.3", true, false},
 		{"18.30", "18.30", false, true}, {"13.40", "13.40", false, true},
 		{"6.75", "6.75", false, false}, {"0.5", "0.5", false, false}, {"25.61", "25.61", false, false}, {"1971.13", "1971.13", false, false},
-		{"6.25에", "6.25", true, true}, {"11.20.", "11.20", true, true},
+		{"6.25에", "6.25", true, true},
 	} {
 		seg, _ := r.Stream(c.text).Next()
 		got := streamText(r, c.text)

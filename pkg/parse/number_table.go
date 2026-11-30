@@ -157,7 +157,8 @@ const (
 // written after the numbers of a date, 1919. 3. 1., 10. 1.~10. 12.):
 // a month and a day (1.28.) and a year and a month (1961.12.). They
 // come before the full stop's own joins: two numbers with a full stop
-// after them are a date before a decimal. Without the full stop after
+// after them are a date before a decimal, and the date holds that full
+// stop (dateStopShapes: 1.28.[수:날짜]). Without the full stop after
 // them the date stands behind the decimal (plainShapes: 2.5, 3.1이닝).
 var stopShapes = []rule.Shape{
 	{Of: "날짜:.", Min: 2, Max: 2, Lens: [][2]int{{1, 2}}, Vals: [][2]int{{1, 12}, {1, 31}}},
@@ -181,6 +182,15 @@ var plainShapes = []rule.Shape{
 	{Of: "시각:.", Min: 2, Max: 2, Lens: [][2]int{{1, 2}, {2, 2}}, Vals: [][2]int{{0, 24}, {0, 59}}},
 }
 
+// dateName is what numbers joined into a date are called (shownAs).
+// dateStopShapes are the shapes of a date written with full stops whose
+// last full stop, written right after its last number, is a letter of
+// the date (dateStopStart: 2005.3.1., 1.28., 1961.12.): the date of
+// three numbers (signShapes) and the two dates of two (stopShapes).
+const dateName = numName + ":날짜"
+
+var dateStopShapes = append([]rule.Shape{signShapes['.'][0]}, stopShapes...)
+
 // nameSigns are the signs that join two runs of Latin letters and
 // digits into one name when they are not both numbers: a slash joins
 // the parts of a path (a/b), a hyphen two words that belong together
@@ -203,7 +213,7 @@ var signOrder = []rune("," + tildeSigns + "-:/.–")
 var shownAs = map[string]string{
 	"자릿수": numName,
 	"소수점": decimalName,
-	"날짜":  numName + ":날짜",
+	"날짜":  dateName,
 	"시각":  numName + ":시각",
 	"범위":  rangeName,
 	"비율":  numName + ":비율",

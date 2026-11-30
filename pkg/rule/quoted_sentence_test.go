@@ -1,5 +1,5 @@
 //ff:func feature=rule type=rule control=iteration dimension=1
-//ff:what TestQuotedSentence — applies (+1, with the name of the closing as evidence) when the word right before the candidate is a closing mark and the word before that, or before the sign that ends a sentence between them, ends in a closing; not (-1) when that word ends in a nominal, when the word before is no closing mark, when the sign that ends a sentence is the only word before the mark, or when there is no word or no candidate; Not turns both round
+//ff:what TestQuotedSentence — applies (+1, with the name of the closing as evidence) when the word right before the candidate is a closing mark and the word before that, or before the sign that ends a sentence between them, ends in a closing; not (-1) when that word ends in a nominal, when the word before is no closing mark, when the sign that ends a sentence is the only word before the mark, when the word before the mark has a stem and only its last name is such a sign (it is not skipped), or when there is no word or no candidate; Not turns both round
 package rule
 
 import (
@@ -30,6 +30,7 @@ func TestQuotedSentence(t *testing.T) {
 		{"noun", ctxOf(shut, noun), false, -1, ""},
 		{"no mark before", ctxOf(closing, closing), false, -1, nil},
 		{"stop alone", ctxOf(shut, Near{Last: "기호:마침표"}), false, -1, ""},
+		{"stem that ends in a stop", ctxOf(shut, Near{Stem: "1.2.", Kind: "수:날짜", Last: "기호:마침표"}, closing), false, -1, "기호:마침표"},
 		{"no word before the mark", ctxOf(shut), false, -1, ""},
 		{"no word", ctxOf(), false, -1, nil},
 		{"no candidate", toulmin.NewContext(), false, -1, nil},
