@@ -124,6 +124,7 @@ const (
 	whyApart         = "앞뒤가 모두 빈칸이다"
 	whyArrow         = "붙임표나 등호와 맞닿아 있다"
 	whyMated         = "짝이 되는 기호도 앞뒤를 띄어 썼다"
+	whyNotFramed     = "어절의 양 끝에 선 짝이 아니다"
 	whyBySign        = "다른 기호와 맞닿아 있다"
 	whyBareLine      = "입력 줄에 글자도 숫자도 없다"
 	whyDrawn         = "문장 부호가 아닌 기호와 이어져 있다"

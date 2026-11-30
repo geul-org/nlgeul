@@ -47,4 +47,8 @@ func TestSpread(t *testing.T) {
 	if p := wide[0].Branches[1].Words[0].Parts[0]; len(wide[0].Branches) != 2 || wide[0].Branches[0].Words[0].Parts[0].Name.Kind != openName || p.Name != (Name{"전각", "기호"}) || p.Depth != 0 {
 		t.Fatal("the shape of the head after its reading as a sign of a pair", wide)
 	}
+	wall := spread([]Contest{{Text: "│", Branches: []Branch{headedBranch}}}, unit{text: "│", head: 1, name: pairName, candidates: []pairing{{openName, 1, 1}}, bare: true})
+	if p := wall[0].Branches[1].Words[0].Parts[0]; len(wall[0].Branches) != 2 || wall[0].Branches[0].Words[0].Parts[0].Name.Kind != openName || p.Name != (Name{"기호", "상자 그림"}) || p.Depth != 0 {
+		t.Fatal("a wall of a table as its letter keeps its kind", wall)
+	}
 }

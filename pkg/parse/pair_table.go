@@ -25,11 +25,16 @@ var pairOrder = data.Must(data.Runes("pairs", 5))
 // inside a word (it's, O'Brien); a space stands on both sides of it,
 // or a hyphen or an equals sign right next to it (x < y, ->, =>, <=);
 // a digit stands right before it (3″, 5′: the sign is the number's
-// unit of measure there, the unit table's).
+// unit of measure there, the unit table's); it does not stand at one
+// end of a word (the letters between two spaces) that the same sign
+// stands at both ends of (barEnds: │50퍼센트│ is read so, a wall of a
+// table drawn between cells is not; such a sign keeps the kind it falls
+// into by default beside its candidates: handNamed, frameName).
 const (
 	barWord = 1 << iota
 	barApart
 	barDigit
+	barEnds
 )
 
 // Which quotation mark a sign of a pair is, whatever its shape (the

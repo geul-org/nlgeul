@@ -14,7 +14,7 @@ import (
 // place speaks against its shape.
 func sideAgainst(sign rune, row pairRow, name string) int {
 	switch {
-	case name == openName && row.shuts:
+	case name == openName && row.shuts && row.quote != 0:
 		return rule.MarkAfterWord | rule.MarkQuoted
 	case name == openName && strings.ContainsRune(swapShuts, sign):
 		return rule.MarkShutSide

@@ -1,5 +1,5 @@
 //ff:func feature=parse type=rule control=sequence
-//ff:what pairGraph — the judgment graph of one candidate of a sign of a pair: the claim "this sign opens a pair" or "this sign closes a pair", and the exceptions against it: for a closing candidate that no sign of its kind may stand open, for the opening candidate of a quotation mark written the same way at both ends that one of its kind may stand open and that a mark that ends a sentence stands right before it (다." — defeated when a word is written right after it: 다."그), and what the sign's row bars (it stands inside a word, right after a digit — ″ ′, a number's unit of measure there —, apart with a space on both sides — defeated when the sign that pairs with it is written apart too: < 제목 > —, or next to a hyphen or an equals sign); a quotation mark's candidate is also lowered by a rebuttal (forceQuoteSide) where its place speaks against it (sideAgainst: 좋다"고 and "라고 as an opening, ”두 as a closing); the number of edges is returned
+//ff:what pairGraph — the judgment graph of one candidate of a sign of a pair: the claim "this sign opens a pair" or "this sign closes a pair", and the exceptions against it: for a closing candidate that no sign of its kind may stand open, for the opening candidate of a quotation mark written the same way at both ends that one of its kind may stand open and that a mark that ends a sentence stands right before it (다." — defeated when a word is written right after it: 다."그), and what the sign's row bars (it stands inside a word, right after a digit — ″ ′, a number's unit of measure there —, apart with a space on both sides — defeated when the sign that pairs with it is written apart too: < 제목 > —, or next to a hyphen or an equals sign, or not at the end of a word the same sign stands at both ends of — the first letter for an opening candidate, the last for a closing one: frameFact, │50퍼센트│); a quotation mark's candidate is also lowered by a rebuttal (forceQuoteSide) where its place speaks against it (sideAgainst: 좋다"고 and "라고 as an opening, ”두 as a closing); the number of edges is returned
 package parse
 
 import (
@@ -36,6 +36,9 @@ func pairGraph(sign rune, row pairRow, name string) (*toulmin.Graph, int) {
 	}
 	if row.bars&barDigit != 0 {
 		bar(except(g, rule.MarkIs, whyAfterDigit, &rule.Bits{Of: "mark", Mask: rule.MarkAfterDigit}))
+	}
+	if row.bars&barEnds != 0 {
+		bar(except(g, rule.MarkIs, whyNotFramed, &rule.Bits{Of: "mark", Mask: frameFact(name)}, not))
 	}
 	if row.bars&barApart != 0 {
 		apart := except(g, rule.MarkIs, whyApart, &rule.Bits{Of: "mark", Mask: rule.MarkApart})

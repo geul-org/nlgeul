@@ -65,6 +65,14 @@ func TestPairGraph(t *testing.T) {
 		{'>', shutName, 4, rule.Mark{Facts: rule.MarkApart | rule.MarkMated}, false, false},
 		{'`', openName, 0, word, true, false},
 		{'`', openName, 0, rule.Mark{Facts: rule.MarkApart}, true, false},
+		{'│', openName, 4, rule.Mark{Facts: rule.MarkFrameOpen}, true, false},
+		{'│', openName, 4, rule.Mark{Facts: rule.MarkFrameOpen | rule.MarkOpened}, false, false},
+		{'│', openName, 4, rule.Mark{}, false, false},
+		{'│', openName, 4, rule.Mark{Facts: rule.MarkFrameShut}, false, false},
+		{'│', shutName, 2, rule.Mark{Facts: rule.MarkFrameShut | rule.MarkOpened}, true, false},
+		{'│', shutName, 2, rule.Mark{Facts: rule.MarkFrameShut}, false, false},
+		{'│', shutName, 2, rule.Mark{Facts: rule.MarkOpened}, false, false},
+		{'│', shutName, 2, rule.Mark{Facts: rule.MarkFrameOpen | rule.MarkOpened}, false, false},
 	}
 	for _, c := range cases {
 		g, edges := pairGraph(c.sign, pairRows[c.sign], c.name)

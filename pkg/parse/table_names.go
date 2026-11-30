@@ -13,7 +13,7 @@ var tailNames = map[string]int{"-": 0, "형용사": rule.TailAdj, "동사": rule
 
 var pairRoles = map[string]int{"열기": pairOpens, "닫기": pairShuts}
 
-var pairBars = map[string]int{"헷갈림": pairUnsure, "낱말 속 안 됨": barWord, "띄어 쓴 자리 안 됨": barApart, "숫자 뒤 안 됨": barDigit}
+var pairBars = map[string]int{"헷갈림": pairUnsure, "낱말 속 안 됨": barWord, "띄어 쓴 자리 안 됨": barApart, "숫자 뒤 안 됨": barDigit, "어절 양 끝의 짝만": barEnds}
 
 // pairQuotes tell which quotation mark a sign of a pair is (- for a
 // sign that is none): a double one or a single one, whatever its shape.

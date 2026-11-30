@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestCutterFacts — what stands right on each side of the sign at a place (nothing at the sentence's edge), a space or an edge on both sides sets MarkApart, a hyphen or an equals sign right next to it sets MarkArrow; a mark that ends a sentence right before it sets MarkAfterStop; where a quotation mark is written is told (sides: MarkOpenSide, MarkShutSide, MarkQuoted); the facts that hang on what stands open are not set
+//ff:what TestCutterFacts — what stands right on each side of the sign at a place (nothing at the sentence's edge), a space or an edge on both sides sets MarkApart, a hyphen or an equals sign right next to it sets MarkArrow; a mark that ends a sentence right before it sets MarkAfterStop; where a quotation mark is written is told (sides: MarkOpenSide, MarkShutSide, MarkQuoted); a wall of a table at an end of a word it stands at both ends of is told (framed: MarkFrameOpen, MarkFrameShut); the facts that hang on what stands open are not set
 package parse
 
 import (
@@ -33,6 +33,8 @@ func TestCutterFacts(t *testing.T) {
 		{"까?」", 2, 0, 0, rule.MarkAfterStop},
 		{"요…”", 2, 0, 0, rule.MarkAfterStop},
 		{"#2.\"#", 3, 0, 0, 0},
+		{"│반│", 0, 0, rule.SideHangul, rule.MarkFrameOpen | rule.MarkOpenSide},
+		{"│반│", 2, rule.SideHangul, 0, rule.MarkFrameShut | rule.MarkShutSide},
 	}
 	for _, c := range cases {
 		m := newCutter(ix, c.text, false).facts(c.at)

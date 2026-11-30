@@ -197,6 +197,8 @@ const (
 	MarkTouched                // a sign other than itself that is no punctuation mark of a sentence stands right next to it (=>, |-, ★☆; a sign of the unit table read with the number before it is none: 5%↓)
 	MarkMateOpened             // no sign of its pair's kind stands open before it, and a quotation mark of another shape of its own mark does (a double mark for a double one, a single mark for a single one: “ before ", ' before ’)
 	MarkJoins                  // it is one hyphen cut out as a unit of its own between two amounts written with no space: a word of the unit table right after a digit stands right before it and a digit right after it (2021년-2030년)
+	MarkFrameOpen              // it is the first letter of its word (the letters between two spaces) and the same sign is the last, with letters between them and no other of the sign among those (│50퍼센트│: a cell's two walls)
+	MarkFrameShut              // it is the last letter of such a word: the same sign is the first, with letters between them and no other of the sign among those
 )
 
 // The facts a list is asked for (List.Of).
