@@ -1,5 +1,5 @@
 //ff:func feature=parse type=rule control=iteration dimension=1
-//ff:what TestBoundWrong — a stem of words bound by a slash or a hyphen with a word the table gives as misspelt is wrong; not one of words that are not, one with no sign, or a word alone
+//ff:what TestBoundWrong — a stem of words bound by a slash or a hyphen with a word the misses table gives as misspelt is wrong; not one of words that are not, one with no sign, or a word alone
 package parse
 
 import "testing"

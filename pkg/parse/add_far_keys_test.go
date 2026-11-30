@@ -1,10 +1,11 @@
 //ff:func feature=parse type=rule control=sequence
-//ff:what TestAddFarKeys — the keys of the tables longer than a new word's stem (newStemMax) are noted with their last letter taken off and each of their beginnings, and the longest key of all; the keys of the closed-set words, the word table, the changed forms of its stems and its wrong ways to write a word count; without a table only the closed-set words do
+//ff:what TestAddFarKeys — the keys of the tables longer than a new word's stem (newStemMax) are noted with their last letter taken off and each of their beginnings, and the longest key of all; the keys of the closed-set words, the word table, the changed forms of its stems and the misses table's wrong ways to write a word count; without a table only the closed-set words do
 package parse
 
 import "testing"
 
 func TestAddFarKeys(t *testing.T) {
+	withStemMisses(t, stemMiss{"대한민국임시정부수립기렴일", "대한민국임시정부수립기념일", kindNominal})
 	r := streamReader(t, "words-far.tsv")
 	const long = "대한민국임시정부수립기념일"
 	if !r.ix.farKeys[long] || !r.ix.farBases["대한민국임시정부수립기념"] || !r.ix.keyPrefixes["대한민국임시정부수립기념일"] || !r.ix.keyPrefixes["대한민국임시정부수립"] || r.ix.keyPrefixes["고양이"] {

@@ -1,5 +1,5 @@
 //ff:func feature=parse type=rule control=iteration dimension=1
-//ff:what TestMisspelt — the right form of a misspelt stem is named by the kinds both lines give and judged by those kinds' graphs, told that it is a misspelt form: it stands, lower than the right form written right and above 0, where its kind takes the tail; it does not where the kind takes no such tail or the kinds share none; in the first layer it stands whole, and known is as before
+//ff:what TestMisspelt — the right form of a misspelt stem is named by the kinds both lines give (the misses table's and the word table's) and judged by those kinds' graphs, told that it is a misspelt form: it stands, lower than the right form written right and above 0, where its kind takes the tail; it does not where the kind takes no such tail or the kinds share none; in the first layer it stands whole, and known is as before
 package parse
 
 import (

@@ -1,5 +1,5 @@
 //ff:type feature=parse type=model
-//ff:what typoClosing — one row of the closed table of closings written wrong: the letters it is written with (its form and the final consonant it puts under the syllable before it, if any) and the name of the right closing it stands for
+//ff:what typoClosing — a closing written wrong as the misses table gives it: the letters it is written with (its form and the final consonant it puts under the syllable before it, if any) and the name of the right closing it stands for
 package parse
 
 // Form and Lead are those of an entry (a form of whole syllables has

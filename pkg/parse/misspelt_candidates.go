@@ -6,7 +6,7 @@ import "github.com/geul-org/nlgeul/pkg/rule"
 
 // It is knownCandidates's second layer for a misspelt stem: in the first
 // layer every kind counts as standing. The right form's own count is the
-// stem's (the count of a misspelt line is 0, nothing was counted).
+// stem's (a stem written wrong has no count of its own, nothing was counted).
 // A right form that is a closed-set word has the kind of its set too,
 // and is named by the set as knownCandidates names it (and by the
 // table's kind too, when the table lists the right form as that kind).

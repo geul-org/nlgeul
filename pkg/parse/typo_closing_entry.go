@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=sequence
-//ff:what typoClosingEntry — the entry that reads a closing written wrong, made from the entry of the right closing: a copy of it with the form and lead it is written with, the place it attaches after (a form that leaves out the right closing's final consonant only after a vowel), the letters it is written with, and the right closing as it is printed
+//ff:what typoClosingEntry — the entry that reads a closing written wrong, made from the entry of the right closing: a copy of it with the form and lead it is written with, the place it attaches after (a form that leaves out the right closing's final consonant only after a vowel), the letters it is written with, and the right closing as it is printed (rightShown)
 package parse
 
 import "github.com/geul-org/nlgeul/pkg/rule"
@@ -23,9 +23,6 @@ func typoClosingEntry(right *entry, row typoClosing) *entry {
 		e.after = rule.AfterVowel
 	}
 	e.wrote = rule.LeadText(row.Lead) + row.Form
-	e.right = right.form
-	if right.lead != 0 {
-		e.right = "(" + rule.LeadText(right.lead) + ")" + right.form
-	}
+	e.right = rightShown(right)
 	return &e
 }

@@ -1,5 +1,5 @@
 //ff:func feature=parse type=rule control=sequence
-//ff:what TestPartTypo — a word of a bound stem that the word table gives as a wrong way to write another word comes back as the right form with the verdict of the right form as a misspelt form (below a word written right); not when the right form does not take what follows, and a word the table does not give as misspelt comes back as it is with 0
+//ff:what TestPartTypo — a word of a bound stem that the misses table gives as a wrong way to write another word comes back as the right form with the verdict of the right form as a misspelt form (below a word written right); not when the right form does not take what follows, and a word the misses table does not give as misspelt comes back as it is with 0
 package parse
 
 import (

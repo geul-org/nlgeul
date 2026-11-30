@@ -30,8 +30,8 @@ package rule
 // unit, and that a full stop, a question mark or an exclamation mark
 // stands right after it in the unit's letters. Misspelt tells that the
 // stem's or the marker's letters are a wrong way to write another word (a
-// stem the word table gives so, whose form the stem then is; a closing
-// of the table of closings written wrong, whose form the closing then is).
+// stem or a closing the misses table gives so, whose form the stem or
+// the closing then is).
 // YoOpen tells that the auxiliary particle 요 stands right after the
 // piece and that the piece stands right on its stem, the stem ending in a
 // Hangul syllable with no final consonant, or right after the suffix 이

@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=2
-//ff:what TestReaderStreamTypo — end to end with the table of testdata that has a misspelt form (맞기 for 맡기): the misspelt stem is printed as the right form with 오타정정 and the written form, below the same tail written right, with the candidates it had before still there (the new word, the verb and the naming 기 with the particle); a bare 맞기 and 맞기가 have no such candidate; the right form is printed as before; with no word table or a table of four columns there is none either
+//ff:what TestReaderStreamTypo — end to end with the word table of testdata, which has the right form of a misspelt form the misses table gives (맞기 for 맡기): the misspelt stem is printed as the right form with 오타정정 and the written form, below the same tail written right, with the candidates it had before still there (the new word, the verb and the naming 기 with the particle); a bare 맞기 and 맞기가 have no such candidate; the right form is printed as before; with no word table, or with a word table that has no line of 맡기, there is none either
 package parse
 
 import (

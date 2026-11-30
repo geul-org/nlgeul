@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=2
-//ff:what TestReaderStreamTypoClosing — end to end with the table of testdata: each closing of the table of closings written wrong is read as the right closing with the letters it is written with kept (할께, 주께 with the final ㄹ left out, 먹을께, 갈껄, 할찌, 할쑤록, 할려면, 먹을려고, 갈려고, 했읍니다, 있슴, 좋구만, 학생이예요, 거에요, 들을께), the right closing's stem kept apart from the stem under a final consonant (갈려고 next to the 려고 after 갈); a closing the right form cannot follow (예쁠려고 after an adjective, 책께 with no final ㄹ and no vowel before 께) is not read with a stem of the table, nor a verb stem written wrong
+//ff:what TestReaderStreamTypoClosing — end to end with the word table of testdata: each closing the misses table gives as written wrong is read as the right closing with the letters it is written with kept (할께, 주께 with the final ㄹ left out, 먹을께, 갈껄, 할찌, 할쑤록, 할려면, 먹을려고, 갈려고, 했읍니다, 있슴, 좋구만, 학생이예요, 거에요, 들을께), the right closing's stem kept apart from the stem under a final consonant (갈려고 next to the 려고 after 갈); a closing the right form cannot follow (예쁠려고 after an adjective, 책께 with no final ㄹ and no vowel before 께) is not read with a stem of the table, nor a verb stem written wrong
 package parse
 
 import (

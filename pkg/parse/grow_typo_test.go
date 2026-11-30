@@ -23,6 +23,7 @@ func TestGrowTypo(t *testing.T) {
 	if got := sc.growTypo(nil, kept[:1], tl, det, 0, 2); len(got) != 1 || !sc.detEnds[2] {
 		t.Fatal("a determiner is marked where it ends", got, sc.detEnds)
 	}
+	withStemMisses(t, stemMiss{"아이구", "아이고", kindInterjection})
 	ix, err := newIndex(Options{Words: "testdata/words-typo-alone.tsv", Layers: layerCost})
 	if err != nil {
 		t.Fatal(err)

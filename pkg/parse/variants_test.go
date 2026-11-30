@@ -53,6 +53,6 @@ func TestVariants(t *testing.T) {
 		t.Fatal("a misspelt verb stem does not take a particle", got)
 	}
 	if got = sc.variants(0, tail{start: 2, base: '기', pieces: conn}); len(got) != 1 {
-		t.Fatal("no misspelt read without the misspelt line", got)
+		t.Fatal("no misspelt read without the right form's line in the word table", got)
 	}
 }

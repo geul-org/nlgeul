@@ -1,14 +1,14 @@
 //ff:func feature=parse type=helper control=iteration dimension=1
-//ff:what writtenForms — the words given and the wrong ways a closed table writes them (a written form to the word it stands for): the forms a stem of those words may be written in
+//ff:what writtenForms — the words given and the forms the misses table writes them wrong in (a stem written wrong whose right form is one of the words): the forms a stem of those words may be written in, in order, each once
 package parse
 
 import "slices"
 
-func writtenForms(words []string, typos map[string]string) []string {
+func writtenForms(words []string, misses []stemMiss) []string {
 	out := slices.Clone(words)
-	for wrote, right := range typos {
-		if slices.Contains(words, right) {
-			out = append(out, wrote)
+	for _, m := range misses {
+		if slices.Contains(words, m.right) && !slices.Contains(out, m.wrong) {
+			out = append(out, m.wrong)
 		}
 	}
 	slices.Sort(out)

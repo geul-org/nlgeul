@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=sequence
-//ff:what TestTypoCandidates — a tail after the letters of a misspelt form is read once more showing the right form and keeping the letters, with the kinds of the misspelt line; the tail already read is kept in front; no read when the right form does not take the tail, or the letters are no misspelt form
+//ff:what TestTypoCandidates — a tail after the letters of a misspelt form is read once more showing the right form and keeping the letters, with the kinds of the misses table's line; the tail already read is kept in front; no read when the right form does not take the tail, or the letters are no misspelt form
 package parse
 
 import (

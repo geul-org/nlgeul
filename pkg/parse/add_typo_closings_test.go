@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=2
-//ff:what TestAddTypoClosings — every row of the table of closings written wrong finds the right closing by its name among the closings of the tables and has an entry in the index, with the letters it is written with and the right closing as it is printed (in brackets for a final consonant); there are as many such entries as rows; a row whose name the tables do not have makes no entry
+//ff:what TestAddTypoClosings — every closing the misses table gives as written wrong (typoClosings) finds the right closing by its name among the closings of the tables and has an entry in the index, with the letters it is written with and the right closing as it is printed (in brackets for a final consonant); there are as many such entries as those closings; a row whose name the tables do not have makes no entry
 package parse
 
 import (

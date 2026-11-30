@@ -1,5 +1,5 @@
 //ff:func feature=parse type=rule control=sequence
-//ff:what TestMisspeltClosed — the right form of a misspelt stem that is a closed-set word (꺼 for the dependent noun 거) stands with its set's kind though the word table has no line for it, and is named by its set (의존명사:거) when it stands as that set's kind, and by the table's kind too where the table lists the word (거 is there as a noun: 열쇠:체언, the same verdict); the right form of a word the table alone knows is named by its kind as before
+//ff:what TestMisspeltClosed — the right form of a misspelt stem that is a closed-set word (꺼 for the dependent noun 거, a line of the misses table) stands with its set's kind though the word table has no line for it, and is named by its set (의존명사:거) when it stands as that set's kind, and by the table's kind too where the table lists the word (거 is there as a noun: 열쇠:체언, the same verdict); the right form of a word the table alone knows is named by its kind as before
 package parse
 
 import (

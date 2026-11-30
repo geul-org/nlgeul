@@ -206,7 +206,7 @@ var shortPronouns = contractLists[setPronoun]
 // under it that are written with 꺼 for 거 (껀 for 건, 껄 for 걸): read
 // as 건 and 걸 are, only right after a modifying closing, with the stem
 // written wrong (the last column is the letters of it). A closed
-// table, read with a word table as 꺼 is (typoKeys). 께 (거 with 이) is
+// table, read with a word table as 꺼 is (stemMisses). 께 (거 with 이) is
 // not in it.
 var typoContracts = contractLists[setTypo]
 
