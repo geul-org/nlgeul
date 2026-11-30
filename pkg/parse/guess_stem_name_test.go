@@ -1,5 +1,5 @@
 //ff:func feature=parse type=helper control=iteration dimension=1
-//ff:what TestGuessStemName — the guessed name of a stem no table lists: the name its candidate is given when it has one, 추정:용언 before a predicate's tail, 추정:체언 before particles, the copula or nothing; no name for letters that are all signs and for a run of Hangul consonant letters alone
+//ff:what TestGuessStemName — the guessed name of a stem no table lists: the name its candidate is given when it has one, 추정:용언 before a predicate's tail, 추정:체언 before particles, the copula or nothing; 숨김:자음 for one consonant letter written two or more times where no predicate's tail follows; no name for letters that are all signs and for any other run of Hangul consonant letters alone
 package parse
 
 import (
@@ -25,8 +25,17 @@ func TestGuessStemName(t *testing.T) {
 	if got := guessStemName("", "->", rule.TailBare); got != (Name{}) {
 		t.Fatal("letters that are all signs", got)
 	}
-	if got := guessStemName("", "ㅂㅂㅂ", rule.TailCase); got != (Name{}) {
-		t.Fatal("a run of consonant letters alone", got)
+	if got := guessStemName("", "ㅂㅂㅂ", rule.TailCase); got != (Name{"숨김", "자음"}) {
+		t.Fatal("one consonant letter written again and again", got)
+	}
+	if got := guessStemName("", "ㅂㅂㅂ", rule.TailPred); got != (Name{}) {
+		t.Fatal("the same before a predicate's tail", got)
+	}
+	if got := guessStemName("", "ㅂㅈ", rule.TailCase); got != (Name{}) {
+		t.Fatal("a run of different consonant letters", got)
+	}
+	if got := guessStemName("", "ㅂ", rule.TailBare); got != (Name{}) {
+		t.Fatal("one consonant letter alone", got)
 	}
 	if got := guessStemName("", "ㅂ뚜", rule.TailCase); got != (Name{"추정", "체언"}) {
 		t.Fatal("a consonant letter with a syllable", got)

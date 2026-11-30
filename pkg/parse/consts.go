@@ -61,7 +61,8 @@ const (
 // nothing after it and whose letters are a run of Hangul syllables
 // written twice (twiceRun: 휘뚱휘뚱), the shape of a word that mimics
 // a sound or a look; it is a candidate beside the nominal's, behind it.
-// guessKind is the kind of the three, and of guessUnitName.
+// guessKind is the kind of the three, and of guessUnitName. A stem of
+// consonant letters that hide a name is named hideConsonantName instead.
 const (
 	guessNounName = "추정:체언"
 	guessPredName = "추정:용언"

@@ -51,14 +51,27 @@ const (
 
 // hideKind and bulletKind are the kinds (the first column of a name)
 // whose candidates are judged by where the sign stands (formGraph):
-// 가림, a sign written for what is kept back (○○○, △△동, ××시), and
+// 숨김, a sign written for what is kept back (○○○, △△동, ××시), and
 // 글머리, a shape that marks an item at the head of a line (● 첫째).
-// forceNoHide is the force of the rebuttal that lowers 가림 where
+// forceNoHide is the force of the rebuttal that lowers 숨김 where
 // nothing in the sign's place tells it (one sign alone); it is the
 // force of the other rebuttals of a sign (forceDashSum) and was not
 // fitted to the answer sheet.
 const (
-	hideKind    = "가림"
+	hideKind    = "숨김"
 	bulletKind  = "글머리"
 	forceNoHide = forceDashSum
+)
+
+// hideConsonantName names a stem no table lists whose letters hide a
+// name behind Hangul consonant letters: the same consonant letter
+// written two or more times (sameConsonants: ㅇㅇㅇ), or one consonant
+// letter with the title hideTitle written onto it (hiddenTitle: ㄱ씨).
+// It is the kind of the signs written for what is kept back (hideKind:
+// ○○○) and in it what the letters are, consonant letters. A word of
+// the word table written so (ㅋㅋㅋ) is that word: these letters are
+// read so only where no table lists them.
+const (
+	hideConsonantName = "숨김:자음"
+	hideTitle         = '씨'
 )

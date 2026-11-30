@@ -1,5 +1,5 @@
 //ff:func feature=parse type=rule control=iteration dimension=1
-//ff:what TestFormGraph — the graph of a name of a sign of the tables of special letters by its place: a touched name does not stand in a run of signs that draw; 가림 is lowered where the sign stands alone, one ○, and stands whole at a unit's edge or in a row; 글머리 stands only as one sign at an input line's start with a space after it; any other name stands anywhere; the numbers of edges returned
+//ff:what TestFormGraph — the graph of a name of a sign of the tables of special letters by its place: a touched name does not stand in a run of signs that draw; 숨김 is lowered where the sign stands alone, one ○, and stands whole at a unit's edge or in a row; 글머리 stands only as one sign at an input line's start with a space after it; any other name stands anywhere; the numbers of edges returned
 package parse
 
 import (
@@ -22,10 +22,10 @@ func TestFormGraph(t *testing.T) {
 		{"기호:원", false, 0, rule.Mark{Run: 1, Facts: rule.MarkTouched}, 1},
 		{"기호:원", true, 1, rule.Mark{Run: 1, Facts: rule.MarkTouched}, 0},
 		{"기호:원", true, 1, rule.Mark{Run: 1}, 1},
-		{"가림:원", false, 1, rule.Mark{Run: 1}, low},
-		{"가림:원", false, 1, rule.Mark{Run: 2}, 1},
-		{"가림:원", false, 1, rule.Mark{Run: 1, Facts: rule.MarkEnds}, 1},
-		{"가림:원", true, 2, rule.Mark{Run: 1, Facts: rule.MarkTouched | rule.MarkRepeated}, 0},
+		{"숨김:원", false, 1, rule.Mark{Run: 1}, low},
+		{"숨김:원", false, 1, rule.Mark{Run: 2}, 1},
+		{"숨김:원", false, 1, rule.Mark{Run: 1, Facts: rule.MarkEnds}, 1},
+		{"숨김:원", true, 2, rule.Mark{Run: 1, Facts: rule.MarkTouched | rule.MarkRepeated}, 0},
 		{"글머리:검은 원", false, 3, rule.Mark{Run: 1, Facts: head}, 1},
 		{"글머리:검은 원", false, 3, rule.Mark{Run: 2, Facts: head | rule.MarkRepeated}, 0},
 		{"글머리:검은 원", false, 3, rule.Mark{Run: 1, Facts: rule.MarkSpaced}, 0},
