@@ -6,7 +6,7 @@ import "testing"
 
 func TestBoundBeforeRuleStream(t *testing.T) {
 	boundCases(t, []boundCase{
-		{"그는 알 수 있다", "알", "알[열쇠:체언]", "알[열쇠:동사]+(ㄹ)[꾸밈:ㄹ]"},
-		{"그는 알 인구", "알", "알[열쇠:체언]", "알[열쇠:체언]"},
+		{"그는 알 수 있다", "알", "알[ko:열쇠:체언]", "알[ko:열쇠:동사]+(ㄹ)[ko:꾸밈:ㄹ]"},
+		{"그는 알 인구", "알", "알[ko:열쇠:체언]", "알[ko:열쇠:체언]"},
 	}, boundBeforeRule(boundNext, boundNominal))
 }

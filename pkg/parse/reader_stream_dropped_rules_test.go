@@ -6,9 +6,9 @@ import "testing"
 
 func TestReaderStreamDroppedRules(t *testing.T) {
 	for _, c := range []struct{ sentence, text, first string }{
-		{"이것은 xyz라면 된다.", "xyz라면", "xyz[열:영숫자]+(이)[서술격:이(빠짐)]+라면[맺음:라면]"},
-		{"이것은 '가'다.", "다", "+(이)[서술격:이(빠짐)]+다[맺음:다]"},
-		{"이것은 '가'고 된다.", "고", "+고[맺음:고]"},
+		{"이것은 xyz라면 된다.", "xyz라면", "xyz[:열:영숫자]+(이)[ko:서술격:이(빠짐)]+라면[ko:맺음:라면]"},
+		{"이것은 '가'다.", "다", "+(이)[ko:서술격:이(빠짐)]+다[ko:맺음:다]"},
+		{"이것은 '가'고 된다.", "고", "+고[ko:맺음:고]"},
 	} {
 		got, _ := copulaBranches(t, c.sentence, c.text, true)
 		if len(got) == 0 || got[0].String() != c.first {
@@ -16,7 +16,7 @@ func TestReaderStreamDroppedRules(t *testing.T) {
 		}
 	}
 	plain, _ := copulaBranches(t, "이것은 xyz라면 된다.", "xyz라면", false)
-	if len(plain) == 0 || plain[0].String() != "xyz[열:영숫자]+라면[맺음:라면]" {
+	if len(plain) == 0 || plain[0].String() != "xyz[:열:영숫자]+라면[ko:맺음:라면]" {
 		t.Errorf("with no rules the closing on the run comes first, got %v", plain)
 	}
 }

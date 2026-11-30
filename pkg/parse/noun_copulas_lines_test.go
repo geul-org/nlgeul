@@ -13,12 +13,12 @@ func TestNounCopulasLines(t *testing.T) {
 		t.Fatal(err)
 	}
 	for in, want := range map[string]string{
-		"할 테니까": "\n터[줄임:테]+(이)[서술격:이]+니까[맺음:니까]\n",
-		"갈 텐데":  "\n터[줄임:테]+(이)[서술격:이]+(ㄴ)데[맺음:ㄴ데]\n",
-		"할 테고":  "\n터[줄임:테]+(이)[서술격:이]+고[맺음:고]\n",
-		"갈테니":   "\n가[열쇠:동사]+(ㄹ)[꾸밈:ㄹ] 터[줄임:테]+(이)[서술격:이]+니[맺음:니]\n",
-		"갈텐데":   "\n가[열쇠:동사]+(ㄹ)[꾸밈:ㄹ] 터[줄임:테]+(이)[서술격:이]+(ㄴ)데[맺음:ㄴ데]\n",
-		"할테야":   "\n하[열쇠:동사]+(ㄹ)[꾸밈:ㄹ] 터[줄임:테]+(이)[서술격:이]+야[맺음:야]\n",
+		"할 테니까": "\n터[ko:줄임:테]+(이)[ko:서술격:이]+니까[ko:맺음:니까]\n",
+		"갈 텐데":  "\n터[ko:줄임:테]+(이)[ko:서술격:이]+(ㄴ)데[ko:맺음:ㄴ데]\n",
+		"할 테고":  "\n터[ko:줄임:테]+(이)[ko:서술격:이]+고[ko:맺음:고]\n",
+		"갈테니":   "\n가[ko:열쇠:동사]+(ㄹ)[ko:꾸밈:ㄹ] 터[ko:줄임:테]+(이)[ko:서술격:이]+니[ko:맺음:니]\n",
+		"갈텐데":   "\n가[ko:열쇠:동사]+(ㄹ)[ko:꾸밈:ㄹ] 터[ko:줄임:테]+(이)[ko:서술격:이]+(ㄴ)데[ko:맺음:ㄴ데]\n",
+		"할테야":   "\n하[ko:열쇠:동사]+(ㄹ)[ko:꾸밈:ㄹ] 터[ko:줄임:테]+(이)[ko:서술격:이]+야[ko:맺음:야]\n",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %q\n%s", in, want, got)
@@ -30,7 +30,7 @@ func TestNounCopulasLines(t *testing.T) {
 		}
 	}
 	bare, _ := New(Options{})
-	if got := streamText(bare, "할 테니까"); !strings.Contains(got, "\n터[줄임:테]+(이)[서술격:이]+니까[맺음:니까]\n") {
+	if got := streamText(bare, "할 테니까"); !strings.Contains(got, "\n터[ko:줄임:테]+(이)[ko:서술격:이]+니까[ko:맺음:니까]\n") {
 		t.Fatal("할 테니까 without a word table\n" + got)
 	}
 }

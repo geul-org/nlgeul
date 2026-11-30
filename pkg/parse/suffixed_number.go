@@ -9,5 +9,5 @@ func (sc *scan) suffixedNumber(t tail, e step) bool {
 		return false
 	}
 	stem := e.word.Parts[0]
-	return stem.Name.Kind == nameOf(orderName).Kind || ((numberName(stem.Name) || stem.Name.Kind == numName) && !pointed(stem.Name.String(), stem.Text))
+	return stem.Name.Kind == nameOf(orderName).Kind || ((numberName(stem.Name) || stem.Name.Kind == numName) && !pointed(stem.Name.kindForm(), stem.Text))
 }

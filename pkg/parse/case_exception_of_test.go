@@ -11,9 +11,9 @@ import (
 
 func TestCaseExceptionOf(t *testing.T) {
 	names := []string{"그래프", "낱말", "바른 읽기", "세기", "근거 종류", "근거"}
-	row := data.Row{File: "c.tsv", Line: 2, Names: names, Cells: []string{"맺음:소", "담소", "담소[열쇠:체언]", "지움", "관찰", "46/46"}}
+	row := data.Row{File: "c.tsv", Line: 2, Names: names, Cells: []string{"맺음:소", "담소", "담소[ko:열쇠:체언]", "지움", "관찰", "46/46"}}
 	c, err := caseExceptionOf(row)
-	if err != nil || c.Graph != "맺음:소" || c.Word != "담소" || c.Reading != "담소[열쇠:체언]" || c.GroundKind != "관찰" || c.Ground != "46/46" || c.Row.Line != 2 {
+	if err != nil || c.Graph != "맺음:소" || c.Word != "담소" || c.Reading != "담소[ko:열쇠:체언]" || c.GroundKind != "관찰" || c.Ground != "46/46" || c.Row.Line != 2 {
 		t.Fatal(c, err)
 	}
 	row.Cells = []string{"맺음:고", "그리고", "-", "지움", "규범", "조항"}

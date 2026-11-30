@@ -20,20 +20,20 @@ func TestReaderStreamNounSuffix(t *testing.T) {
 		sentence, first string
 		suffix          bool
 	}{
-		{"보장률은 높다", "보장[열쇠:체언]+률[접미:률]+은[보조사:은]", true},
-		{"등락률을 봤다", "등락[열쇠:체언]+률[접미:률]+을[목적격:을]", true},
-		{"분양률을 올렸다", "분양[열쇠:체언]+률[접미:률]+을[목적격:을]", true},
-		{"불량률을 줄였다", "불량[열쇠:체언]+률[접미:률]+을[목적격:을]", true},
-		{"보장률이다", "보장[열쇠:체언]+률[접미:률]+이[서술격:이]+다[맺음:다]", true},
-		{"보장률", "보장[열쇠:체언]+률[접미:률]", true},
-		{"합격률이 높다", "합격률[열쇠:체언]+이[주격:이]", false},
-		{"확률이 높다", "확률[열쇠:체언]+이[주격:이]", false},
-		{"법률을 지킨다", "법률[열쇠:체언]+을[목적격:을]", false},
-		{"능률이 오른다", "능률[열쇠:체언]+이[주격:이]", false},
-		{"출산률이 낮다", "출산[열쇠:체언]+률[접미:률]+이[주격:이]", true},
-		{"증가률은 틀렸다", "증가[열쇠:체언]+률[접미:률]+은[보조사:은]", true},
-		{"비율이 높다", "비율[열쇠:체언]+이[주격:이]", false},
-		{"학교가 높다", "학교[열쇠:체언]+가[주격:가]", false},
+		{"보장률은 높다", "보장[ko:열쇠:체언]+률[ko:접미:률]+은[ko:보조사:은]", true},
+		{"등락률을 봤다", "등락[ko:열쇠:체언]+률[ko:접미:률]+을[ko:목적격:을]", true},
+		{"분양률을 올렸다", "분양[ko:열쇠:체언]+률[ko:접미:률]+을[ko:목적격:을]", true},
+		{"불량률을 줄였다", "불량[ko:열쇠:체언]+률[ko:접미:률]+을[ko:목적격:을]", true},
+		{"보장률이다", "보장[ko:열쇠:체언]+률[ko:접미:률]+이[ko:서술격:이]+다[ko:맺음:다]", true},
+		{"보장률", "보장[ko:열쇠:체언]+률[ko:접미:률]", true},
+		{"합격률이 높다", "합격률[ko:열쇠:체언]+이[ko:주격:이]", false},
+		{"확률이 높다", "확률[ko:열쇠:체언]+이[ko:주격:이]", false},
+		{"법률을 지킨다", "법률[ko:열쇠:체언]+을[ko:목적격:을]", false},
+		{"능률이 오른다", "능률[ko:열쇠:체언]+이[ko:주격:이]", false},
+		{"출산률이 낮다", "출산[ko:열쇠:체언]+률[ko:접미:률]+이[ko:주격:이]", true},
+		{"증가률은 틀렸다", "증가[ko:열쇠:체언]+률[ko:접미:률]+은[ko:보조사:은]", true},
+		{"비율이 높다", "비율[ko:열쇠:체언]+이[ko:주격:이]", false},
+		{"학교가 높다", "학교[ko:열쇠:체언]+가[ko:주격:가]", false},
 		{"야투율은 낮다", "", false},
 		{"피서객들이 몰렸다", "", false},
 	}
@@ -42,7 +42,7 @@ func TestReaderStreamNounSuffix(t *testing.T) {
 		if c.first != "" && !strings.Contains(first, "\n"+c.first+"\n") {
 			t.Errorf("%s: %q is not first in\n%s", c.sentence, c.first, first)
 		}
-		if all := streamText(with, c.sentence); strings.Contains(all, "[접미:률]") != c.suffix {
+		if all := streamText(with, c.sentence); strings.Contains(all, "[ko:접미:률]") != c.suffix {
 			t.Errorf("%s: 접미:률 read %v, want %v\n%s", c.sentence, !c.suffix, c.suffix, all)
 		}
 		if bare := streamText(without, c.sentence); strings.Contains(bare, "접미:률") {

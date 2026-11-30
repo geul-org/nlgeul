@@ -39,9 +39,9 @@ var numberNames = append(append([]string{numName, numName + ":" + decimalForm, n
 
 // The letters written where a number stands that are named by their
 // own shape (numberNameOf): a letter that writes a number in a shape of
-// its own is named as the tables of special letters name it (①[원:수],
-// ⑴[괄호:수]: letterName), and one Latin letter (n of n개) is
-// latinLetterName; a parenthesized Hangul letter (㈎[괄호:한글]) is no
+// its own is named as the tables of special letters name it (①[:원:수],
+// ⑴[:괄호:수]: letterName), and one Latin letter (n of n개) is
+// latinLetterName; a parenthesized Hangul letter (㈎[:괄호:한글]) is no
 // number.
 const latinLetterName = "특수:로마자"
 
@@ -61,7 +61,7 @@ const plainNumName = numName + ":"
 // names a word that stands where a number stands before a unit and is
 // no numeral (몇, 여러: nativeAlone words that hangulNumeral does not
 // read): the word table's reading of it, a determiner, with the unit
-// after it read as after a number (몇[열쇠:관형사]+개[단위:개]).
+// after it read as after a number (몇[ko:열쇠:관형사]+개[ko:단위:개]).
 const (
 	orderLetterName = "차례:한글"
 	determinerName  = "열쇠:관형사"
@@ -143,7 +143,7 @@ var signShapes = tildeShapes(map[rune][]rule.Shape{
 // name, and that word is sent up with the stem as three parts
 // (fractionWord): the number before the slash, the slash, named
 // slashName as a slash that stands alone is, and the number after it
-// (1[수:십진]+/[기호:빗금]+3[수:십진]). The name is not printed. Only
+// (1[:수:십진]+/[:기호:빗금]+3[:수:십진]). The name is not printed. Only
 // an atom whose letters are two numbers and one slash keeps it
 // (fractionSides, fractionNames).
 const (
@@ -158,7 +158,7 @@ const (
 // a month and a day (1.28.) and a year and a month (1961.12.). They
 // come before the full stop's own joins: two numbers with a full stop
 // after them are a date before a decimal, and the date holds that full
-// stop (dateStopShapes: 1.28.[수:날짜]). Without the full stop after
+// stop (dateStopShapes: 1.28.[:수:날짜]). Without the full stop after
 // them the date stands behind the decimal (plainShapes: 2.5, 3.1이닝).
 var stopShapes = []rule.Shape{
 	{Of: "날짜:.", Min: 2, Max: 2, Lens: [][2]int{{1, 2}}, Vals: [][2]int{{1, 12}, {1, 31}}},
@@ -198,8 +198,8 @@ var dateStopShapes = append([]rule.Shape{signShapes['.'][0]}, stopShapes...)
 var nameSigns = map[rune]string{'/': "경로:/", '-': "붙임:-"}
 
 // hyphenName is what two runs a hyphen joins into a name are called
-// (h-Cat[열:붙임]), and orderNumName a number with the prefix 제 right
-// before it (제3[차례:십진]).
+// (h-Cat[:열:붙임]), and orderNumName a number with the prefix 제 right
+// before it (제3[ko:차례:십진]).
 const (
 	hyphenName   = "열:붙임"
 	orderNumName = "차례:십진"
@@ -229,7 +229,7 @@ var shownAs = map[string]string{
 }
 
 // rangeName is what two numbers a range sign joins are called, and the
-// range sign read after a number and its unit (3~5[수:범위]). joinedForms
+// range sign read after a number and its unit (3~5[:수:범위]). joinedForms
 // are the forms of the kind 수 that name numbers joined by a sign into
 // what is no number itself (a date, a time, a range, a ratio:
 // numberName).

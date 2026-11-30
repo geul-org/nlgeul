@@ -15,7 +15,7 @@ func TestPrefixed(t *testing.T) {
 	p := prefix{form: "개", takes: prefixWord, short: true}
 	sc := wordsScan("개예쁘다", layerCost)
 	got := sc.prefixed(given, kept, p, tail{start: 3, pieces: da}, 0, 4)
-	if len(got) != 2 || got[0] != given[0] || got[1].last.sig != "개[접두:개]+예쁘[열쇠:형용사]+다[맺음:다]" {
+	if len(got) != 2 || got[0] != given[0] || got[1].last.sig != "개[ko:접두:개]+예쁘[ko:열쇠:형용사]+다[ko:맺음:다]" {
 		t.Fatal(got)
 	}
 	if got := sc.prefixed(given, kept, prefix{form: "핵", takes: prefixWord}, tail{start: 3, pieces: da}, 0, 4); len(got) != 1 || got[0] != given[0] {

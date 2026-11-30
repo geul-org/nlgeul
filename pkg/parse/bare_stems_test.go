@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=sequence
-//ff:what TestBareStems — a stem that is a predicate's of the word table and ends its unit with nothing after it has a candidate for each of verb and adjective the table gives it, named as the table's kind, with the low verdict of a stem with no closing and the kind that stands behind the words of the table; none for a nominal, with a piece on the stem, before the unit's end, for a stem a piece is fused into, without a word table, or in the first layer; end to end 먹 alone keeps its new word before 먹[열쇠:동사], 물 its noun before 물[열쇠:동사], and 먹 before a comma is read so too
+//ff:what TestBareStems — a stem that is a predicate's of the word table and ends its unit with nothing after it has a candidate for each of verb and adjective the table gives it, named as the table's kind, with the low verdict of a stem with no closing and the kind that stands behind the words of the table; none for a nominal, with a piece on the stem, before the unit's end, for a stem a piece is fused into, without a word table, or in the first layer; end to end 먹 alone keeps its new word before 먹[ko:열쇠:동사], 물 its noun before 물[ko:열쇠:동사], and 먹 before a comma is read so too
 package parse
 
 import (
@@ -36,17 +36,17 @@ func TestBareStems(t *testing.T) {
 	}
 	r, _ := New(Options{Words: "testdata/words.tsv"})
 	text := streamText(r, "밥 먹")
-	if word, stem := strings.Index(text, "\n먹[추정:체언]\n"), strings.Index(text, "\n먹[열쇠:동사]\n"); word < 0 || stem < word {
+	if word, stem := strings.Index(text, "\n먹[ko:추정:체언]\n"), strings.Index(text, "\n먹[ko:열쇠:동사]\n"); word < 0 || stem < word {
 		t.Fatal("the new word, then the stem with no closing\n" + text)
 	}
 	text = streamText(r, "물")
-	if noun, stem := strings.Index(text, "\n물[열쇠:체언]\n"), strings.Index(text, "\n물[열쇠:동사]\n"); noun < 0 || stem < noun {
+	if noun, stem := strings.Index(text, "\n물[ko:열쇠:체언]\n"), strings.Index(text, "\n물[ko:열쇠:동사]\n"); noun < 0 || stem < noun {
 		t.Fatal("the noun, then the stem with no closing\n" + text)
 	}
-	if text = streamText(r, "밥 먹, 응"); !strings.Contains(text, "\n먹[열쇠:동사]\n") {
+	if text = streamText(r, "밥 먹, 응"); !strings.Contains(text, "\n먹[ko:열쇠:동사]\n") {
 		t.Fatal("before a comma\n" + text)
 	}
-	if text = streamText(r, "먹다"); strings.Contains(text, "\n먹[열쇠:동사]\n") {
+	if text = streamText(r, "먹다"); strings.Contains(text, "\n먹[ko:열쇠:동사]\n") {
 		t.Fatal("no stem with no closing inside a unit\n" + text)
 	}
 }

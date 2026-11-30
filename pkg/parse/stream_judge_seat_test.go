@@ -15,14 +15,14 @@ func TestStreamJudgeSeat(t *testing.T) {
 		t.Fatal("주격 first before judging", seats[0].near)
 	}
 	lifts, notes := st.judgeSeat(seats, 0)
-	if len(lifts) != 1 || lifts[0] != (lift{span: Span{0, 3}, word: "학생[열쇠:체언]+이[보격:이]", add: 2}) || len(notes) != 1 {
+	if len(lifts) != 1 || lifts[0] != (lift{span: Span{0, 3}, word: "학생[ko:열쇠:체언]+이[ko:보격:이]", add: 2}) || len(notes) != 1 {
 		t.Fatal(lifts, notes)
 	}
 	if seats[0].near.Last != "보격:이" {
 		t.Fatal("the seat reads as its first candidate after the lift", seats[0].near)
 	}
 	lifts, notes = st.judgeSeat(seats, 1)
-	if len(lifts) != 1 || lifts[0] != (lift{span: Span{3, 6}, word: "되[열쇠:동사]+었[선어말:었]+다[맺음:다]", add: 3}) || len(notes) != 1 || notes[0] != "  · 되[열쇠:동사]+었[선어말:었]+다[맺음:다]\t되 앞 보격\t1.00\t통과" {
+	if len(lifts) != 1 || lifts[0] != (lift{span: Span{3, 6}, word: "되[ko:열쇠:동사]+었[ko:선어말:었]+다[ko:맺음:다]", add: 3}) || len(notes) != 1 || notes[0] != "  · 되[ko:열쇠:동사]+었[ko:선어말:었]+다[ko:맺음:다]\t되 앞 보격\t1.00\t통과" {
 		t.Fatal(lifts, notes)
 	}
 	alone := seatsOf(sentenceRegions(t, "되었다"))

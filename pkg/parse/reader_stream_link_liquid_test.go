@@ -11,16 +11,16 @@ import (
 func TestReaderStreamLinkLiquid(t *testing.T) {
 	r := streamReader(t, "words-hao.tsv")
 	for _, c := range []struct{ sentence, want string }{
-		{"여기 살으시오.", "살[열쇠:동사]+으[이음:으]+시[선어말:시]+오[맺음:오]"},
-		{"여기 살으니", "살[열쇠:동사]+으[이음:으]+니[맺음:니]"},
-		{"결과를 들으니", "듣[열쇠:동사]+으[이음:으]+니[맺음:니]"},
+		{"여기 살으시오.", "살[ko:열쇠:동사]+으[ko:이음:으]+시[ko:선어말:시]+오[ko:맺음:오]"},
+		{"여기 살으니", "살[ko:열쇠:동사]+으[ko:이음:으]+니[ko:맺음:니]"},
+		{"결과를 들으니", "듣[ko:열쇠:동사]+으[ko:이음:으]+니[ko:맺음:니]"},
 	} {
 		if lines := streamLines(r, c.sentence); !slices.Contains(lines, c.want) {
 			t.Errorf("%s: no %q in %q", c.sentence, c.want, lines)
 		}
 	}
 	scored := strings.Join(scoredLines(r, "여기 살으니"), "\n")
-	if !strings.Contains(scored, "살[열쇠:동사]+으[이음:으]+니[맺음:니]\t성립 0.") {
+	if !strings.Contains(scored, "살[ko:열쇠:동사]+으[ko:이음:으]+니[ko:맺음:니]\t성립 0.") {
 		t.Fatal("the form against the orthography is rebutted", scored)
 	}
 	if got := strings.Join(streamLines(streamReader(t, ""), "여기 살으니"), "\n"); strings.Contains(got, "이음:으") {

@@ -12,27 +12,27 @@ import (
 func TestWordOf(t *testing.T) {
 	sc := scanOf("곰이것")
 	e := sc.wordOf(0, 2, tail{start: 1, pieces: []piece{{"이", "주격:이", 1, -1.2, 0, false, ""}}})
-	if e.sig != "곰[추정:체언]+이[주격:이]" || wordLabels(e.word) != "새 낱말 + 주격:이" || e.verdict != sc.ix.unknown || e.end != 2 {
+	if e.sig != "곰[ko:추정:체언]+이[ko:주격:이]" || wordLabels(e.word) != "새 낱말 + ko:주격:이" || e.verdict != sc.ix.unknown || e.end != 2 {
 		t.Fatal(e)
 	}
-	if e = sc.wordOf(2, 3, tail{start: 3}); e.sig != "것[의존명사:것]" || e.verdict != 1 {
+	if e = sc.wordOf(2, 3, tail{start: 3}); e.sig != "것[ko:의존명사:것]" || e.verdict != 1 {
 		t.Fatal(e)
 	}
 	ws := wordsScan("고양이가마신", layerCost)
 	e = ws.wordOf(0, 4, tail{start: 3, pieces: []piece{{"가", "주격:가", 1, -1.2, rule.TailCase, false, ""}}})
-	if e.sig != "고양이[열쇠:체언]+가[주격:가]" || e.verdict <= ws.ix.unknown || math.Abs(e.pref-(math.Log10(1000/ws.ix.lexTotal)-1.2-costPiece)) > 1e-9 {
+	if e.sig != "고양이[ko:열쇠:체언]+가[ko:주격:가]" || e.verdict <= ws.ix.unknown || math.Abs(e.pref-(math.Log10(1000/ws.ix.lexTotal)-1.2-costPiece)) > 1e-9 {
 		t.Fatal(e)
 	}
 	if e = ws.wordOf(4, 6, tail{start: 6, pieces: []piece{{"다", "맺음:다", 1, -4, rule.TailPred, false, ""}}}); e.verdict > 0 || e.word.Parts[0].Name != (Name{"추정", "용언"}) {
 		t.Fatal("a noun of the table before a closing stands neither as known nor as a new word", e)
 	}
 	rare := wordsScan("of", layerCost)
-	if e = rare.wordOf(0, 2, tail{start: 2}); e.verdict <= rare.ix.unknown || e.verdict >= 1 || e.sig != "of[열쇠:전치사]" {
+	if e = rare.wordOf(0, 2, tail{start: 2}); e.verdict <= rare.ix.unknown || e.verdict >= 1 || e.sig != "of[en:열쇠:전치사]" {
 		t.Fatal("a rarely seen known word stands by its graph, above a new word", e)
 	}
 	at := scanOf("task.py에")
 	two := at.stepsOf(0, 8, tail{start: 7, pieces: []piece{{"에", "부사격:에", 1, -1.2, rule.TailCase, false, ""}}})
-	if len(two) != 2 || two[0].sig != "task.py[열:파일명]+에[부사격:에]" || two[1].sig != "task.py[열:도메인]+에[부사격:에]" {
+	if len(two) != 2 || two[0].sig != "task.py[열:파일명]+에[ko:부사격:에]" || two[1].sig != "task.py[:열:도메인]+에[ko:부사격:에]" {
 		t.Fatal("an atom of two names is two candidates", two)
 	}
 	for _, e = range two {
@@ -42,10 +42,10 @@ func TestWordOf(t *testing.T) {
 	}
 	sc = scanOf("마신다")
 	e = sc.wordOf(0, 3, tail{start: 2, base: '시', pieces: []piece{{"(ㄴ)다", "맺음:ㄴ다", 1, -4, rule.TailPred, false, ""}}})
-	if e.sig != "마시[추정:용언]+(ㄴ)다[맺음:ㄴ다]" || e.end != 3 {
+	if e.sig != "마시[ko:추정:용언]+(ㄴ)다[ko:맺음:ㄴ다]" || e.end != 3 {
 		t.Fatal(e)
 	}
-	if e = scanOf("봐").wordOf(0, 1, tail{start: 1, base: '보', pieces: []piece{{"(아)", "맺음:어(합침)", 1, 0, rule.TailPred, false, ""}}}); e.sig != "보[보조 용언:보]+(아)[맺음:어(합침)]" || e.verdict != 1 {
+	if e = scanOf("봐").wordOf(0, 1, tail{start: 1, base: '보', pieces: []piece{{"(아)", "맺음:어(합침)", 1, 0, rule.TailPred, false, ""}}}); e.sig != "보[ko:보조 용언:보]+(아)[ko:맺음:어(합침)]" || e.verdict != 1 {
 		t.Fatal(e)
 	}
 	main := wordsScan("먹어보다", layerCost)
@@ -56,7 +56,7 @@ func TestWordOf(t *testing.T) {
 		t.Fatal("an auxiliary verb's stem after a boundary", e)
 	}
 	aux := wordsScan("열어두는", layerCost)
-	if e = aux.wordOf(2, 4, tail{start: 3, pieces: []piece{{"는", "꾸밈:는", 1, -1, rule.TailVerb, false, ""}}}); e.sig != "두[보조 용언:두]+는[꾸밈:는]" {
+	if e = aux.wordOf(2, 4, tail{start: 3, pieces: []piece{{"는", "꾸밈:는", 1, -1, rule.TailVerb, false, ""}}}); e.sig != "두[ko:보조 용언:두]+는[ko:꾸밈:는]" {
 		t.Fatal("an auxiliary verb's stem before a predicate tail", e)
 	}
 	if e = aux.wordOf(2, 4, tail{start: 3, pieces: []piece{{"는", "보조사:는", 1, -1, rule.TailAux, false, ""}}}); e.verdict <= 0 {
@@ -87,7 +87,7 @@ func TestWordOf(t *testing.T) {
 		t.Fatal("without a word table, an auxiliary verb's stem before an adjective's closing", e)
 	}
 	num := scanOf("세명")
-	if e := num.wordOf(0, 2, tail{start: 1, as: numName, weight: -1.5, pieces: []piece{{text: "명", names: "단위:명", verdict: 1}}}); e.sig != "세[수:한글십진]+명[단위:명]" || e.pref != -1.5-costPiece || e.verdict != 1 {
+	if e := num.wordOf(0, 2, tail{start: 1, as: numName, weight: -1.5, pieces: []piece{{text: "명", names: "단위:명", verdict: 1}}}); e.sig != "세[ko:수:한글십진]+명[ko:단위:명]" || e.pref != -1.5-costPiece || e.verdict != 1 {
 		t.Fatal(e)
 	}
 }

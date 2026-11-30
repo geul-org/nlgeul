@@ -7,15 +7,15 @@ import "testing"
 func TestCompoundFrontRuleStream(t *testing.T) {
 	r := compoundFrontRule(streamReader(t, "words-compound.tsv").ix.lex)
 	line := func(v, why string) string {
-		return "  · 우선[열쇠:체언]\t" + ruleCompoundFront + "\t" + v + "\t" + why
+		return "  · 우선[ko:열쇠:체언]\t" + ruleCompoundFront + "\t" + v + "\t" + why
 	}
 	for _, c := range []struct {
 		sentence, ruled, note string
 	}{
-		{"학교가 우선출자를 하다", "우선[열쇠:체언]", line("1.00", "통과")},
-		{"학교가 우선 출자를 하다", "우선[열쇠:부사]", line("-1.00", "기각: "+whyApartNext)},
+		{"학교가 우선출자를 하다", "우선[ko:열쇠:체언]", line("1.00", "통과")},
+		{"학교가 우선 출자를 하다", "우선[ko:열쇠:부사]", line("-1.00", "기각: "+whyApartNext)},
 	} {
-		if got, _ := ruledFirst(t, "words-compound.tsv", c.sentence, "우선"); got != "우선[열쇠:부사]" {
+		if got, _ := ruledFirst(t, "words-compound.tsv", c.sentence, "우선"); got != "우선[ko:열쇠:부사]" {
 			t.Errorf("%s: 우선 with no rule is %s", c.sentence, got)
 		}
 		got, notes := ruledFirst(t, "words-compound.tsv", c.sentence, "우선", r)

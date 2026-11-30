@@ -6,7 +6,7 @@ import "testing"
 
 func TestApartParticleRuleStream(t *testing.T) {
 	r := apartParticleRule()
-	verb, particle := "늘[열쇠:동사]+(ㄴ)[꾸밈:ㄴ]", "+는[보조사:는]"
+	verb, particle := "늘[ko:열쇠:동사]+(ㄴ)[ko:꾸밈:ㄴ]", "+는[ko:보조사:는]"
 	line := func(v, why string) string {
 		return "  · " + particle + "\t" + ruleApartParticle + "\t" + v + "\t" + why
 	}

@@ -10,7 +10,7 @@ func TestNumberCandidates(t *testing.T) {
 		return sc.numberCandidates(sc.wordOf(0, len(sc.s), tail{start: stemEnd}), 0, stemEnd)
 	}
 	two := read("1010", 4)
-	if len(two) != 2 || two[0].sig != "1010[수:십진]" || two[1].sig != "1010[수:2진법]" || two[0].verdict != two[1].verdict || two[0].pref != two[1].pref || two[0].end != two[1].end {
+	if len(two) != 2 || two[0].sig != "1010[:수:십진]" || two[1].sig != "1010[:수:2진법]" || two[0].verdict != two[1].verdict || two[0].pref != two[1].pref || two[0].end != two[1].end {
 		t.Fatalf("%+v", two)
 	}
 	if two[0].word.Parts[0].Name != (Name{"수", "십진"}) || two[1].word.Parts[0].Name != (Name{"수", "2진법"}) {
@@ -26,7 +26,7 @@ func TestNumberCandidates(t *testing.T) {
 	}
 	sc := scanOf("10개")
 	e := sc.wordOf(0, 3, tail{start: 2, pieces: []piece{{text: "개", names: "단위:개", verdict: 1, tail: 1}}})
-	if got := sc.numberCandidates(e, 0, 2); len(got) != 2 || got[1].word.Parts[1].Name != (Name{"단위", "개"}) || got[1].sig != "10[수:2진법]+개[단위:개]" {
+	if got := sc.numberCandidates(e, 0, 2); len(got) != 2 || got[1].word.Parts[1].Name != (Name{"단위", "개"}) || got[1].sig != "10[:수:2진법]+개[ko:단위:개]" {
 		t.Fatalf("%+v", got)
 	}
 }

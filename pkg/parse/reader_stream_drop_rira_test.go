@@ -13,12 +13,12 @@ func TestReaderStreamDropRira(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, in := range []string{"세대리라", "사과리라"} {
-		want := "\n" + strings.TrimSuffix(in, "리라") + "[열쇠:체언]+(이)[서술격:이(빠짐)]+리라[맺음:리라]\n"
+		want := "\n" + strings.TrimSuffix(in, "리라") + "[ko:열쇠:체언]+(이)[ko:서술격:이(빠짐)]+리라[ko:맺음:리라]\n"
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %q\n%s", in, want, got)
 		}
 	}
-	if got := streamText(r, "입력리라"); strings.Contains(got, "입력[열쇠:체언]+(이)[서술격:이(빠짐)]+리라") {
+	if got := streamText(r, "입력리라"); strings.Contains(got, "입력[ko:열쇠:체언]+(이)[ko:서술격:이(빠짐)]+리라") {
 		t.Errorf("이 dropped after a consonant\n%s", got)
 	}
 }

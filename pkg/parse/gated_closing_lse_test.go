@@ -13,8 +13,8 @@ func TestGatedClosingLse(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, c := range []struct{ in, want string }{
-		{"학교일세", "학교[열쇠:체언]+이[서술격:이]+(ㄹ)세[맺음:ㄹ세]"},
-		{"아닐세", "아니[열쇠:형용사]+(ㄹ)세[맺음:ㄹ세]"},
+		{"학교일세", "학교[ko:열쇠:체언]+이[ko:서술격:이]+(ㄹ)세[ko:맺음:ㄹ세]"},
+		{"아닐세", "아니[ko:열쇠:형용사]+(ㄹ)세[ko:맺음:ㄹ세]"},
 	} {
 		lines := streamLines(r, c.in)
 		if wholeFirst(lines) != c.want {

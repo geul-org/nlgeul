@@ -13,16 +13,16 @@ func TestReaderStreamStress(t *testing.T) {
 		t.Fatal(err)
 	}
 	for in, want := range map[string]string{
-		"그게야 작다": "\n그것[줄임:그게]+(이)[주격:이]+야[보조사:야]\n",
-		"누가야 먹다": "\n누구[줄임:누가]+가[주격:가]+야[보조사:야]\n",
+		"그게야 작다": "\n그것[ko:줄임:그게]+(이)[ko:주격:이]+야[ko:보조사:야]\n",
+		"누가야 먹다": "\n누구[ko:줄임:누가]+가[ko:주격:가]+야[ko:보조사:야]\n",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %q\n%s", in, want, got)
 		}
 	}
 	for in, not := range map[string]string{
-		"그건야 작다":   "[보조사:은]+야[보조사:야]",
-		"고양이가야 먹다": "가[주격:가]+야[보조사:야]",
+		"그건야 작다":   "[ko:보조사:은]+야[ko:보조사:야]",
+		"고양이가야 먹다": "가[ko:주격:가]+야[ko:보조사:야]",
 	} {
 		if got := streamText(r, in); strings.Contains(got, not) {
 			t.Errorf("%s: %q\n%s", in, not, got)

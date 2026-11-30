@@ -10,10 +10,10 @@ import (
 func TestHeadOfHaWhole(t *testing.T) {
 	r := streamReader(t, "words-ha.tsv")
 	for _, c := range []struct{ sentence, word, first string }{
-		{"생각건대 그 말이 맞다.", "생각건대", "생각하[열쇠:동사]+건대[맺음:건대]"},
-		{"짐작건대 그는 떠났다.", "짐작건대", "짐작하[열쇠:동사]+건대[맺음:건대]"},
-		{"도착지를 정했다.", "도착지를", "도착지[열쇠:체언]+를[목적격:를]"},
-		{"넉넉지 않은 살림이다.", "넉넉지", "넉넉지[추정:체언]"},
+		{"생각건대 그 말이 맞다.", "생각건대", "생각하[ko:열쇠:동사]+건대[ko:맺음:건대]"},
+		{"짐작건대 그는 떠났다.", "짐작건대", "짐작하[ko:열쇠:동사]+건대[ko:맺음:건대]"},
+		{"도착지를 정했다.", "도착지를", "도착지[ko:열쇠:체언]+를[ko:목적격:를]"},
+		{"넉넉지 않은 살림이다.", "넉넉지", "넉넉지[ko:추정:체언]"},
 	} {
 		w, ok := jsonWordAt(r.JSONSentence(c.sentence, 0), c.word)
 		if !ok {
@@ -24,7 +24,7 @@ func TestHeadOfHaWhole(t *testing.T) {
 		if got[0] != c.first {
 			t.Errorf("%s: %v, want %s first", c.sentence, got, c.first)
 		}
-		if !strings.HasSuffix(c.word, "건대") && strings.Contains(strings.Join(got, "\n"), "하[열쇠:") {
+		if !strings.HasSuffix(c.word, "건대") && strings.Contains(strings.Join(got, "\n"), "하[ko:열쇠:") {
 			t.Errorf("%s: a reading with 하: %v", c.sentence, got)
 		}
 	}

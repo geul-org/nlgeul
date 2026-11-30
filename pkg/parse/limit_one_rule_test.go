@@ -10,8 +10,8 @@ import (
 
 func TestLimitOneRule(t *testing.T) {
 	brs, _ := oneCandidates(t, "한", false, false)
-	noun := auxLinkedPick(t, brs, "한[열쇠:체언]")
-	det := auxLinkedPick(t, brs, "한[열쇠:관형사]")
+	noun := auxLinkedPick(t, brs, "한[ko:열쇠:체언]")
+	det := auxLinkedPick(t, brs, "한[ko:열쇠:관형사]")
 	r := limitOneRule()
 	if r.name != ruleLimitOne || r.bonus != bonusOverCount || r.waits != nil || r.graph == nil {
 		t.Fatalf("%+v", r)
@@ -20,7 +20,9 @@ func TestLimitOneRule(t *testing.T) {
 		t.Fatal("it speaks of 한 read as a nominal only")
 	}
 	st := sentenceStream(t, "", true, r)
-	line := func(v, why string) string { return "  · 한[열쇠:체언]\t" + ruleLimitOne + "\t" + v + "\t" + why }
+	line := func(v, why string) string {
+		return "  · 한[ko:열쇠:체언]\t" + ruleLimitOne + "\t" + v + "\t" + why
+	}
 	falls := line("-1.00", "기각: "+whyNoNeun)
 	for _, c := range []struct {
 		before []rule.Near

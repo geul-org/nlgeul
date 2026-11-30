@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=sequence
-//ff:what headSlash — the slash a unit begins with, read as a path's head with Hangul right after it (the path is the slash alone: /좌측, /에), is also read as a word of its own, as a sign between letters is (sc.mid at the unit's first place): the candidates its graphs let stand for a sign right before the letters that are read (/[기호:빗금] 좌측); the reading of the path stays beside it (/[열:경로]+에)
+//ff:what headSlash — the slash a unit begins with, read as a path's head with Hangul right after it (the path is the slash alone: /좌측, /에), is also read as a word of its own, as a sign between letters is (sc.mid at the unit's first place): the candidates its graphs let stand for a sign right before the letters that are read (/[:기호:빗금] 좌측); the reading of the path stays beside it (/[열:경로]+에)
 package parse
 
 import (

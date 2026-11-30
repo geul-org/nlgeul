@@ -9,7 +9,7 @@ import (
 )
 
 func TestMainUnlinkedRuleRegard(t *testing.T) {
-	main := "보[열쇠:동사]+건대[맺음:건대]"
+	main := "보[ko:열쇠:동사]+건대[ko:맺음:건대]"
 	words, _ := linkBeforeWords(t, "보건대", false)
 	cand := auxLinkedPick(t, words[0], main)
 	st := sentenceStream(t, "", true, mainUnlinkedRule([]string{"보"}))

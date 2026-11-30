@@ -14,22 +14,22 @@ func TestReaderStreamNamingCopula(t *testing.T) {
 	}
 	bare, _ := New(Options{})
 	for in, want := range map[string]string{
-		"먹음이다": "먹[열쇠:동사]+음[이름:음]+이[서술격:이]+다[맺음:다]",
-		"모름이라": "모르[열쇠:동사]+(ㅁ)[이름:ㅁ]+이[서술격:이]+라[맺음:라]",
-		"먹었음일": "먹[열쇠:동사]+었[선어말:었]+음[이름:음]+이[서술격:이]+(ㄹ)[꾸밈:ㄹ]",
-		"모름인가": "모르[열쇠:동사]+(ㅁ)[이름:ㅁ]+이[서술격:이]+(ㄴ)가[맺음:ㄴ가]",
-		"됨이다":  "되[열쇠:동사]+(ㅁ)[이름:ㅁ]+이[서술격:이]+다[맺음:다]",
-		"줆이다":  "줄[열쇠:동사]+(ㅁ)[이름:ㅁ]+이[서술격:이]+다[맺음:다]",
+		"먹음이다": "먹[ko:열쇠:동사]+음[ko:이름:음]+이[ko:서술격:이]+다[ko:맺음:다]",
+		"모름이라": "모르[ko:열쇠:동사]+(ㅁ)[ko:이름:ㅁ]+이[ko:서술격:이]+라[ko:맺음:라]",
+		"먹었음일": "먹[ko:열쇠:동사]+었[ko:선어말:었]+음[ko:이름:음]+이[ko:서술격:이]+(ㄹ)[ko:꾸밈:ㄹ]",
+		"모름인가": "모르[ko:열쇠:동사]+(ㅁ)[ko:이름:ㅁ]+이[ko:서술격:이]+(ㄴ)가[ko:맺음:ㄴ가]",
+		"됨이다":  "되[ko:열쇠:동사]+(ㅁ)[ko:이름:ㅁ]+이[ko:서술격:이]+다[ko:맺음:다]",
+		"줆이다":  "줄[ko:열쇠:동사]+(ㅁ)[ko:이름:ㅁ]+이[ko:서술격:이]+다[ko:맺음:다]",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, "\n"+want+"\n") {
 			t.Errorf("%s: no %q\n%s", in, want, got)
 		}
-		if got := streamText(bare, in); strings.Contains(got, "]+이[서술격:이]+") && strings.Contains(got, "[이름:") && strings.Contains(got, want[strings.Index(want, "+이[서술격"):]) && strings.Contains(got, want[strings.Index(want, "[이름:"):]) {
+		if got := streamText(bare, in); strings.Contains(got, "]+이[ko:서술격:이]+") && strings.Contains(got, "[ko:이름:") && strings.Contains(got, want[strings.Index(want, "+이[ko:서술격"):]) && strings.Contains(got, want[strings.Index(want, "[ko:이름:"):]) {
 			t.Errorf("%s without a word table\n%s", in, got)
 		}
 	}
 	for _, in := range []string{"마당이다", "먹기이다"} {
-		if got := streamText(r, in); strings.Contains(strings.ReplaceAll(got, "[추정:체언]+이[서술격:이]", ""), "]+이[서술격:이]+다") && strings.Contains(got, "[이름:") {
+		if got := streamText(r, in); strings.Contains(strings.ReplaceAll(got, "[ko:추정:체언]+이[ko:서술격:이]", ""), "]+이[ko:서술격:이]+다") && strings.Contains(got, "[ko:이름:") {
 			t.Errorf("%s: the copula read after a naming closing\n%s", in, got)
 		}
 	}

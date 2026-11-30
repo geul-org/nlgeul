@@ -10,7 +10,7 @@ import (
 
 func TestCaseExceptionsGeoui(t *testing.T) {
 	rows := caseExceptions["관형격:의"]
-	if len(rows) != 1 || rows[0].Word != "거의" || rows[0].Reading != "거의[열쇠:부사]" || rows[0].GroundKind != groundSeen {
+	if len(rows) != 1 || rows[0].Word != "거의" || rows[0].Reading != "거의[ko:열쇠:부사]" || rows[0].GroundKind != groundSeen {
 		t.Fatal(rows)
 	}
 	r := streamReader(t, "words.tsv")
@@ -22,14 +22,14 @@ func TestCaseExceptionsGeoui(t *testing.T) {
 			words = append(words, b.String())
 		}
 		got := " │ " + strings.Join(words, " │ ") + " │ "
-		want := " │ 거의[열쇠:부사] │ "
+		want := " │ 거의[ko:열쇠:부사] │ "
 		if s == "과거의 일" {
-			want = " │ 과거[열쇠:체언]+의[관형격:의] │ "
+			want = " │ 과거[ko:열쇠:체언]+의[ko:관형격:의] │ "
 		}
 		if !strings.Contains(got, want) {
 			t.Errorf("%s: want %s\n%s", s, want, got)
 		}
-		if s != "과거의 일" && netHas(r, s, "거[의존명사:거]+의[관형격:의]") {
+		if s != "과거의 일" && netHas(r, s, "거[ko:의존명사:거]+의[ko:관형격:의]") {
 			t.Errorf("%s: 거+의 is still a candidate", s)
 		}
 	}

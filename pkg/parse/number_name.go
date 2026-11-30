@@ -5,5 +5,5 @@ package parse
 import "slices"
 
 func numberName(n Name) bool {
-	return (n.Kind == numName && !slices.Contains(joinedForms, n.Form)) || slices.Contains(shapeNumberNames, n.String())
+	return (n.Kind == numName && !slices.Contains(joinedForms, n.Form)) || slices.Contains(shapeNumberNames, n.kindForm())
 }

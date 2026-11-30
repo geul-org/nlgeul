@@ -34,16 +34,16 @@ func TestOpenSlots(t *testing.T) {
 		t.Fatal("a unit read as markers written apart", got)
 	}
 	r, _ := New(Options{Words: "testdata/words.tsv"})
-	if text := streamText(r, "그리 되었 으니"); !strings.Contains(text, "\n되[열쇠:동사]+었[선어말:었]\n") {
+	if text := streamText(r, "그리 되었 으니"); !strings.Contains(text, "\n되[ko:열쇠:동사]+었[ko:선어말:었]\n") {
 		t.Fatal("되었\n" + text)
 	}
-	if text := streamText(r, "가겠"); !strings.Contains(text, "\n가[열쇠:동사]+겠[선어말:겠]\n") {
+	if text := streamText(r, "가겠"); !strings.Contains(text, "\n가[ko:열쇠:동사]+겠[ko:선어말:겠]\n") {
 		t.Fatal("가겠\n" + text)
 	}
-	if text := streamText(r, "마당었"); strings.Contains(text, "+었[선어말:었]\n") {
+	if text := streamText(r, "마당었"); strings.Contains(text, "+었[ko:선어말:었]\n") {
 		t.Fatal("a noun takes no slot\n" + text)
 	}
-	if text := streamText(r, "되었다"); !strings.Contains(text, "되[열쇠:동사]+었[선어말:었]+다[맺음:다]") || strings.Contains(text, "\n되[열쇠:동사]+었[선어말:었]\n") {
+	if text := streamText(r, "되었다"); !strings.Contains(text, "되[ko:열쇠:동사]+었[ko:선어말:었]+다[ko:맺음:다]") || strings.Contains(text, "\n되[ko:열쇠:동사]+었[ko:선어말:었]\n") {
 		t.Fatal("inside a unit the slot goes on to its closing\n" + text)
 	}
 }

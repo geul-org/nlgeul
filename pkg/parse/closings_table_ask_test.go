@@ -13,15 +13,15 @@ func TestGatedClosingsAsk(t *testing.T) {
 		t.Fatal(err)
 	}
 	for in, want := range map[string]string{
-		"먹었누": "먹[열쇠:동사]+었[선어말:었]+누[맺음:누]",
-		"가누":  "가[열쇠:동사]+누[맺음:누]",
+		"먹었누": "먹[ko:열쇠:동사]+었[ko:선어말:었]+누[ko:맺음:누]",
+		"가누":  "가[ko:열쇠:동사]+누[ko:맺음:누]",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %s\n%s", in, want, got)
 		}
 	}
 	bare, _ := New(Options{})
-	if got := streamText(bare, "먹었누"); strings.Contains(got, "[맺음:누]") {
+	if got := streamText(bare, "먹었누"); strings.Contains(got, "[ko:맺음:누]") {
 		t.Fatal("누 without a word table\n" + got)
 	}
 }

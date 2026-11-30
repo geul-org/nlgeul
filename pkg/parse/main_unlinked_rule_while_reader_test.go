@@ -9,10 +9,10 @@ func TestMainUnlinkedRuleWhileReader(t *testing.T) {
 		in, first, other string
 		gain             float64
 	}{
-		{"먹다 보니", "보[보조 용언:보]+니[맺음:니]", "보[열쇠:동사]+니[맺음:니]", 0},
-		{"집에 보니", "보[열쇠:동사]+니[맺음:니]", "보[보조 용언:보]+니[맺음:니]", bonusMainFirst},
-		{"먹다 보아", "보[열쇠:동사]+아[맺음:아]", "보[보조 용언:보]+아[맺음:아]", bonusMainFirst},
-		{"먹다 있으니", "있[열쇠:형용사]+으[이음:으]+니[맺음:니]", "있[보조 용언:있]+으[이음:으]+니[맺음:니]", bonusMainFirst},
+		{"먹다 보니", "보[ko:보조 용언:보]+니[ko:맺음:니]", "보[ko:열쇠:동사]+니[ko:맺음:니]", 0},
+		{"집에 보니", "보[ko:열쇠:동사]+니[ko:맺음:니]", "보[ko:보조 용언:보]+니[ko:맺음:니]", bonusMainFirst},
+		{"먹다 보아", "보[ko:열쇠:동사]+아[ko:맺음:아]", "보[ko:보조 용언:보]+아[ko:맺음:아]", bonusMainFirst},
+		{"먹다 있으니", "있[ko:열쇠:형용사]+으[ko:이음:으]+니[ko:맺음:니]", "있[ko:보조 용언:있]+으[ko:이음:으]+니[ko:맺음:니]", bonusMainFirst},
 	} {
 		got, notes := linkBeforeWords(t, c.in, true)
 		bare, _ := linkBeforeWords(t, c.in, false)

@@ -14,7 +14,7 @@ func TestSignShapesSlash(t *testing.T) {
 		ruled bool
 	}{{"1/12", true}, {"1/12", false}, {"3/20", true}, {"3/20", false}} {
 		month, day, _ := strings.Cut(c.text, "/")
-		part, date := month+"[수:십진]+/[기호:빗금]+"+day+"[수:십진]", c.text+"[수:날짜]"
+		part, date := month+"[:수:십진]+/[:기호:빗금]+"+day+"[:수:십진]", c.text+"[:수:날짜]"
 		st := r.Stream(c.text)
 		if !c.ruled {
 			st.rules = nil
@@ -31,14 +31,14 @@ func TestSignShapesSlash(t *testing.T) {
 		}
 	}
 	seg, _ := r.Stream("34/1000").Next()
-	if got := seg.Nodes[0].Contest.Branches; len(got) != 1 || got[0].String() != "34[수:십진]+/[기호:빗금]+1000[수:십진]" {
+	if got := seg.Nodes[0].Contest.Branches; len(got) != 1 || got[0].String() != "34[:수:십진]+/[:기호:빗금]+1000[:수:십진]" {
 		t.Fatal("no date: a fraction", got)
 	}
 	for text, want := range map[string]string{
-		"1/12에":    "1[수:십진]+/[기호:빗금]+12[수:십진]+에[부사격:에]",
-		"5/12%":    "5[수:십진]+/[기호:빗금]+12[수:십진]+%[단위:퍼센트]",
-		"34/1,000": "34[수:십진]+/[기호:빗금]+1,000[수:십진]",
-		"1.5/100":  "1.5[수:십진]+/[기호:빗금]+100[수:십진]",
+		"1/12에":    "1[:수:십진]+/[:기호:빗금]+12[:수:십진]+에[ko:부사격:에]",
+		"5/12%":    "5[:수:십진]+/[:기호:빗금]+12[:수:십진]+%[ko:단위:퍼센트]",
+		"34/1,000": "34[:수:십진]+/[:기호:빗금]+1,000[:수:십진]",
+		"1.5/100":  "1.5[:수:십진]+/[:기호:빗금]+100[:수:십진]",
 	} {
 		seg, _ := r.Stream(text).Next()
 		if _, at := branchNamed(seg.Nodes[0], want); at < 0 {

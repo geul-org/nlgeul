@@ -6,7 +6,7 @@ import "testing"
 
 func TestApartParticleRuleSigns(t *testing.T) {
 	r := apartParticleRule()
-	verb, particle := "늘[열쇠:동사]+(ㄴ)[꾸밈:ㄴ]", "+는[보조사:는]"
+	verb, particle := "늘[ko:열쇠:동사]+(ㄴ)[ko:꾸밈:ㄴ]", "+는[ko:보조사:는]"
 	for _, sentence := range []string{"○○는 자란다", "□□□는 자란다"} {
 		if got, _ := apartFirst(t, sentence, "는"); got != verb {
 			t.Errorf("%s: 는 with no rule is %s", sentence, got)

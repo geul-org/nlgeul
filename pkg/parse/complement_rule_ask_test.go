@@ -13,11 +13,11 @@ func TestComplementRuleAsk(t *testing.T) {
 		word     int
 		top      string
 	}{
-		{"반장이 누가 됐어", 0, "반장[열쇠:체언]+이[보격:이]"},
-		{"반장이 누가 됐어", 1, "누구[열쇠:체언]+가[주격:가]"},
-		{"누가 반장이 됐어", 0, "누구[열쇠:체언]+가[주격:가]"},
-		{"누가 반장이 됐어", 1, "반장[열쇠:체언]+이[보격:이]"},
-		{"커서 뭐가 될래", 1, "뭐[열쇠:체언]+가[보격:가]"},
+		{"반장이 누가 됐어", 0, "반장[ko:열쇠:체언]+이[ko:보격:이]"},
+		{"반장이 누가 됐어", 1, "누구[ko:열쇠:체언]+가[ko:주격:가]"},
+		{"누가 반장이 됐어", 0, "누구[ko:열쇠:체언]+가[ko:주격:가]"},
+		{"누가 반장이 됐어", 1, "반장[ko:열쇠:체언]+이[ko:보격:이]"},
+		{"커서 뭐가 될래", 1, "뭐[ko:열쇠:체언]+가[ko:보격:가]"},
 	}
 	for _, c := range cases {
 		nodes, notes := complementNodes(complementStream(t, c.sentence, true, true))
@@ -30,13 +30,13 @@ func TestComplementRuleAsk(t *testing.T) {
 	}
 	plain, _ := complementNodes(complementStream(t, "반장이 누가 됐어", false, false))
 	ruled, _ := complementNodes(complementStream(t, "반장이 누가 됐어", false, true))
-	subj, _ := branchNamed(ruled[1], "누구[열쇠:체언]+가[주격:가]")
-	was, _ := branchNamed(plain[1], "누구[열쇠:체언]+가[주격:가]")
+	subj, _ := branchNamed(ruled[1], "누구[ko:열쇠:체언]+가[ko:주격:가]")
+	was, _ := branchNamed(plain[1], "누구[ko:열쇠:체언]+가[ko:주격:가]")
 	if !almost(subj.Pref, was.Pref) {
 		t.Fatal("the question word itself is not lifted", subj.Pref, was.Pref)
 	}
-	comp, _ := branchNamed(ruled[0], "반장[열쇠:체언]+이[보격:이]")
-	old, _ := branchNamed(plain[0], "반장[열쇠:체언]+이[보격:이]")
+	comp, _ := branchNamed(ruled[0], "반장[ko:열쇠:체언]+이[ko:보격:이]")
+	old, _ := branchNamed(plain[0], "반장[ko:열쇠:체언]+이[ko:보격:이]")
 	if !almost(comp.Pref, old.Pref+bonusSameLetters) {
 		t.Fatal("one word back, by bonusSameLetters", comp.Pref, old.Pref)
 	}

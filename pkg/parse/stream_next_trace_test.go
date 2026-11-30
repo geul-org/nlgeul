@@ -12,13 +12,13 @@ func TestStreamNextTrace(t *testing.T) {
 	st := sentenceStream(t, "학생이 되었다", true, waitingComplementRule(), afterComplementRule())
 	plain.Next()
 	st.Next()
-	want := append(plain.Notes(), "  · 학생[열쇠:체언]+이[보격:이]\t보격 뒤 되\t1.00\t통과")
+	want := append(plain.Notes(), "  · 학생[ko:열쇠:체언]+이[ko:보격:이]\t보격 뒤 되\t1.00\t통과")
 	if got := st.Notes(); !slices.Equal(got, want) {
 		t.Fatalf("%q\n%q", got, want)
 	}
 	plain.Next()
 	st.Next()
-	want = append(plain.Notes(), "  · 되[열쇠:동사]+었[선어말:었]+다[맺음:다]\t되 앞 보격\t1.00\t통과")
+	want = append(plain.Notes(), "  · 되[ko:열쇠:동사]+었[ko:선어말:었]+다[ko:맺음:다]\t되 앞 보격\t1.00\t통과")
 	if got := st.Notes(); !slices.Equal(got, want) {
 		t.Fatalf("the lines of 되었다 wait for its own Next: %q\n%q", got, want)
 	}
@@ -30,7 +30,7 @@ func TestStreamNextTrace(t *testing.T) {
 	unruled := sentenceStream(t, "학생이 밥을 먹었다", true)
 	fell.Next()
 	unruled.Next()
-	want = append(unruled.Notes(), "  · 학생[열쇠:체언]+이[보격:이]\t보격 뒤 되\t-1.00\t기각: 뒤 어절이 되가 아니다")
+	want = append(unruled.Notes(), "  · 학생[ko:열쇠:체언]+이[ko:보격:이]\t보격 뒤 되\t-1.00\t기각: 뒤 어절이 되가 아니다")
 	if got := fell.Notes(); !slices.Equal(got, want) {
 		t.Fatalf("%q\n%q", got, want)
 	}

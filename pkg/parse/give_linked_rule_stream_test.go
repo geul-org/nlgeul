@@ -6,7 +6,7 @@ import "testing"
 
 func TestGiveLinkedRuleStream(t *testing.T) {
 	r := giveLinkedRule()
-	give, other := "달[열쇠:동사]+라[맺음:라]", "다르[열쇠:형용사]+(아)[맺음:어(합침)]"
+	give, other := "달[ko:열쇠:동사]+라[ko:맺음:라]", "다르[ko:열쇠:형용사]+(아)[ko:맺음:어(합침)]"
 	line := func(v, why string) string {
 		return "  · " + give + "\t" + ruleGiveLinked + "\t" + v + "\t" + why
 	}

@@ -7,15 +7,15 @@ import "testing"
 func TestDativeContractRuleStream(t *testing.T) {
 	r := dativeContractRule()
 	line := func(v, why string) string {
-		return "  · 내[열쇠:체언]+게[부사격:에게]\t" + ruleDativeContract + "\t" + v + "\t" + why
+		return "  · 내[ko:열쇠:체언]+게[ko:부사격:에게]\t" + ruleDativeContract + "\t" + v + "\t" + why
 	}
 	for _, c := range []struct {
 		sentence, ruled, note string
 	}{
-		{"내게 책을 주었다", "내[열쇠:체언]+게[부사격:에게]", line("1.00", "통과")},
-		{"책을 내게 하였다", "내[열쇠:동사]+게[맺음:게]", line("-1.00", "기각: "+whyCauseNext)},
+		{"내게 책을 주었다", "내[ko:열쇠:체언]+게[ko:부사격:에게]", line("1.00", "통과")},
+		{"책을 내게 하였다", "내[ko:열쇠:동사]+게[ko:맺음:게]", line("-1.00", "기각: "+whyCauseNext)},
 	} {
-		if got, _ := ruledFirst(t, "words-dative.tsv", c.sentence, "내게"); got != "내[열쇠:동사]+게[맺음:게]" {
+		if got, _ := ruledFirst(t, "words-dative.tsv", c.sentence, "내게"); got != "내[ko:열쇠:동사]+게[ko:맺음:게]" {
 			t.Errorf("%s: 내게 with no rule is %s", c.sentence, got)
 		}
 		got, notes := ruledFirst(t, "words-dative.tsv", c.sentence, "내게", r)

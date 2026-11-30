@@ -15,10 +15,10 @@ func TestMainUnlinkedRuleGo(t *testing.T) {
 		add            float64
 		note           string
 	}{
-		{"주는", "주[열쇠:동사]+는[꾸밈:는]", "맺음:고", bonusMainFirst, "1.00\t통과"},
-		{"있는", "있[열쇠:형용사]+는[꾸밈:는]", "맺음:고", 0, "-1.00\t기각: " + whyLinked},
-		{"보니", "보[열쇠:동사]+니[맺음:니]", "맺음:고", 0, "-1.00\t기각: " + whyLinked},
-		{"주는", "주[열쇠:동사]+는[꾸밈:는]", "맺음:어", 0, "-1.00\t기각: " + whyLinked},
+		{"주는", "주[ko:열쇠:동사]+는[ko:꾸밈:는]", "맺음:고", bonusMainFirst, "1.00\t통과"},
+		{"있는", "있[ko:열쇠:형용사]+는[ko:꾸밈:는]", "맺음:고", 0, "-1.00\t기각: " + whyLinked},
+		{"보니", "보[ko:열쇠:동사]+니[ko:맺음:니]", "맺음:고", 0, "-1.00\t기각: " + whyLinked},
+		{"주는", "주[ko:열쇠:동사]+는[ko:꾸밈:는]", "맺음:어", 0, "-1.00\t기각: " + whyLinked},
 	} {
 		words, _ := linkBeforeWords(t, c.in, false)
 		cand := auxLinkedPick(t, words[0], c.cand)

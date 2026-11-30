@@ -6,7 +6,7 @@ import "testing"
 
 func TestHaLinkedRuleStream(t *testing.T) {
 	r := haLinkedRule()
-	verb := "하[열쇠:동사]+나[맺음:나]"
+	verb := "하[ko:열쇠:동사]+나[ko:맺음:나]"
 	line := func(v, why string) string {
 		return "  · " + verb + "\t" + ruleHaLinked + "\t" + v + "\t" + why
 	}
@@ -15,9 +15,9 @@ func TestHaLinkedRuleStream(t *testing.T) {
 	}{
 		{"돈이 있기는 하나", verb, line("1.00", "통과")},
 		{"돈이 있어야 하나", verb, line("1.00", "통과")},
-		{"돈은 하나", "하나[열쇠:체언]", line("-1.00", "기각: "+whyNoHaLink)},
+		{"돈은 하나", "하나[ko:열쇠:체언]", line("-1.00", "기각: "+whyNoHaLink)},
 	} {
-		if got, _ := ruledFirst(t, "words-ha-linked.tsv", c.sentence, "하나"); got != "하나[열쇠:체언]" {
+		if got, _ := ruledFirst(t, "words-ha-linked.tsv", c.sentence, "하나"); got != "하나[ko:열쇠:체언]" {
 			t.Errorf("%s: 하나 with no rule is %s", c.sentence, got)
 		}
 		got, notes := ruledFirst(t, "words-ha-linked.tsv", c.sentence, "하나", r)

@@ -6,12 +6,12 @@ import "testing"
 
 func TestRaised(t *testing.T) {
 	n := firstNode(t, "학생이")
-	comp, _ := branchNamed(n, "학생[열쇠:체언]+이[보격:이]")
+	comp, _ := branchNamed(n, "학생[ko:열쇠:체언]+이[ko:보격:이]")
 	if len(comp.scores) == 0 {
 		t.Fatal("a candidate of a stream keeps its scores")
 	}
 	pref, score := comp.Pref, comp.scores[0].pref
-	own := []lift{{span: n.Span, word: comp.String(), add: 2}, {span: n.Span, word: "학생[열쇠:체언]+이[주격:이]", add: 5}, {span: n.Span, word: comp.String(), add: 0.5}}
+	own := []lift{{span: n.Span, word: comp.String(), add: 2}, {span: n.Span, word: "학생[ko:열쇠:체언]+이[ko:주격:이]", add: 5}, {span: n.Span, word: comp.String(), add: 0.5}}
 	up := raised(comp, own)
 	if up.Pref != pref+2.5 || up.scores[0].pref != score+2.5 || !almost(up.Lambda(), comp.Lambda()+2.5) {
 		t.Fatal(up.Pref, pref, up.scores[0].pref, score)

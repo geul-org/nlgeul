@@ -6,7 +6,7 @@ import "testing"
 
 func TestNegKindRuleStream(t *testing.T) {
 	rules := []sentenceRule{negKindRule("열쇠:형용사", []string{"열쇠:동사"}, whyNotVerbBefore), negKindRule("열쇠:동사", []string{"열쇠:형용사"}, whyNotAdjBefore)}
-	const adj, verb = "못하[열쇠:형용사]+(였)[선어말:ㅆ]+다[맺음:다]", "못하[열쇠:동사]+(였)[선어말:ㅆ]+다[맺음:다]"
+	const adj, verb = "못하[ko:열쇠:형용사]+(였)[ko:선어말:ㅆ]+다[ko:맺음:다]", "못하[ko:열쇠:동사]+(였)[ko:선어말:ㅆ]+다[ko:맺음:다]"
 	line := func(cand, v, why string) string { return "  · " + cand + "\t" + ruleNegKind + "\t" + v + "\t" + why }
 	for _, c := range []struct {
 		sentence, ruled, adjNote, verbNote string

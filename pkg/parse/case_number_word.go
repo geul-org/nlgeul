@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=sequence
-//ff:what caseNumberWord — a word whose stem is a court case number (its first part, a stem named caseKind with no form) with that part as three: the year, a number and the word's stem; the mark, named caseKind with the mark as its form; the serial number, a number (2005[수:십진]+두[사건:두]+1329[수:십진]); the parts after the stem follow as they are; any other word is given back as it is
+//ff:what caseNumberWord — a word whose stem is a court case number (its first part, a stem named caseKind with no form) with that part as three: the year, a number and the word's stem; the mark, named caseKind with the mark as its form; the serial number, a number (2005[:수:십진]+두[ko:사건:두]+1329[:수:십진]); the parts after the stem follow as they are; any other word is given back as it is
 package parse
 
 func caseNumberWord(w Eojeol) Eojeol {

@@ -6,7 +6,7 @@ import "testing"
 
 func TestNounModifiedRuleStream(t *testing.T) {
 	boundCases(t, []boundCase{
-		{"따른 보고 또는", "보고", "보[보조 용언:보]+고[맺음:고]", "보고[열쇠:체언]"},
-		{"또는 보고 따른", "보고", "보[보조 용언:보]+고[맺음:고]", "보[보조 용언:보]+고[맺음:고]"},
+		{"따른 보고 또는", "보고", "보[ko:보조 용언:보]+고[ko:맺음:고]", "보고[ko:열쇠:체언]"},
+		{"또는 보고 따른", "보고", "보[ko:보조 용언:보]+고[ko:맺음:고]", "보[ko:보조 용언:보]+고[ko:맺음:고]"},
 	}, nounModifiedRule(modifiedSkip))
 }

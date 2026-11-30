@@ -10,9 +10,9 @@ func TestReaderStreamMidOrder(t *testing.T) {
 		sentence string
 		has      []string
 	}{
-		{"허리제2", []string{"\n허리[열쇠:체언] 제2[차례:십진]\n", "\n허리[열쇠:체언] 제[열쇠:체언] 2[수:십진]\n"}},
-		{"허리제2번뼈", []string{"\n허리[열쇠:체언] 제2[차례:십진]+번[단위:번] 뼈[열쇠:체언]\n"}},
-		{"경제3부서", []string{"\n경제[열쇠:체언] 3[수:십진] 부서[열쇠:체언]\n", "\n경[열쇠:체언] 제3[차례:십진] 부서[열쇠:체언]\n"}},
+		{"허리제2", []string{"\n허리[ko:열쇠:체언] 제2[ko:차례:십진]\n", "\n허리[ko:열쇠:체언] 제[ko:열쇠:체언] 2[:수:십진]\n"}},
+		{"허리제2번뼈", []string{"\n허리[ko:열쇠:체언] 제2[ko:차례:십진]+번[ko:단위:번] 뼈[ko:열쇠:체언]\n"}},
+		{"경제3부서", []string{"\n경제[ko:열쇠:체언] 3[:수:십진] 부서[ko:열쇠:체언]\n", "\n경[ko:열쇠:체언] 제3[ko:차례:십진] 부서[ko:열쇠:체언]\n"}},
 	}
 	for _, c := range cases {
 		checkLines(t, c.sentence, streamText(r, c.sentence), c.has, nil)

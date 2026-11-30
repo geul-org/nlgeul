@@ -6,7 +6,7 @@ import "testing"
 
 func TestLiftedRebuttal(t *testing.T) {
 	n := firstNode(t, "학생이")
-	const subj, comp = "학생[열쇠:체언]+이[주격:이]", "학생[열쇠:체언]+이[보격:이]"
+	const subj, comp = "학생[ko:열쇠:체언]+이[ko:주격:이]", "학생[ko:열쇠:체언]+이[ko:보격:이]"
 	was, i := branchNamed(n, subj)
 	if i != 0 {
 		t.Fatal("the tied 주격 is first before the rebuttal", n.Contest.Branches)

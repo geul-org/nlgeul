@@ -4,9 +4,9 @@ package parse
 
 // The names of the closed sets come first, then the word table's kinds in
 // the order of kindOrder. A closed-set word's own name never hides the
-// word table's: 수 is read as the dependent noun (수[의존명사:수]) and as the
-// noun (수[열쇠:체언]) of the table, and 있 as the auxiliary verb and as the verb
-// and the adjective (있[열쇠:동사], 있[열쇠:형용사]). Each is judged by its kind's
+// word table's: 수 is read as the dependent noun (수[ko:의존명사:수]) and as the
+// noun (수[ko:열쇠:체언]) of the table, and 있 as the auxiliary verb and as the verb
+// and the adjective (있[ko:열쇠:동사], 있[ko:열쇠:형용사]). Each is judged by its kind's
 // graph, so the two names of one kind have the same verdict and preference.
 // A kind the table does not list for the word (a set's kind that only the
 // grammar tables give it) is named by the set alone.

@@ -9,10 +9,10 @@ import (
 
 func TestAttachedClosing(t *testing.T) {
 	for in, want := range map[string]string{
-		"다":  "+다[맺음:다]",
-		"고":  "+고[맺음:고]",
-		"지만": "+지만[맺음:지만]",
-		"으니": "+으[이음:으]+니[맺음:니]",
+		"다":  "+다[ko:맺음:다]",
+		"고":  "+고[ko:맺음:고]",
+		"지만": "+지만[ko:맺음:지만]",
+		"으니": "+으[ko:이음:으]+니[ko:맺음:니]",
 	} {
 		sc := scanOf(in)
 		got := sc.attached()
@@ -31,7 +31,7 @@ func TestAttachedClosing(t *testing.T) {
 	}
 	r, _ := New(Options{Words: "testdata/words.tsv"})
 	got := streamText(r, "되었 으니")
-	if at, word := strings.Index(got, "+으[이음:으]+니[맺음:니]"), strings.Index(got, "\n으니[추정:체언]\n"); at < 0 || word < 0 || word > at {
+	if at, word := strings.Index(got, "+으[ko:이음:으]+니[ko:맺음:니]"), strings.Index(got, "\n으니[ko:추정:체언]\n"); at < 0 || word < 0 || word > at {
 		t.Fatal("으니 written apart\n" + got)
 	}
 }

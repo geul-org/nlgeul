@@ -9,16 +9,16 @@ import (
 
 func TestReaderStreamSlotAfterSign(t *testing.T) {
 	got, _ := copulaBranches(t, "그건 차(1대)였다.", "였다", true)
-	if len(got) == 0 || got[0].String() != "+이[서술격:이]+(었)[선어말:ㅆ]+다[맺음:다]" {
+	if len(got) == 0 || got[0].String() != "+이[ko:서술격:이]+(었)[ko:선어말:ㅆ]+다[ko:맺음:다]" {
 		t.Fatalf("the first candidate is the copula, got %v", got)
 	}
 	for _, b := range got {
-		if strings.Contains(b.String(), "였[선어말:였]") {
+		if strings.Contains(b.String(), "였[ko:선어말:였]") {
 			t.Errorf("a slot with no stem is read: %v", b)
 		}
 	}
 	done, _ := copulaBranches(t, "그는 하였다.", "하였다", true)
-	if len(done) == 0 || done[0].String() != "하[열쇠:동사]+였[선어말:였]+다[맺음:다]" {
+	if len(done) == 0 || done[0].String() != "하[ko:열쇠:동사]+였[ko:선어말:였]+다[ko:맺음:다]" {
 		t.Errorf("the slot after 하 is read, got %v", done)
 	}
 }

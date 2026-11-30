@@ -7,15 +7,15 @@ import "testing"
 func TestPredAfterObjectRuleStream(t *testing.T) {
 	r := predAfterObjectRule()
 	line := func(v, why string) string {
-		return "  · 보[열쇠:동사]+니[맺음:니]\t" + rulePredAfterObject + "\t" + v + "\t" + why
+		return "  · 보[ko:열쇠:동사]+니[ko:맺음:니]\t" + rulePredAfterObject + "\t" + v + "\t" + why
 	}
 	for _, c := range []struct {
 		sentence, ruled, note string
 	}{
-		{"살림을 보니 좋다", "보[열쇠:동사]+니[맺음:니]", line("1.00", "통과")},
-		{"살림도 보니 좋다", "보니[열쇠:체언]", line("-1.00", "기각: "+whyNoObjectBefore)},
+		{"살림을 보니 좋다", "보[ko:열쇠:동사]+니[ko:맺음:니]", line("1.00", "통과")},
+		{"살림도 보니 좋다", "보니[ko:열쇠:체언]", line("-1.00", "기각: "+whyNoObjectBefore)},
 	} {
-		if got, _ := ruledFirst(t, "words-object.tsv", c.sentence, "보니"); got != "보니[열쇠:체언]" {
+		if got, _ := ruledFirst(t, "words-object.tsv", c.sentence, "보니"); got != "보니[ko:열쇠:체언]" {
 			t.Errorf("%s: 보니 with no rule is %s", c.sentence, got)
 		}
 		got, notes := ruledFirst(t, "words-object.tsv", c.sentence, "보니", r)

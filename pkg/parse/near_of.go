@@ -19,13 +19,13 @@ func nearOf(br Branch) rule.Near {
 		n.Stem, n.Kind = parts[0].Text, stemKind(parts[0])
 	}
 	if last := parts[len(parts)-1]; !last.Stem {
-		n.Last = last.Name.String()
+		n.Last = last.Name.kindForm()
 	}
 	var marks []string
 	for _, p := range parts {
 		n.Pred = n.Pred || (!p.Stem && slices.Contains(predKinds, p.Name.Kind))
 		if !p.Stem {
-			marks = append(marks, p.Name.String())
+			marks = append(marks, p.Name.kindForm())
 		}
 	}
 	n.Marks = strings.Join(marks, "+")

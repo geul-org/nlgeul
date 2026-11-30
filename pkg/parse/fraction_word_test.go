@@ -7,7 +7,7 @@ import "testing"
 func TestFractionWord(t *testing.T) {
 	in := Eojeol{Parts: []Part{{Text: "5/12", Name: Name{Kind: fractionKind}, Stem: true}, {Text: "%", Name: Name{"단위", "퍼센트"}}, {Text: "의", Name: Name{"관형격", "의"}}}, End: 6}
 	got := fractionWord(in)
-	if got.String() != "5[수:십진]+/[기호:빗금]+12[수:십진]+%[단위:퍼센트]+의[관형격:의]" || got.End != 6 {
+	if got.String() != "5[:수:십진]+/[:기호:빗금]+12[:수:십진]+%[ko:단위:퍼센트]+의[ko:관형격:의]" || got.End != 6 {
 		t.Fatal(got.String(), got.End)
 	}
 	if !got.Parts[0].Stem || got.Parts[1].Stem || got.Parts[2].Stem || got.Parts[3].Stem {
@@ -17,10 +17,10 @@ func TestFractionWord(t *testing.T) {
 		t.Fatal("the word given is changed", in.Parts)
 	}
 	for text, want := range map[string]string{
-		"34/1,000": "34[수:십진]+/[기호:빗금]+1,000[수:십진]",
-		"1.5/100":  "1.5[수:십진]+/[기호:빗금]+100[수:십진]",
-		"-1/3":     "-1[부호:음]+/[기호:빗금]+3[수:십진]",
-		"제1/3":     "제1[차례:십진]+/[기호:빗금]+3[수:십진]",
+		"34/1,000": "34[:수:십진]+/[:기호:빗금]+1,000[:수:십진]",
+		"1.5/100":  "1.5[:수:십진]+/[:기호:빗금]+100[:수:십진]",
+		"-1/3":     "-1[:부호:음]+/[:기호:빗금]+3[:수:십진]",
+		"제1/3":     "제1[ko:차례:십진]+/[:기호:빗금]+3[:수:십진]",
 	} {
 		if got := fractionWord(Eojeol{Parts: []Part{{Text: text, Name: Name{Kind: fractionKind}, Stem: true}}}); got.String() != want {
 			t.Errorf("%q: %s", text, got.String())

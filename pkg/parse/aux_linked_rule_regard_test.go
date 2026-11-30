@@ -9,7 +9,7 @@ import (
 )
 
 func TestAuxLinkedRuleRegard(t *testing.T) {
-	aux, main := "보[보조 용언:보]+건대[맺음:건대]", "보[열쇠:동사]+건대[맺음:건대]"
+	aux, main := "보[ko:보조 용언:보]+건대[ko:맺음:건대]", "보[ko:열쇠:동사]+건대[ko:맺음:건대]"
 	words, _ := linkBeforeWords(t, "보건대", false)
 	cand := auxLinkedPick(t, words[0], aux)
 	st := sentenceStream(t, "", true, auxLinkedRule([]string{"보"}))

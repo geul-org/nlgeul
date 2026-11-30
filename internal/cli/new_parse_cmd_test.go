@@ -19,7 +19,7 @@ func TestNewParseCmd(t *testing.T) {
 		root.SetArgs(append([]string{"parse"}, args...))
 		return root.Execute()
 	}
-	if err := run("", "아버지가"); err != nil || !strings.Contains(out.String(), "\n│ 아버지[추정:체언]+가[주격:가]") {
+	if err := run("", "아버지가"); err != nil || !strings.Contains(out.String(), "\n│ 아버지[ko:추정:체언]+가[ko:주격:가]") {
 		t.Fatalf("%v %q", err, out.String())
 	}
 	if err := run("", "--cuts", "아버지가"); err != nil || !strings.HasPrefix(out.String(), "아버지가\t4;") {
@@ -55,11 +55,11 @@ func TestNewParseCmd(t *testing.T) {
 	if err := run("아버지가\n아버지가\n", "--stdin", "--cuts"); err != nil || strings.Count(out.String(), "아버지가\t4;") != 2 {
 		t.Fatalf("%v %q", err, out.String())
 	}
-	if err := run("", "--words", "testdata/words.tsv", "마당에서"); err != nil || !strings.Contains(out.String(), "\n│ 마당[열쇠:체언]+에서[주격:에서]") {
+	if err := run("", "--words", "testdata/words.tsv", "마당에서"); err != nil || !strings.Contains(out.String(), "\n│ 마당[ko:열쇠:체언]+에서[ko:주격:에서]") {
 		t.Fatalf("%v %q", err, out.String())
 	}
 	t.Setenv("NLGEUL_WORDS", "testdata/words.tsv")
-	if err := run("", "--layers", "1", "마당에서"); err != nil || !strings.Contains(out.String(), "마당[열쇠:체언]+에서") {
+	if err := run("", "--layers", "1", "마당에서"); err != nil || !strings.Contains(out.String(), "마당[ko:열쇠:체언]+에서") {
 		t.Fatalf("%v %q", err, out.String())
 	}
 	if err := run("", "--words", "testdata/none.tsv", "마당에서"); err == nil {

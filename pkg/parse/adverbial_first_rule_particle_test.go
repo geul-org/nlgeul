@@ -5,7 +5,7 @@ package parse
 import "testing"
 
 func TestAdverbialFirstRuleParticle(t *testing.T) {
-	const adv = "학교[열쇠:체언]+에서[부사격:에서]+는[보조사:는]"
+	const adv = "학교[ko:열쇠:체언]+에서[ko:부사격:에서]+는[ko:보조사:는]"
 	r := streamReader(t, "words-adverbial.tsv")
 	bare := r.Stream("학교에서는")
 	bare.rules = nil
@@ -21,7 +21,7 @@ func TestAdverbialFirstRuleParticle(t *testing.T) {
 			t.Fatal("new candidate", br.String())
 		}
 		want := old.Pref
-		if br.String() == adv || br.String() == "학교에[추정:체언]+서[부사격:서]+는[보조사:는]" {
+		if br.String() == adv || br.String() == "학교에[ko:추정:체언]+서[ko:부사격:서]+는[ko:보조사:는]" {
 			want += bonusSameLetters
 		}
 		if !almost(br.Pref, want) {

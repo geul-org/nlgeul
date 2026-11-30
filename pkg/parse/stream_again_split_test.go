@@ -15,7 +15,7 @@ func TestStreamAgainSplit(t *testing.T) {
 		t.Fatal(first, ok)
 	}
 	whole := first.Nodes[0].Contest.Branches
-	if whole[0].String() != "돌아가[열쇠:동사]+시[선어말:시]+(었)[선어말:ㅆ]+다[맺음:다]" || whole[1].String() != "돌아가셨다[추정:체언]" || whole[1].Verdict >= whole[0].Verdict {
+	if whole[0].String() != "돌아가[ko:열쇠:동사]+시[ko:선어말:시]+(었)[ko:선어말:ㅆ]+다[ko:맺음:다]" || whole[1].String() != "돌아가셨다[ko:추정:체언]" || whole[1].Verdict >= whole[0].Verdict {
 		t.Fatal(whole)
 	}
 	ways := streamWays(st, first)

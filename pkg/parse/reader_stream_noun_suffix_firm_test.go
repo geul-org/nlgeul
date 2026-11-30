@@ -20,21 +20,21 @@ func TestReaderStreamNounSuffixFirm(t *testing.T) {
 		sentence, first string
 		suffix          bool
 	}{
-		{"보장사는 높다", "보장[열쇠:체언]+사[접미:사]+는[보조사:는]", true},
-		{"보장사로부터 높다", "보장[열쇠:체언]+사[접미:사]+로부터[부사격:로부터]", true},
-		{"보장사이다", "보장[열쇠:체언]+사[접미:사]+이[서술격:이]+다[맺음:다]", true},
-		{"신문사가 높다", "신문사[열쇠:체언]+가[주격:가]", false},
-		{"의사가 높다", "의사[열쇠:체언]+가[주격:가]", false},
+		{"보장사는 높다", "보장[ko:열쇠:체언]+사[ko:접미:사]+는[ko:보조사:는]", true},
+		{"보장사로부터 높다", "보장[ko:열쇠:체언]+사[ko:접미:사]+로부터[ko:부사격:로부터]", true},
+		{"보장사이다", "보장[ko:열쇠:체언]+사[ko:접미:사]+이[ko:서술격:이]+다[ko:맺음:다]", true},
+		{"신문사가 높다", "신문사[ko:열쇠:체언]+가[ko:주격:가]", false},
+		{"의사가 높다", "의사[ko:열쇠:체언]+가[ko:주격:가]", false},
 		{"기동전사가 높다", "", false},
 		{"야투사는 낮다", "", false},
-		{"학교가 높다", "학교[열쇠:체언]+가[주격:가]", false},
+		{"학교가 높다", "학교[ko:열쇠:체언]+가[ko:주격:가]", false},
 	}
 	for _, c := range cases {
 		first := "\n" + strings.Join(bestLines(with, c.sentence), "\n") + "\n"
 		if c.first != "" && !strings.Contains(first, "\n"+c.first+"\n") {
 			t.Errorf("%s: %q is not first in\n%s", c.sentence, c.first, first)
 		}
-		if all := streamText(with, c.sentence); strings.Contains(all, "[접미:사]") != c.suffix {
+		if all := streamText(with, c.sentence); strings.Contains(all, "[ko:접미:사]") != c.suffix {
 			t.Errorf("%s: 접미:사 read %v, want %v\n%s", c.sentence, !c.suffix, c.suffix, all)
 		}
 		if bare := streamText(without, c.sentence); strings.Contains(bare, "접미:사") {

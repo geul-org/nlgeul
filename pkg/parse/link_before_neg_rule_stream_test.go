@@ -7,15 +7,15 @@ import "testing"
 func TestLinkBeforeNegRuleStream(t *testing.T) {
 	r := linkBeforeNegRule()
 	line := func(v, why string) string {
-		return "  · 가[열쇠:동사]+지[맺음:지]\t" + ruleLinkBeforeNeg + "\t" + v + "\t" + why
+		return "  · 가[ko:열쇠:동사]+지[ko:맺음:지]\t" + ruleLinkBeforeNeg + "\t" + v + "\t" + why
 	}
 	for _, c := range []struct {
 		sentence, ruled, note string
 	}{
-		{"가지 않는다", "가[열쇠:동사]+지[맺음:지]", line("1.00", "통과")},
-		{"가지 좋다", "가지[열쇠:체언]", line("-1.00", "기각: "+whyNoNegNext)},
+		{"가지 않는다", "가[ko:열쇠:동사]+지[ko:맺음:지]", line("1.00", "통과")},
+		{"가지 좋다", "가지[ko:열쇠:체언]", line("-1.00", "기각: "+whyNoNegNext)},
 	} {
-		if got, _ := ruledFirst(t, "words-neg.tsv", c.sentence, "가지"); got != "가지[열쇠:체언]" {
+		if got, _ := ruledFirst(t, "words-neg.tsv", c.sentence, "가지"); got != "가지[ko:열쇠:체언]" {
 			t.Errorf("%s: 가지 with no rule is %s", c.sentence, got)
 		}
 		got, notes := ruledFirst(t, "words-neg.tsv", c.sentence, "가지", r)

@@ -18,12 +18,12 @@ func TestReaderStreamGuess(t *testing.T) {
 		has      []string
 		lacks    []string
 	}{
-		{"1688zz", []string{"\n1688zz[열:영숫자]\t성립 0.60 선호 -4.87", "\n1688[수:십진]+zz[추정:단위]\t성립 0.41"}, nil},
-		{"1,688zz", []string{"\n1,688[수:십진]+zz[추정:단위]\t성립 0.41"}, []string{"쉼표"}},
-		{"3.5zz", []string{"\n3.5[수:십진]+zz[추정:단위]\t성립 0.41"}, nil},
-		{"7zz째", []string{"\n7[수:십진]+zz[추정:단위]+째[차례:째]\t"}, nil},
-		{"7zz당", []string{"\n7[수:십진]+zz[추정:단위]+당[접미:당]\t"}, nil},
-		{"64GB", []string{"\n64[수:십진]+GB[단위:기가바이트]\t성립 1.00"}, []string{"추정:단위"}},
+		{"1688zz", []string{"\n1688zz[:열:영숫자]\t성립 0.60 선호 -4.87", "\n1688[:수:십진]+zz[ko:추정:단위]\t성립 0.41"}, nil},
+		{"1,688zz", []string{"\n1,688[:수:십진]+zz[ko:추정:단위]\t성립 0.41"}, []string{"쉼표"}},
+		{"3.5zz", []string{"\n3.5[:수:십진]+zz[ko:추정:단위]\t성립 0.41"}, nil},
+		{"7zz째", []string{"\n7[:수:십진]+zz[ko:추정:단위]+째[ko:차례:째]\t"}, nil},
+		{"7zz당", []string{"\n7[:수:십진]+zz[ko:추정:단위]+당[ko:접미:당]\t"}, nil},
+		{"64GB", []string{"\n64[:수:십진]+GB[:단위:기가바이트]\t성립 1.00"}, []string{"추정:단위"}},
 		{"3~5zz", nil, []string{"추정:단위"}},
 		{"120/73zz", nil, []string{"추정:단위"}},
 		{"F-35zz", nil, []string{"추정:단위"}},
@@ -41,9 +41,9 @@ func TestReaderStreamGuess(t *testing.T) {
 		sentence string
 		has      []string
 	}{
-		{"1688zz를", []string{"\n1688[수:십진]+zz[추정:단위]+를[목적격:를]\t성립 0.41"}},
-		{"7zz이다", []string{"\n7[수:십진]+zz[추정:단위]+이[서술격:이]+다[맺음:다]\t"}},
-		{"7zz여", []string{"\n7[수:십진]+zz[추정:단위]+여[접미:여]\t"}},
+		{"1688zz를", []string{"\n1688[:수:십진]+zz[ko:추정:단위]+를[ko:목적격:를]\t성립 0.41"}},
+		{"7zz이다", []string{"\n7[:수:십진]+zz[ko:추정:단위]+이[ko:서술격:이]+다[ko:맺음:다]\t"}},
+		{"7zz여", []string{"\n7[:수:십진]+zz[ko:추정:단위]+여[ko:접미:여]\t"}},
 		{"7foo", nil},
 	} {
 		text := scoredText(words, c.sentence)

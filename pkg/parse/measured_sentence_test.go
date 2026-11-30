@@ -10,9 +10,9 @@ import (
 func TestMeasuredSentence(t *testing.T) {
 	r := streamReader(t, "words-stream.tsv")
 	for _, c := range []struct{ in, want string }{
-		{"'A12'에서", "'[닫기:1]"},
-		{"\"높이 4\"", "\"[닫기:1]"},
-		{"키는 5'10\"", "\"[단위:인치]"},
+		{"'A12'에서", "'[:닫기:1]"},
+		{"\"높이 4\"", "\"[:닫기:1]"},
+		{"키는 5'10\"", "\"[ko:단위:인치]"},
 	} {
 		var words []string
 		for _, b := range bestNodes(r, c.in) {
@@ -22,7 +22,7 @@ func TestMeasuredSentence(t *testing.T) {
 			t.Errorf("%s: want %s first\n%s", c.in, c.want, got)
 		}
 	}
-	if !netHas(r, "'A12'에서", "'[단위:피트]") {
+	if !netHas(r, "'A12'에서", "'[:단위:피트]") {
 		t.Fatal("the unit is gone")
 	}
 }

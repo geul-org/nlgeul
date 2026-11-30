@@ -20,12 +20,12 @@ func TestReaderStreamNounSuffixRight(t *testing.T) {
 		sentence, first string
 		suffix          bool
 	}{
-		{"환매권 높다", "환매[열쇠:체언]+권[접미:권]", true},
-		{"편성권을 높다", "편성[열쇠:체언]+권[접미:권]+을[목적격:을]", true},
-		{"환매권이다", "환매[열쇠:체언]+권[접미:권]+이[서술격:이]+다[맺음:다]", true},
-		{"10위권 높다", "10[수:십진]+위[단위:위]+권[접미:권]", true},
-		{"2권 높다", "2[수:십진]+권[단위:권]", false},
-		{"소유권이 높다", "소유권[열쇠:체언]+이[주격:이]", false},
+		{"환매권 높다", "환매[ko:열쇠:체언]+권[ko:접미:권]", true},
+		{"편성권을 높다", "편성[ko:열쇠:체언]+권[ko:접미:권]+을[ko:목적격:을]", true},
+		{"환매권이다", "환매[ko:열쇠:체언]+권[ko:접미:권]+이[ko:서술격:이]+다[ko:맺음:다]", true},
+		{"10위권 높다", "10[:수:십진]+위[ko:단위:위]+권[ko:접미:권]", true},
+		{"2권 높다", "2[:수:십진]+권[ko:단위:권]", false},
+		{"소유권이 높다", "소유권[ko:열쇠:체언]+이[ko:주격:이]", false},
 		{"법권 높다", "", false},
 	}
 	for _, c := range cases {
@@ -33,10 +33,10 @@ func TestReaderStreamNounSuffixRight(t *testing.T) {
 		if c.first != "" && !strings.Contains(first, "\n"+c.first+"\n") {
 			t.Errorf("%s: %q is not first in\n%s", c.sentence, c.first, first)
 		}
-		if all := streamText(with, c.sentence); strings.Contains(all, "[접미:권]") != c.suffix {
+		if all := streamText(with, c.sentence); strings.Contains(all, "[ko:접미:권]") != c.suffix {
 			t.Errorf("%s: 접미:권 read %v, want %v\n%s", c.sentence, !c.suffix, c.suffix, all)
 		}
-		if bare := streamText(without, c.sentence); strings.Contains(bare, "[접미:권]") {
+		if bare := streamText(without, c.sentence); strings.Contains(bare, "[ko:접미:권]") {
 			t.Errorf("%s: 접미:권 read with no word table:\n%s", c.sentence, bare)
 		}
 	}

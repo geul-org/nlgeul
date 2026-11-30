@@ -9,7 +9,7 @@ import (
 )
 
 func TestMalLinkedRuleParticle(t *testing.T) {
-	mal := "말[열쇠:동사]+(아)라[맺음:어라(합침)]"
+	mal := "말[ko:열쇠:동사]+(아)라[ko:맺음:어라(합침)]"
 	st := sentenceStream(t, "", true, malLinkedRule())
 	words, _ := linkBeforeWords(t, "마라", false)
 	cand := auxLinkedPick(t, words[0], mal)

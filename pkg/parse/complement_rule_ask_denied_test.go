@@ -15,12 +15,12 @@ func TestComplementRuleAskDenied(t *testing.T) {
 	for _, c := range cases {
 		plain, _ := complementNodes(complementStream(t, c.sentence, false, false))
 		ruled, notes := complementNodes(complementStream(t, c.sentence, true, true))
-		comp, _ := branchNamed(ruled[0], "반장[열쇠:체언]+이[보격:이]")
-		old, _ := branchNamed(plain[0], "반장[열쇠:체언]+이[보격:이]")
-		if ruled[0].Contest.Branches[0].String() != "반장[열쇠:체언]+이[주격:이]" || !almost(comp.Pref, old.Pref) {
+		comp, _ := branchNamed(ruled[0], "반장[ko:열쇠:체언]+이[ko:보격:이]")
+		old, _ := branchNamed(plain[0], "반장[ko:열쇠:체언]+이[ko:보격:이]")
+		if ruled[0].Contest.Branches[0].String() != "반장[ko:열쇠:체언]+이[ko:주격:이]" || !almost(comp.Pref, old.Pref) {
 			t.Fatalf("%s: %v", c.sentence, ruled[0].Contest.Branches)
 		}
-		if !strings.Contains(notes[0], "반장[열쇠:체언]+이[보격:이]\t문장:되다·아니다 앞 보격\t-1.00\t"+c.reasons) {
+		if !strings.Contains(notes[0], "반장[ko:열쇠:체언]+이[ko:보격:이]\t문장:되다·아니다 앞 보격\t-1.00\t"+c.reasons) {
 			t.Fatalf("%s: %q", c.sentence, notes[0])
 		}
 	}

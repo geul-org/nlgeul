@@ -13,16 +13,16 @@ func TestReaderStreamPromise(t *testing.T) {
 		t.Fatal(err)
 	}
 	for in, want := range map[string]string{
-		"가마":  "\n가[열쇠:동사]+마[맺음:마]\n",
-		"먹으마": "\n먹[열쇠:동사]+으마[맺음:으마]\n",
-		"살마":  "\n살[열쇠:동사]+마[맺음:마]\n",
+		"가마":  "\n가[ko:열쇠:동사]+마[ko:맺음:마]\n",
+		"먹으마": "\n먹[ko:열쇠:동사]+으마[ko:맺음:으마]\n",
+		"살마":  "\n살[ko:열쇠:동사]+마[ko:맺음:마]\n",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %q\n%s", in, want, got)
 		}
 	}
 	for in, not := range map[string]string{
-		"작으마":    "작[열쇠:형용사]+으마",
+		"작으마":    "작[ko:열쇠:형용사]+으마",
 		"고양이가마당": "고양이가+마",
 	} {
 		if got := streamText(r, in); strings.Contains(got, not) {
@@ -33,7 +33,7 @@ func TestReaderStreamPromise(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := streamText(bare, "가마"); strings.Contains(got, "[맺음:마]") {
+	if got := streamText(bare, "가마"); strings.Contains(got, "[ko:맺음:마]") {
 		t.Errorf("마 read without a word table\n%s", got)
 	}
 }

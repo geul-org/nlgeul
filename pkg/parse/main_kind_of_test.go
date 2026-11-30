@@ -15,8 +15,8 @@ func TestMainKindOf(t *testing.T) {
 	}
 	r := mainUnlinkedRule([]string{"있"})
 	brs, _ := auxLinkedLast(t, "집에 있다", true, false)
-	verb := auxLinkedPick(t, brs, "있[열쇠:동사]+다[맺음:다]")
+	verb := auxLinkedPick(t, brs, "있[ko:열쇠:동사]+다[ko:맺음:다]")
 	if r.about(nearOf(verb)) {
-		t.Fatal("있[열쇠:동사] gets no preference")
+		t.Fatal("있[ko:열쇠:동사] gets no preference")
 	}
 }

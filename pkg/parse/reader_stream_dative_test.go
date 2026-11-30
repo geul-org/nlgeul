@@ -13,14 +13,14 @@ func TestReaderStreamDative(t *testing.T) {
 		t.Fatal(err)
 	}
 	for in, want := range map[string]string{
-		"우리더러":   "\n우리[열쇠:체언]+더러[부사격:더러]\n",
-		"고양이더러는": "\n고양이[열쇠:체언]+더러[부사격:더러]+는[보조사:는]\n",
+		"우리더러":   "\n우리[ko:열쇠:체언]+더러[ko:부사격:더러]\n",
+		"고양이더러는": "\n고양이[ko:열쇠:체언]+더러[ko:부사격:더러]+는[ko:보조사:는]\n",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %q\n%s", in, want, got)
 		}
 	}
-	if got := streamText(r, "먹더러"); strings.Contains(got, "먹[열쇠:동사]+더러") {
+	if got := streamText(r, "먹더러"); strings.Contains(got, "먹[ko:열쇠:동사]+더러") {
 		t.Errorf("더러 after a verb's stem\n%s", got)
 	}
 }

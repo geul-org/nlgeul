@@ -78,14 +78,14 @@ func TestRestored(t *testing.T) {
 	r.ix.lex["치르"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
 	r.ix.lex["쓰"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
 	r.ix.lex["바쁘"] = word{kinds: kindAdj, count: 50, by: [8]int{0, 0, 50}}
-	for in, want := range map[string]string{"따라": "따르[열쇠:동사]+(아)", "치러": "치르[열쇠:동사]+(어)", "써": "쓰[열쇠:동사]+(어)", "바빠": "바쁘[열쇠:형용사]+(아)"} {
+	for in, want := range map[string]string{"따라": "따르[ko:열쇠:동사]+(아)", "치러": "치르[ko:열쇠:동사]+(어)", "써": "쓰[ko:열쇠:동사]+(어)", "바빠": "바쁘[ko:열쇠:형용사]+(아)"} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %s\n%s", in, want, got)
 		}
 	}
 	lexed2, _ := New(Options{Words: "testdata/words.tsv"})
 	lexed2.ix.lex["몰르"] = word{kinds: kindVerb, count: 9, by: [8]int{0, 9}, irr: irrReu}
-	if got := streamText(lexed2, "몰라"); !strings.Contains(got, "모르[열쇠:동사]+(아)[맺음:어(합침)]") || strings.Contains(got, "몰르[") {
+	if got := streamText(lexed2, "몰라"); !strings.Contains(got, "모르[ko:열쇠:동사]+(아)[ko:맺음:어(합침)]") || strings.Contains(got, "몰르[") {
 		t.Errorf("몰라 with 몰르 as a 르 irregular row of the table: 모르+(아) stands, 몰르+(아) does not\n%s", got)
 	}
 	for in, dead := range map[string]string{"모라": "모르[", "따러": "따르[", "싸": "쓰["} {
@@ -97,11 +97,11 @@ func TestRestored(t *testing.T) {
 		opt        Options
 		push, gone string
 	}{
-		{Options{}, "push하[추정:용언]+(여)[맺음:어(합침)]", ""},
-		{Options{Words: "testdata/words.tsv"}, "\n하[열쇠:동사]+(여)[맺음:어(합침)]\n", "push하"},
+		{Options{}, "push하[ko:추정:용언]+(여)[ko:맺음:어(합침)]", ""},
+		{Options{Words: "testdata/words.tsv"}, "\n하[ko:열쇠:동사]+(여)[ko:맺음:어(합침)]\n", "push하"},
 	} {
 		r, _ := New(c.opt)
-		if got := streamText(r, "api과"); strings.Contains(got, "api고+(아)") || !strings.Contains(got, "api[열:영숫자]+과[부사격:과]") {
+		if got := streamText(r, "api과"); strings.Contains(got, "api고+(아)") || !strings.Contains(got, "api[:열:영숫자]+과[ko:부사격:과]") {
 			t.Errorf("api과 (%q)\n%s", c.opt.Words, got)
 		}
 		if got := streamText(r, "push해"); !strings.Contains(got, c.push) || c.gone != "" && strings.Contains(got, c.gone) {
@@ -115,26 +115,26 @@ func TestRestored(t *testing.T) {
 		dead     bool
 	}{
 		{"하지는", "(아)", true}, {"말하지는", "(아)", true}, {"하서", "(아)", true},
-		{"해", "하[추정:용언]+(여)[맺음:어(합침)]", false}, {"해서", "하[추정:용언]+(여)서[맺음:어서(합침)]", false}, {"했다", "하[추정:용언]+(였)[선어말:ㅆ]+다[맺음:다]", false},
-		{"가서", "가[추정:용언]+(아)서[맺음:어서(합침)]", false}, {"가", "가[추정:용언]+(아)[맺음:어(합침)]", false},
+		{"해", "하[ko:추정:용언]+(여)[ko:맺음:어(합침)]", false}, {"해서", "하[ko:추정:용언]+(여)서[ko:맺음:어서(합침)]", false}, {"했다", "하[ko:추정:용언]+(였)[ko:선어말:ㅆ]+다[ko:맺음:다]", false},
+		{"가서", "가[ko:추정:용언]+(아)서[ko:맺음:어서(합침)]", false}, {"가", "가[ko:추정:용언]+(아)[ko:맺음:어(합침)]", false},
 	} {
 		got, withTable := streamText(plain, c.in), streamText(lexed, c.in)
 		wantTable := c.want
 		if !c.dead {
-			wantTable = strings.Replace(c.want, "[추정:용언]+(", "[열쇠:동사]+(", 1)
+			wantTable = strings.Replace(c.want, "[ko:추정:용언]+(", "[ko:열쇠:동사]+(", 1)
 		}
 		if strings.Contains(got, c.want) == c.dead || strings.Contains(withTable, wantTable) == c.dead {
 			t.Errorf("%s: 하 holds no 어/아 that leaves no trace, 해 and any other stem keep theirs (dead: %v)\n%s\n%s", c.in, c.dead, got, withTable)
 		}
 	}
 	bare, _ := New(Options{})
-	if got := streamText(bare, "api과"); !strings.Contains(got, "api[열:영숫자] 고[추정:용언]+(아)[맺음:어(합침)]") {
+	if got := streamText(bare, "api과"); !strings.Contains(got, "api[:열:영숫자] 고[ko:추정:용언]+(아)[ko:맺음:어(합침)]") {
 		t.Fatal("a stem of one syllable after the boundary where the script changes\n" + got)
 	}
-	if got := streamText(bare, "따라"); !strings.Contains(got, "따르[추정:용언]+(아)[맺음:어(합침)]") {
+	if got := streamText(bare, "따라"); !strings.Contains(got, "따르[ko:추정:용언]+(아)[ko:맺음:어(합침)]") {
 		t.Fatal("without a word table 따르+(아) stands\n" + got)
 	}
-	if got := streamText(bare, "싸 써"); strings.Contains(got, "쓰+(아)") || !strings.Contains(got, "쓰[추정:용언]+(어)[맺음:어(합침)]") {
+	if got := streamText(bare, "싸 써"); strings.Contains(got, "쓰+(아)") || !strings.Contains(got, "쓰[ko:추정:용언]+(어)[ko:맺음:어(합침)]") {
 		t.Fatal("without a word table too a stem of one syllable takes 어 only\n" + got)
 	}
 }

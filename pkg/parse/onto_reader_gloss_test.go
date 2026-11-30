@@ -31,7 +31,7 @@ func TestOntoReaderGloss(t *testing.T) {
 			}
 		}
 		all := "\n" + strings.Join(shown, "\n") + "\n"
-		if strings.Contains(all, "관하[열쇠:동사]+치[맺음:지]") != c.marker || !strings.Contains(all, "\n관치[추정:체언]\n") {
+		if strings.Contains(all, "관하[ko:열쇠:동사]+치[ko:맺음:지]") != c.marker || !strings.Contains(all, "\n관치[ko:추정:체언]\n") {
 			t.Errorf("gloss %d: marker %v\n%s", c.gloss, c.marker, all)
 		}
 	}

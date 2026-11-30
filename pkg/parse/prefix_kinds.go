@@ -4,7 +4,7 @@ package parse
 
 func (ix *index) prefixKinds(p prefix, e step) int {
 	stem := e.word.Parts[0]
-	if p.takes == prefixNumber && (stem.Name.Kind == nameOf(orderName).Kind || (numberName(stem.Name) && !pointed(stem.Name.String(), stem.Text))) {
+	if p.takes == prefixNumber && (stem.Name.Kind == nameOf(orderName).Kind || (numberName(stem.Name) && !pointed(stem.Name.kindForm(), stem.Text))) {
 		return kindNominal
 	}
 	kind := e.kind & (kindNominal | kindVerb | kindAdj)

@@ -8,7 +8,7 @@ import (
 )
 
 func TestThingQuoteRuleStream(t *testing.T) {
-	const quote, copula = "것[의존명사:것]+이라고[부사격:이라고]", "것[의존명사:것]+이[서술격:이]+라고[맺음:라고]"
+	const quote, copula = "것[ko:의존명사:것]+이라고[ko:부사격:이라고]", "것[ko:의존명사:것]+이[ko:서술격:이]+라고[ko:맺음:라고]"
 	r := thingQuoteRule()
 	if got, _ := ruledFirst(t, "words-quoted.tsv", "좋은 것이라고 했다", "것이라고"); got != quote {
 		t.Fatal("with no rule", got)

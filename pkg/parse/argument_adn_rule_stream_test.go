@@ -6,7 +6,7 @@ import "testing"
 
 func TestArgumentAdnRuleStream(t *testing.T) {
 	r := argumentAdnRule()
-	adn := "팔[열쇠:동사]+는[꾸밈:는]"
+	adn := "팔[ko:열쇠:동사]+는[ko:꾸밈:는]"
 	line := func(v, why string) string {
 		return "  · " + adn + "\t" + ruleArgumentAdn + "\t" + v + "\t" + why
 	}
@@ -14,10 +14,10 @@ func TestArgumentAdnRuleStream(t *testing.T) {
 		sentence, ruled, note string
 	}{
 		{"물을 파는 가게", adn, line("1.00", "통과")},
-		{"물은 파는 가게", "파[열쇠:체언]+는[보조사:는]", line("-1.00", "기각: "+whyNoArgumentBefore)},
-		{"물을 파는 빨리", "파[열쇠:체언]+는[보조사:는]", line("-1.00", "기각: "+whyNoModifiableNext)},
+		{"물은 파는 가게", "파[ko:열쇠:체언]+는[ko:보조사:는]", line("-1.00", "기각: "+whyNoArgumentBefore)},
+		{"물을 파는 빨리", "파[ko:열쇠:체언]+는[ko:보조사:는]", line("-1.00", "기각: "+whyNoModifiableNext)},
 	} {
-		if got, _ := argumentFirst(t, c.sentence, "파는"); got != "파[열쇠:체언]+는[보조사:는]" {
+		if got, _ := argumentFirst(t, c.sentence, "파는"); got != "파[ko:열쇠:체언]+는[ko:보조사:는]" {
 			t.Errorf("%s: 파는 with no rule is %s", c.sentence, got)
 		}
 		got, notes := argumentFirst(t, c.sentence, "파는", r)

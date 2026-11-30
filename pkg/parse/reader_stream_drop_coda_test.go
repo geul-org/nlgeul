@@ -14,18 +14,18 @@ func TestReaderStreamDropCoda(t *testing.T) {
 	}
 	bare, _ := New(Options{})
 	for in, want := range map[string]string{
-		"마당야": "마당[열쇠:체언]+(이)[서술격:이(빠짐)]+야[맺음:야]",
-		"입력야": "입력[열쇠:체언]+(이)[서술격:이(빠짐)]+야[맺음:야]",
+		"마당야": "마당[ko:열쇠:체언]+(이)[ko:서술격:이(빠짐)]+야[ko:맺음:야]",
+		"입력야": "입력[ko:열쇠:체언]+(이)[ko:서술격:이(빠짐)]+야[ko:맺음:야]",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, "\n"+want+"\n") {
 			t.Errorf("%s: no %q\n%s", in, want, got)
 		}
-		if got := streamText(bare, in); strings.Contains(got, "(이)[서술격:이(빠짐)]+야") {
+		if got := streamText(bare, in); strings.Contains(got, "(이)[ko:서술격:이(빠짐)]+야") {
 			t.Errorf("%s without a word table\n%s", in, got)
 		}
 	}
 	for _, in := range []string{"뚜룩야", "마당다"} {
-		if got := streamText(r, in); strings.Contains(got, "+(이)[서술격:이(빠짐)]+야") || strings.Contains(got, "마당[열쇠:체언]+(이)[서술격:이(빠짐)]") {
+		if got := streamText(r, in); strings.Contains(got, "+(이)[ko:서술격:이(빠짐)]+야") || strings.Contains(got, "마당[ko:열쇠:체언]+(이)[ko:서술격:이(빠짐)]") {
 			t.Errorf("%s: a stem dropped after a final consonant\n%s", in, got)
 		}
 	}

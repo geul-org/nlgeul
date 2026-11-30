@@ -23,7 +23,7 @@ func TestSpacingOff(t *testing.T) {
 			}
 		}
 	}
-	if branchLines(off, "갑돌씨가")["갑돌[추정:체언] 씨[열쇠:체언]+가[주격:가]"] || !branchLines(all, "갑돌씨가")["갑돌[추정:체언] 씨[열쇠:체언]+가[주격:가]"] {
+	if branchLines(off, "갑돌씨가")["갑돌[ko:추정:체언] 씨[ko:열쇠:체언]+가[ko:주격:가]"] || !branchLines(all, "갑돌씨가")["갑돌[ko:추정:체언] 씨[ko:열쇠:체언]+가[ko:주격:가]"] {
 		t.Fatal("갑돌 씨+가")
 	}
 }

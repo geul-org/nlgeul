@@ -53,11 +53,11 @@ func TestFusedTails(t *testing.T) {
 	if got := streamText(r, "쏴"); strings.Contains(got, "쏘+(아)") || strings.Contains(got, "쏘[") {
 		t.Fatal("쏘 is no predicate's stem of the table\n" + got)
 	}
-	if got := streamText(r, "곰해"); !strings.Contains(got, "곰하[추정:용언]+(여)[맺음:어(합침)]") {
+	if got := streamText(r, "곰해"); !strings.Contains(got, "곰하[ko:추정:용언]+(여)[ko:맺음:어(합침)]") {
 		t.Fatal("해 asks for nothing\n" + got)
 	}
 	r.ix.lex["쏘"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
-	if got := streamText(r, "쏴"); !strings.Contains(got, "쏘[열쇠:동사]+(아)[맺음:어(합침)]") {
+	if got := streamText(r, "쏴"); !strings.Contains(got, "쏘[ko:열쇠:동사]+(아)[ko:맺음:어(합침)]") {
 		t.Fatal("쏘 of the table\n" + got)
 	}
 }

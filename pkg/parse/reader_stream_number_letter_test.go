@@ -10,8 +10,8 @@ func TestReaderStreamNumberLetter(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, c := range []struct{ text, number, word, whole string }{
-		{"7.Summary", "7[수:십진]+.[기호:마침표]", "Summary[열:영숫자]", "7.Summary[추정:체언]"},
-		{"2.Apple은", "2[수:십진]+.[기호:마침표]", "Apple[열:영숫자]+은[보조사:은]", "2.Apple[추정:체언]+은[보조사:은]"},
+		{"7.Summary", "7[:수:십진]+.[:기호:마침표]", "Summary[:열:영숫자]", "7.Summary[ko:추정:체언]"},
+		{"2.Apple은", "2[:수:십진]+.[:기호:마침표]", "Apple[:열:영숫자]+은[ko:보조사:은]", "2.Apple[ko:추정:체언]+은[ko:보조사:은]"},
 	} {
 		st := r.Stream(c.text)
 		split, ok := st.Next()
@@ -24,7 +24,7 @@ func TestReaderStreamNumberLetter(t *testing.T) {
 		}
 	}
 	for _, c := range []struct{ text, first string }{
-		{"v1.Intro", "v1.Intro[추정:체언]"}, {"1.txt", "1.txt[열:URI]"}, {"3.5", "3.5[수:십진]"}, {"a.com", "a.com[열:도메인]"},
+		{"v1.Intro", "v1.Intro[ko:추정:체언]"}, {"1.txt", "1.txt[:열:URI]"}, {"3.5", "3.5[:수:십진]"}, {"a.com", "a.com[:열:도메인]"},
 	} {
 		st := r.Stream(c.text)
 		seg, ok := st.Next()

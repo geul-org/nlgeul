@@ -12,8 +12,8 @@ func TestReaderStreamQuotedUnshut(t *testing.T) {
 	for _, c := range []struct {
 		in, text, cand string
 	}{
-		{"책이라고 했다", "책이라고", "책[열쇠:체언]+이라고[부사격:이라고]"},
-		{"좋다라고 했다", "좋다라고", "좋다[추정:체언]+라고[부사격:라고]"},
+		{"책이라고 했다", "책이라고", "책[ko:열쇠:체언]+이라고[ko:부사격:이라고]"},
+		{"좋다라고 했다", "좋다라고", "좋다[ko:추정:체언]+라고[ko:부사격:라고]"},
 	} {
 		got, notes := quotedBranches(t, c.in, c.text, true)
 		plain, _ := quotedBranches(t, c.in, c.text, false)
@@ -29,12 +29,12 @@ func TestReaderStreamQuotedUnshut(t *testing.T) {
 	}
 	got, notes := quotedBranches(t, "(책)라고 했다", "라고", true)
 	plain, _ := quotedBranches(t, "(책)라고 했다", "라고", false)
-	after, ok := quotedPref(got, "+라고[부사격:라고]")
-	before, _ := quotedPref(plain, "+라고[부사격:라고]")
+	after, ok := quotedPref(got, "+라고[ko:부사격:라고]")
+	before, _ := quotedPref(plain, "+라고[ko:부사격:라고]")
 	if !ok || math.Abs(after-before-bonusSameLetters) > 1e-9 {
 		t.Errorf("after a closing bracket: %v -> %v", before, after)
 	}
-	if !strings.Contains(strings.Join(notes, "\n"), "+라고[부사격:라고]\t"+ruleQuoted+"\t1.00\t통과") {
+	if !strings.Contains(strings.Join(notes, "\n"), "+라고[ko:부사격:라고]\t"+ruleQuoted+"\t1.00\t통과") {
 		t.Errorf("no 통과 line after a closing bracket in\n%s", strings.Join(notes, "\n"))
 	}
 }

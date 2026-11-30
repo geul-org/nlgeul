@@ -8,7 +8,7 @@ func TestStopWords(t *testing.T) {
 	sc := scanOf("구름?…돌")
 	best := [][]*path{{{verdict: 1}}, nil, nil, nil, nil, nil}
 	got := sc.stopWords(nil, best, 4)
-	if len(got) != 1 || got[0].last.end != 4 || got[0].last.pref != 0 || got[0].prev.sig != "구름[추정:체언]" {
+	if len(got) != 1 || got[0].last.end != 4 || got[0].last.pref != 0 || got[0].prev.sig != "구름[ko:추정:체언]" {
 		t.Fatal(got)
 	}
 	parts := got[0].last.word.Parts

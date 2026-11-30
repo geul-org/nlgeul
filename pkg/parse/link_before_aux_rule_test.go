@@ -10,8 +10,8 @@ import (
 
 func TestLinkBeforeAuxRule(t *testing.T) {
 	words, _ := linkBeforeWords(t, "남아 먹다", false)
-	link := auxLinkedPick(t, words[0], "남[열쇠:동사]+아[맺음:아]")
-	noun := auxLinkedPick(t, words[0], "남아[열쇠:체언]")
+	link := auxLinkedPick(t, words[0], "남[ko:열쇠:동사]+아[ko:맺음:아]")
+	noun := auxLinkedPick(t, words[0], "남아[ko:열쇠:체언]")
 	r := linkBeforeAuxRule([]string{"있", "주"})
 	if r.name != ruleLinkBeforeAux || r.bonus != bonusShortTaken || r.graph == nil || r.waits == nil {
 		t.Fatalf("%+v", r)
@@ -30,7 +30,7 @@ func TestLinkBeforeAuxRule(t *testing.T) {
 	}
 	st := sentenceStream(t, "", true, r)
 	line := func(v, why string) string {
-		return "  · 남[열쇠:동사]+아[맺음:아]\t" + ruleLinkBeforeAux + "\t" + v + "\t" + why
+		return "  · 남[ko:열쇠:동사]+아[ko:맺음:아]\t" + ruleLinkBeforeAux + "\t" + v + "\t" + why
 	}
 	for _, c := range []struct {
 		after []rule.Near

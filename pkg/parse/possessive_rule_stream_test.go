@@ -7,7 +7,7 @@ import "testing"
 func TestPossessiveRuleStream(t *testing.T) {
 	r := possessiveRule()
 	line := func(v, why string) string {
-		return "  · 니[열쇠:체언]\t" + rulePossessive + "\t" + v + "\t" + why
+		return "  · 니[ko:열쇠:체언]\t" + rulePossessive + "\t" + v + "\t" + why
 	}
 	for _, c := range []struct {
 		sentence, note string
@@ -17,7 +17,7 @@ func TestPossessiveRuleStream(t *testing.T) {
 		{"니 개 좋다", line("-1.00", "기각: "+whyUnitNext)},
 	} {
 		got, notes := ruledFirst(t, "words-possessive.tsv", c.sentence, "니", r)
-		if got != "니[열쇠:체언]" {
+		if got != "니[ko:열쇠:체언]" {
 			t.Errorf("%s: 니 with the rule is %s", c.sentence, got)
 		}
 		auxLinkedHas(t, notes, c.note)

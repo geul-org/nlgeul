@@ -6,11 +6,11 @@ import "testing"
 
 func TestSearch(t *testing.T) {
 	got := scanOf("다음으로써").search()
-	if len(got) < 2 || got[0].sig != "다음[추정:체언]+으로써[부사격:으로써]" || got[1].sig != "다음[추정:체언]+으로[부사격:으로] 써[추정:체언]" {
+	if len(got) < 2 || got[0].sig != "다음[ko:추정:체언]+으로써[ko:부사격:으로써]" || got[1].sig != "다음[ko:추정:체언]+으로[ko:부사격:으로] 써[ko:추정:체언]" {
 		t.Fatal(got[0].sig, got[1].sig)
 	}
 	for _, p := range wordsScan("곰이다", layerCost).search() {
-		if p.sig == "곰[추정:체언] 이[추정:용언]+다[맺음:다]" {
+		if p.sig == "곰[ko:추정:체언] 이[ko:추정:용언]+다[ko:맺음:다]" {
 			t.Fatal("a marker read as a new word's stem after a boundary", p.sig)
 		}
 	}
@@ -20,8 +20,8 @@ func TestSearch(t *testing.T) {
 	lone := scanOf("로")
 	var attach, bare bool
 	for _, p := range lone.search() {
-		attach = attach || (p.sig == "+로[부사격:로]" && p.last.word.Attach && p.verdict <= lone.ix.unknown)
-		bare = bare || p.sig == "로[추정:체언]"
+		attach = attach || (p.sig == "+로[ko:부사격:로]" && p.last.word.Attach && p.verdict <= lone.ix.unknown)
+		bare = bare || p.sig == "로[ko:추정:체언]"
 	}
 	if !attach || !bare || lone.attach {
 		t.Fatal("로: the attached candidate next to the new word", attach, bare)
@@ -30,7 +30,7 @@ func TestSearch(t *testing.T) {
 	for _, p := range scanOf("이").search() {
 		sigs[p.sig] = true
 	}
-	if !sigs["+이[주격:이]"] || !sigs["+이[보격:이]"] || !sigs["이[관형사:이]"] {
+	if !sigs["+이[ko:주격:이]"] || !sigs["+이[ko:보격:이]"] || !sigs["이[ko:관형사:이]"] {
 		t.Fatal("이: the attached candidate next to the word's", sigs)
 	}
 }

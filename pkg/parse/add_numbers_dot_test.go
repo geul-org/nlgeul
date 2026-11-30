@@ -10,7 +10,7 @@ func TestAddNumbersDot(t *testing.T) {
 		text  string
 		ruled bool
 	}{{"1989.8.25", true}, {"1989.8.25", false}, {"1964.7.13", true}, {"1964.7.13", false}} {
-		date, version := c.text+"[수:날짜]", c.text+"[열:버전]"
+		date, version := c.text+"[:수:날짜]", c.text+"[:열:버전]"
 		st := r.Stream(c.text)
 		if !c.ruled {
 			st.rules = nil
@@ -27,7 +27,7 @@ func TestAddNumbersDot(t *testing.T) {
 		}
 	}
 	seg, _ := r.Stream("1.2.3").Next()
-	if got := seg.Nodes[0].Contest.Branches[0].String(); got != "1.2.3[열:버전]" {
+	if got := seg.Nodes[0].Contest.Branches[0].String(); got != "1.2.3[:열:버전]" {
 		t.Fatal("no date: the version stays first", got)
 	}
 }

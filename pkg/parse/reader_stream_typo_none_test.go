@@ -13,16 +13,16 @@ func TestReaderStreamTypoNone(t *testing.T) {
 		t.Fatal(err)
 	}
 	got := streamText(r, "할께")
-	if want := "\n하[추정:용언]+(ㄹ)게[맺음:ㄹ게,오타정정:ㄹ께]\n"; !strings.Contains(got, want) {
+	if want := "\n하[ko:추정:용언]+(ㄹ)게[ko:맺음:ㄹ게,오타정정:ㄹ께]\n"; !strings.Contains(got, want) {
 		t.Fatalf("missing %q in\n%s", want, got)
 	}
-	if right := streamText(r, "할게"); !strings.Contains(right, "\n하[추정:용언]+(ㄹ)게[맺음:ㄹ게]\n") || strings.Contains(right, "오타정정") {
+	if right := streamText(r, "할게"); !strings.Contains(right, "\n하[ko:추정:용언]+(ㄹ)게[ko:맺음:ㄹ게]\n") || strings.Contains(right, "오타정정") {
 		t.Fatal(right)
 	}
 	if got := streamText(r, "역활"); strings.Contains(got, "오타정정") {
 		t.Fatal(got)
 	}
-	if got := streamText(r, "갈려고"); !strings.Contains(got, "\n가[추정:용언]+려고[맺음:려고,오타정정:ㄹ려고]\n") || !strings.Contains(got, "\n갈[추정:용언]+려고[맺음:려고]\n") {
+	if got := streamText(r, "갈려고"); !strings.Contains(got, "\n가[ko:추정:용언]+려고[ko:맺음:려고,오타정정:ㄹ려고]\n") || !strings.Contains(got, "\n갈[ko:추정:용언]+려고[ko:맺음:려고]\n") {
 		t.Fatal(got)
 	}
 }

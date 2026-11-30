@@ -12,7 +12,7 @@ func TestEuForms(t *testing.T) {
 	r, _ := New(Options{Words: "testdata/words.tsv"})
 	for _, bad := range []string{"살을", "살은", "살으면", "알음", "들은", "들으시고"} {
 		got := streamText(r, bad)
-		if strings.Contains(got, "살[열쇠:동사]+으면") || strings.Contains(got, "+음[이름:음]") || strings.Contains(got, "들[열쇠") {
+		if strings.Contains(got, "살[ko:열쇠:동사]+으면") || strings.Contains(got, "+음[ko:이름:음]") || strings.Contains(got, "들[ko:열쇠") {
 			t.Errorf("%s: a form with 으 after a stem that ends in ㄹ\n%s", bad, got)
 		}
 	}
@@ -23,13 +23,13 @@ func TestEuForms(t *testing.T) {
 		}
 		return -1
 	}
-	regular := verdict("살면", "살[열쇠:동사]+면[맺음:면]")
-	for in, want := range map[string]string{"살을": "살[열쇠:동사]+을[꾸밈:을]", "살은": "살[열쇠:동사]+은[꾸밈:은]"} {
+	regular := verdict("살면", "살[ko:열쇠:동사]+면[ko:맺음:면]")
+	for in, want := range map[string]string{"살을": "살[ko:열쇠:동사]+을[ko:꾸밈:을]", "살은": "살[ko:열쇠:동사]+은[ko:꾸밈:은]"} {
 		if v := verdict(in, want); v <= 0 || v >= regular {
 			t.Errorf("%s: %s should stand below %s (%.2f), got %.2f\n%s", in, want, "살면", regular, v, streamText(r, in))
 		}
 	}
-	for in, want := range map[string]string{"들은": "듣[열쇠:동사]+은[꾸밈:은]", "들으면": "듣[열쇠:동사]+으면[맺음:으면]", "들으시고": "듣[열쇠:동사]+으[이음:으]+시[선어말:시]+고[맺음:고]", "살면": "살[열쇠:동사]+면[맺음:면]"} {
+	for in, want := range map[string]string{"들은": "듣[ko:열쇠:동사]+은[ko:꾸밈:은]", "들으면": "듣[ko:열쇠:동사]+으면[ko:맺음:으면]", "들으시고": "듣[ko:열쇠:동사]+으[ko:이음:으]+시[ko:선어말:시]+고[ko:맺음:고]", "살면": "살[ko:열쇠:동사]+면[ko:맺음:면]"} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %s\n%s", in, want, got)
 		}

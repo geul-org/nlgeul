@@ -12,8 +12,8 @@ func TestReaderStreamQuoted(t *testing.T) {
 	for _, c := range []struct {
 		in, text, quote, other string
 	}{
-		{"\"좋다\"라고 했다", "라고", "+라고[부사격:라고]", "+라고[맺음:라고]"},
-		{"\"책\"이라고 했다", "이라고", "+이라고[부사격:이라고]", "+이[서술격:이]+라고[맺음:라고]"},
+		{"\"좋다\"라고 했다", "라고", "+라고[ko:부사격:라고]", "+라고[ko:맺음:라고]"},
+		{"\"책\"이라고 했다", "이라고", "+이라고[ko:부사격:이라고]", "+이[ko:서술격:이]+라고[ko:맺음:라고]"},
 	} {
 		got, notes := quotedBranches(t, c.in, c.text, true)
 		plain, _ := quotedBranches(t, c.in, c.text, false)

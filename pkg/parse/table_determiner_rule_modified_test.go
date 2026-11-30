@@ -13,9 +13,9 @@ func TestTableDeterminerRuleModified(t *testing.T) {
 		rules []sentenceRule
 		want  string
 	}{
-		{"no rule", nil, "현[열쇠:관형사]"},
-		{"noun after a modifier", []sentenceRule{noun}, "현[열쇠:체언]"},
-		{"both", []sentenceRule{noun, det}, "현[열쇠:관형사]"},
+		{"no rule", nil, "현[ko:열쇠:관형사]"},
+		{"noun after a modifier", []sentenceRule{noun}, "현[ko:열쇠:체언]"},
+		{"both", []sentenceRule{noun, det}, "현[ko:열쇠:관형사]"},
 	} {
 		if got, _ := aloneFirst(t, "좋은 현 비용이 좋다", "현", c.rules...); got != c.want {
 			t.Errorf("%s: 현 is %s, want %s", c.name, got, c.want)

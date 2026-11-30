@@ -5,7 +5,7 @@ package parse
 import "testing"
 
 func TestMalLinkedRuleReader(t *testing.T) {
-	mal, noun := "말[열쇠:동사]+(아)라[맺음:어라(합침)]", "마라[열쇠:체언]"
+	mal, noun := "말[ko:열쇠:동사]+(아)라[ko:맺음:어라(합침)]", "마라[ko:열쇠:체언]"
 	for _, c := range []struct {
 		in     string
 		raised bool

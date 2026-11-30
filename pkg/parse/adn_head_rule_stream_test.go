@@ -10,9 +10,9 @@ func TestAdnHeadRuleStream(t *testing.T) {
 	for _, c := range []struct {
 		sentence, word, plain, ruled, note string
 	}{
-		{"이 역시 어렵다.", "이", "이[관형사:이]", "이[열쇠:체언]", line("이[관형사:이]", "1.00", "통과")},
-		{"스무 채.", "채", "채[열쇠:부사]", "채[의존명사:채]", line("채[열쇠:부사]", "1.00", "통과")},
-		{"이 가장 큰 집", "이", "이[관형사:이]", "이[관형사:이]", line("이[관형사:이]", "-1.00", "기각: "+whyAdnAdverbNext+", "+whyAdnAfterNext)},
+		{"이 역시 어렵다.", "이", "이[ko:관형사:이]", "이[ko:열쇠:체언]", line("이[ko:관형사:이]", "1.00", "통과")},
+		{"스무 채.", "채", "채[ko:열쇠:부사]", "채[ko:의존명사:채]", line("채[ko:열쇠:부사]", "1.00", "통과")},
+		{"이 가장 큰 집", "이", "이[ko:관형사:이]", "이[ko:관형사:이]", line("이[ko:관형사:이]", "-1.00", "기각: "+whyAdnAdverbNext+", "+whyAdnAfterNext)},
 	} {
 		if got, _ := ruledFirst(t, "words-adn-head.tsv", c.sentence, c.word); got != c.plain {
 			t.Errorf("%s: %s with no rule is %s", c.sentence, c.word, got)
@@ -30,7 +30,7 @@ func TestAdnHeadRuleStream(t *testing.T) {
 			st.rules = rules
 		}
 		seg, _ := st.Next()
-		return branchNamed(seg.Nodes[0], "이[관형사:이]")
+		return branchNamed(seg.Nodes[0], "이[ko:관형사:이]")
 	}
 	was, _ := top(false)
 	if now, k := top(true); k < 1 || !almost(now.Verdict, was.Verdict*(2/(1+forceUngrammatical)-1)) || now.Pref != was.Pref {

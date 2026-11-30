@@ -1,5 +1,5 @@
 //ff:func feature=parse type=helper control=sequence
-//ff:what TestMidPart — a named candidate of a sign between letters is a part of that name and no stem (a middle dot); a candidate with no name is a stem named by the tables of special letters when they name the sign (=[기호:같음]), and a stem with no name when they do not
+//ff:what TestMidPart — a named candidate of a sign between letters is a part of that name and no stem (a middle dot); a candidate with no name is a stem named by the tables of special letters when they name the sign (=[:기호:같음]), and a stem with no name when they do not
 package parse
 
 import "testing"

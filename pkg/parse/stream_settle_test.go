@@ -19,7 +19,7 @@ func TestStreamSettle(t *testing.T) {
 	if st.held || !a.judged || !b.judged || len(a.lifts) != 1 || a.lifts[0].add != 2 || len(b.lifts) != 1 || b.lifts[0].add != 3 {
 		t.Fatal(st.held, a.lifts, b.lifts)
 	}
-	if len(a.notes) != readA+1 || a.notes[readA] != "  · 학생[열쇠:체언]+이[보격:이]\t보격 뒤 되\t1.00\t통과" || len(b.notes) != readB+1 {
+	if len(a.notes) != readA+1 || a.notes[readA] != "  · 학생[ko:열쇠:체언]+이[ko:보격:이]\t보격 뒤 되\t1.00\t통과" || len(b.notes) != readB+1 {
 		t.Fatalf("%q", a.notes)
 	}
 	if len(st.behind) != 2 || st.behind[0].Stem != "되" || st.behind[1].Last != "보격:이" {

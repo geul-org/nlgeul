@@ -14,22 +14,22 @@ func TestSpacingSurnameNot(t *testing.T) {
 		first []string
 		none  bool
 	}{
-		{"안양에 갔다", []string{"{0 3} 안양[열쇠:체언]+에[부사격:에]"}, false},
-		{"한양으로 갔다", []string{"{0 4} 한양[열쇠:체언]+으로[부사격:으로]"}, false},
-		{"조양이 떴다", []string{"{0 3} 조양[열쇠:체언]+이[주격:이]"}, false},
-		{"고양이가 운다", []string{"{0 4} 고양이[열쇠:체언]+가[주격:가]"}, false},
-		{"장군이 왔다", []string{"{0 3} 장군[열쇠:체언]+이[주격:이]"}, false},
-		{"국군의 날", []string{"{0 3} 국군[열쇠:체언]+의[관형격:의]"}, false},
-		{"이사장이 왔다", []string{"{0 4} 이사장[열쇠:체언]+이[주격:이]"}, false},
-		{"오늘 왔다", []string{"{0 2} 오늘[열쇠:부사]"}, true},
-		{"김양식장에 갔다", []string{"{0 1} 김[열쇠:체언]", "{1 5} 양식장[열쇠:체언]+에[부사격:에]"}, true},
-		{"한양부로 갔다", []string{"{0 2} 한양[열쇠:체언]", "{2 4} 부[열쇠:체언]+로[부사격:로]"}, true},
+		{"안양에 갔다", []string{"{0 3} 안양[ko:열쇠:체언]+에[ko:부사격:에]"}, false},
+		{"한양으로 갔다", []string{"{0 4} 한양[ko:열쇠:체언]+으로[ko:부사격:으로]"}, false},
+		{"조양이 떴다", []string{"{0 3} 조양[ko:열쇠:체언]+이[ko:주격:이]"}, false},
+		{"고양이가 운다", []string{"{0 4} 고양이[ko:열쇠:체언]+가[ko:주격:가]"}, false},
+		{"장군이 왔다", []string{"{0 3} 장군[ko:열쇠:체언]+이[ko:주격:이]"}, false},
+		{"국군의 날", []string{"{0 3} 국군[ko:열쇠:체언]+의[ko:관형격:의]"}, false},
+		{"이사장이 왔다", []string{"{0 4} 이사장[ko:열쇠:체언]+이[ko:주격:이]"}, false},
+		{"오늘 왔다", []string{"{0 2} 오늘[ko:열쇠:부사]"}, true},
+		{"김양식장에 갔다", []string{"{0 1} 김[ko:열쇠:체언]", "{1 5} 양식장[ko:열쇠:체언]+에[ko:부사격:에]"}, true},
+		{"한양부로 갔다", []string{"{0 2} 한양[ko:열쇠:체언]", "{2 4} 부[ko:열쇠:체언]+로[ko:부사격:로]"}, true},
 	} {
 		got := flatNodes(r, c.text, true)
 		if len(got) < len(c.first) || !slices.Equal(got[:len(c.first)], c.first) {
 			t.Error(c.text, got)
 		}
-		if c.none && (netHas(r, c.text, "[성:") || unitHas(r, c.text, "[성:")) {
+		if c.none && (netHas(r, c.text, "[ko:성:") || unitHas(r, c.text, "[ko:성:")) {
 			t.Error("a family name is read", c.text)
 		}
 	}

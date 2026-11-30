@@ -13,9 +13,9 @@ func TestReaderStreamDropAdn(t *testing.T) {
 		t.Fatal(err)
 	}
 	bare, _ := New(Options{})
-	const dropped = "(이)[서술격:이(빠짐)]+(ㄴ)[꾸밈:ㄴ]"
+	const dropped = "(이)[ko:서술격:이(빠짐)]+(ㄴ)[ko:꾸밈:ㄴ]"
 	for in, noun := range map[string]string{"문젠": "문제", "세댄": "세대"} {
-		if got := streamText(r, in); !strings.Contains(got, "\n"+noun+"[열쇠:체언]+"+dropped+"\n") {
+		if got := streamText(r, in); !strings.Contains(got, "\n"+noun+"[ko:열쇠:체언]+"+dropped+"\n") {
 			t.Errorf("%s: no dropped stem before ㄴ\n%s", in, got)
 		}
 		if got := streamText(bare, in); strings.Contains(got, dropped) {

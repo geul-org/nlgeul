@@ -5,7 +5,7 @@ package parse
 import "testing"
 
 func TestPossessiveContractRuleSelf(t *testing.T) {
-	const fused, plain = "저[열쇠:체언]+(의)[관형격:의]", "제[열쇠:체언]"
+	const fused, plain = "저[ko:열쇠:체언]+(의)[ko:관형격:의]", "제[ko:열쇠:체언]"
 	r := possessiveContractRule()
 	line := func(v, why string) string {
 		return "  · " + fused + "\t" + rulePossessiveContract + "\t" + v + "\t" + why

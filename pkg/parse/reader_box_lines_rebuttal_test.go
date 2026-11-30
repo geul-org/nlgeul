@@ -13,11 +13,11 @@ func TestReaderBoxLinesRebuttal(t *testing.T) {
 	plain := r.BoxLines("학생이 되었다", false, 0)
 	r.ix.sentence = []sentenceRule{subjectRebuttalRule()}
 	got := r.BoxLines("학생이 되었다", false, 0)
-	if len(got) != len(plain) || !strings.HasPrefix(plain[1], "│ 학생[열쇠:체언]+이[주격:이]  성립 1.00") || !strings.HasPrefix(got[1], "│ 학생[열쇠:체언]+이[보격:이]  성립 1.00") || !strings.HasPrefix(got[2], "│ 학생[열쇠:체언]+이[주격:이]  성립 0.41") {
+	if len(got) != len(plain) || !strings.HasPrefix(plain[1], "│ 학생[ko:열쇠:체언]+이[ko:주격:이]  성립 1.00") || !strings.HasPrefix(got[1], "│ 학생[ko:열쇠:체언]+이[ko:보격:이]  성립 1.00") || !strings.HasPrefix(got[2], "│ 학생[ko:열쇠:체언]+이[ko:주격:이]  성립 0.41") {
 		t.Fatal(strings.Join(got, "\n"))
 	}
 	traced := strings.Join(r.BoxLines("학생이 되었다", true, 0), "\n")
-	if !strings.Contains(traced, "  · 학생[열쇠:체언]+이[주격:이]\t되 앞 주격\t1.00\t통과") || strings.Index(traced, "되 앞 주격") > strings.Index(traced, "┌ [0-3] 학생이") {
+	if !strings.Contains(traced, "  · 학생[ko:열쇠:체언]+이[ko:주격:이]\t되 앞 주격\t1.00\t통과") || strings.Index(traced, "되 앞 주격") > strings.Index(traced, "┌ [0-3] 학생이") {
 		t.Fatal(traced)
 	}
 }

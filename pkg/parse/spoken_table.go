@@ -10,7 +10,7 @@ import (
 // 두 for the particle 도 (마당두, 작게두), 으루 for 으로, 우 and 수 for the
 // 하오체 closings 오 and 소 (가우, 좋수), 든 for the modifying 던. The
 // piece is printed with the letters as they stand and the name of the
-// standard marker (구[맺음:고]): the entry is a copy of the standard
+// standard marker (구[ko:맺음:고]): the entry is a copy of the standard
 // marker's with the written form (spokenEntry). The rows are written
 // down from the grammar of the standard markers, not copied from a list
 // or a dictionary, and the lines of spoken-markers.tsv in the data

@@ -10,8 +10,8 @@ func TestReaderBoundHomograph(t *testing.T) {
 		t.Fatal(err)
 	}
 	for text, want := range map[string][]string{
-		"자식 간에": {"간[의존명사:간]+에[부사격:에]", "간[열쇠:체언]+에[부사격:에]"},
-		"형제 간의": {"간[의존명사:간]+의[관형격:의]", "간[열쇠:체언]+의[관형격:의]"},
+		"자식 간에": {"간[ko:의존명사:간]+에[ko:부사격:에]", "간[ko:열쇠:체언]+에[ko:부사격:에]"},
+		"형제 간의": {"간[ko:의존명사:간]+의[ko:관형격:의]", "간[ko:열쇠:체언]+의[ko:관형격:의]"},
 	} {
 		out := streamText(r, text)
 		if bad := orderedLines(out, want); len(bad) > 0 {
@@ -25,7 +25,7 @@ func TestReaderBoundHomograph(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if out := streamText(bare, "자식 간에"); streamScore(bare, "자식 간에", "간[의존명사:간]+에[부사격:에]") == "" {
+	if out := streamText(bare, "자식 간에"); streamScore(bare, "자식 간에", "간[ko:의존명사:간]+에[ko:부사격:에]") == "" {
 		t.Errorf("자식 간에: no dependent noun without a word table in\n%s", out)
 	}
 }

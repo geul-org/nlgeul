@@ -50,15 +50,15 @@ func TestAddMisfitSuffixes(t *testing.T) {
 		t.Fatal(err)
 	}
 	for in, want := range map[string]string{
-		"출산률이 높다": "\n출산[열쇠:체언]+률[접미:률]+이[주격:이]\n",
-		"보장율이 높다": "\n보장[열쇠:체언]+율[접미:율]+이[주격:이]\n",
-		"보장률이 높다": "\n보장[열쇠:체언]+률[접미:률]+이[주격:이]\n",
+		"출산률이 높다": "\n출산[ko:열쇠:체언]+률[ko:접미:률]+이[ko:주격:이]\n",
+		"보장율이 높다": "\n보장[ko:열쇠:체언]+율[ko:접미:율]+이[ko:주격:이]\n",
+		"보장률이 높다": "\n보장[ko:열쇠:체언]+률[ko:접미:률]+이[ko:주격:이]\n",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %q\n%s", in, want, got)
 		}
 	}
-	if got := streamText(r, "합격률이 높다"); strings.Contains(got, "[접미:률]") {
+	if got := streamText(r, "합격률이 높다"); strings.Contains(got, "[ko:접미:률]") {
 		t.Errorf("a word of the table is cut\n%s", got)
 	}
 }

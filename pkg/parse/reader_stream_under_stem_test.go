@@ -13,21 +13,21 @@ func TestReaderStreamUnderStem(t *testing.T) {
 		t.Fatal(err)
 	}
 	for in, want := range map[string]string{
-		"고양일 먹다":   "\n고양이[열쇠:체언]+(를)[목적격:를]\n",
-		"학굔 작다":    "\n학교[열쇠:체언]+(는)[보조사:는]\n",
-		"우리고양일 먹다": "고양이[열쇠:체언]+(를)[목적격:를]\n",
+		"고양일 먹다":   "\n고양이[ko:열쇠:체언]+(를)[ko:목적격:를]\n",
+		"학굔 작다":    "\n학교[ko:열쇠:체언]+(는)[ko:보조사:는]\n",
+		"우리고양일 먹다": "고양이[ko:열쇠:체언]+(를)[ko:목적격:를]\n",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %q\n%s", in, want, got)
 		}
 	}
 	for _, in := range []string{"마신 물", "선 고양이", "뷁길 먹다"} {
-		if got := streamText(r, in); strings.Contains(got, "+(는)[보조사:는]") || strings.Contains(got, "+(를)[목적격:를]") {
+		if got := streamText(r, in); strings.Contains(got, "+(는)[ko:보조사:는]") || strings.Contains(got, "+(를)[ko:목적격:를]") {
 			t.Errorf("%s: a particle under the stem\n%s", in, got)
 		}
 	}
 	bare, _ := New(Options{})
-	if got := streamText(bare, "고양일 먹다"); strings.Contains(got, "(를)[목적격:를]") {
+	if got := streamText(bare, "고양일 먹다"); strings.Contains(got, "(를)[ko:목적격:를]") {
 		t.Fatal("with no word table\n" + got)
 	}
 }

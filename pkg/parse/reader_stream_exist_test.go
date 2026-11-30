@@ -13,19 +13,19 @@ func TestReaderStreamExist(t *testing.T) {
 		t.Fatal(err)
 	}
 	for in, want := range map[string]string{
-		"작았느냐": "\n작[열쇠:형용사]+았[선어말:았]+느냐[맺음:느냐]\n",
-		"작겠느냐": "\n작[열쇠:형용사]+겠[선어말:겠]+느냐[맺음:느냐]\n",
-		"먹느냐":  "\n먹[열쇠:동사]+느냐[맺음:느냐]\n",
-		"작느냐":  "\n작[열쇠:형용사]+느냐[맺음:느냐]\n",
-		"작느니":  "\n작[열쇠:형용사]+느니[맺음:느니]\n",
+		"작았느냐": "\n작[ko:열쇠:형용사]+았[ko:선어말:았]+느냐[ko:맺음:느냐]\n",
+		"작겠느냐": "\n작[ko:열쇠:형용사]+겠[ko:선어말:겠]+느냐[ko:맺음:느냐]\n",
+		"먹느냐":  "\n먹[ko:열쇠:동사]+느냐[ko:맺음:느냐]\n",
+		"작느냐":  "\n작[ko:열쇠:형용사]+느냐[ko:맺음:느냐]\n",
+		"작느니":  "\n작[ko:열쇠:형용사]+느니[ko:맺음:느니]\n",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %q\n%s", in, want, got)
 		}
 	}
 	for in, not := range map[string]string{
-		"작는다":  "작[열쇠:형용사]+는다[맺음:는다]",
-		"작았는다": "작[열쇠:형용사]+았[선어말:았]+는다[맺음:는다]",
+		"작는다":  "작[ko:열쇠:형용사]+는다[ko:맺음:는다]",
+		"작았는다": "작[ko:열쇠:형용사]+았[ko:선어말:았]+는다[ko:맺음:는다]",
 	} {
 		if got := streamText(r, in); strings.Contains(got, not) {
 			t.Errorf("%s: %q read\n%s", in, not, got)

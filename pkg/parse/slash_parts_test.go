@@ -1,5 +1,5 @@
 //ff:func feature=parse type=helper control=sequence
-//ff:what TestSlashParts — each candidate of a slash read as a word of its own is one part of the slash named as the candidate is, in order (/[기호:빗금]); no candidate gives no part
+//ff:what TestSlashParts — each candidate of a slash read as a word of its own is one part of the slash named as the candidate is, in order (/[:기호:빗금]); no candidate gives no part
 package parse
 
 import "testing"

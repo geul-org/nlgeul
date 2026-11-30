@@ -127,34 +127,34 @@ func TestAfterClosings(t *testing.T) {
 	r, _ := New(Options{Words: "testdata/words.tsv"})
 	r.ix.lex["고기"] = word{kinds: kindNominal, count: 50, by: [8]int{50}}
 	for in, want := range map[string]string{
-		"먹기는":    "먹[열쇠:동사]+기[이름:기]+는[보조사:는]",
-		"먹기에는":   "먹[열쇠:동사]+기[이름:기]+에[부사격:에]+는[보조사:는]",
-		"고기는":    "고기[열쇠:체언]+는[보조사:는]",
-		"먹는지를":   "먹[열쇠:동사]+는지[맺음:는지]+를[목적격:를]",
-		"먹지를":    "먹[열쇠:동사]+지[맺음:지]+를[목적격:를]",
-		"작은지는":   "작[열쇠:형용사]+은지[맺음:은지]+는[보조사:는]",
-		"갈지도":    "가[열쇠:동사]+(ㄹ)지[맺음:ㄹ지]+도[보조사:도]",
-		"먹을지가":   "먹[열쇠:동사]+을지[맺음:을지]+가[주격:가]",
-		"학교인지와":  "학교[열쇠:체언]+이[서술격:이]+(ㄴ)지[맺음:ㄴ지]+와[",
-		"먹었는지에는": "먹[열쇠:동사]+었[선어말:었]+는지[맺음:는지]+에[부사격:에]+는[보조사:는]",
+		"먹기는":    "먹[ko:열쇠:동사]+기[ko:이름:기]+는[ko:보조사:는]",
+		"먹기에는":   "먹[ko:열쇠:동사]+기[ko:이름:기]+에[ko:부사격:에]+는[ko:보조사:는]",
+		"고기는":    "고기[ko:열쇠:체언]+는[ko:보조사:는]",
+		"먹는지를":   "먹[ko:열쇠:동사]+는지[ko:맺음:는지]+를[ko:목적격:를]",
+		"먹지를":    "먹[ko:열쇠:동사]+지[ko:맺음:지]+를[ko:목적격:를]",
+		"작은지는":   "작[ko:열쇠:형용사]+은지[ko:맺음:은지]+는[ko:보조사:는]",
+		"갈지도":    "가[ko:열쇠:동사]+(ㄹ)지[ko:맺음:ㄹ지]+도[ko:보조사:도]",
+		"먹을지가":   "먹[ko:열쇠:동사]+을지[ko:맺음:을지]+가[ko:주격:가]",
+		"학교인지와":  "학교[ko:열쇠:체언]+이[ko:서술격:이]+(ㄴ)지[ko:맺음:ㄴ지]+와[",
+		"먹었는지에는": "먹[ko:열쇠:동사]+었[ko:선어말:었]+는지[ko:맺음:는지]+에[ko:부사격:에]+는[ko:보조사:는]",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %s\n%s", in, want, got)
 		}
 	}
-	if got := streamText(r, "곰기는"); strings.Contains(got, "[이름:기]") {
+	if got := streamText(r, "곰기는"); strings.Contains(got, "[ko:이름:기]") {
 		t.Fatal("기 after a stem no table has\n" + got)
 	}
 	for _, in := range []string{"먹지가", "먹는지에서", "먹는구나를"} {
-		if got := streamText(r, in); strings.Contains(got, "[맺음:지]+가[주격:가]") || strings.Contains(got, "[맺음:는지]+에서") || strings.Contains(got, "구나]+를") {
+		if got := streamText(r, in); strings.Contains(got, "[ko:맺음:지]+가[ko:주격:가]") || strings.Contains(got, "[ko:맺음:는지]+에서") || strings.Contains(got, "구나]+를") {
 			t.Fatal("a particle after a closing that takes none\n" + got)
 		}
 	}
 	bare, _ := New(Options{})
-	if got := streamText(bare, "먹기는 먹기에는"); strings.Contains(got, "[이름:기]") {
+	if got := streamText(bare, "먹기는 먹기에는"); strings.Contains(got, "[ko:이름:기]") {
 		t.Fatal("기 without a word table\n" + got)
 	}
-	if got := streamText(bare, "먹는지를"); !strings.Contains(got, "먹[추정:용언]+는지[맺음:는지]+를[목적격:를]") {
+	if got := streamText(bare, "먹는지를"); !strings.Contains(got, "먹[ko:추정:용언]+는지[ko:맺음:는지]+를[ko:목적격:를]") {
 		t.Fatal("는지 and 를 without a word table\n" + got)
 	}
 }

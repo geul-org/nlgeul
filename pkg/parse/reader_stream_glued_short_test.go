@@ -9,7 +9,7 @@ import (
 )
 
 func TestReaderStreamGluedShort(t *testing.T) {
-	const short, long = "자[열쇠:체언]+의[관형격:의]", "자의[열쇠:체언]"
+	const short, long = "자[ko:열쇠:체언]+의[ko:관형격:의]", "자의[ko:열쇠:체언]"
 	got, notes := ruledBranches(t, "words-glued-short.tsv", "패소자의 몫", "자의", true)
 	plain, _ := ruledBranches(t, "words-glued-short.tsv", "패소자의 몫", "자의", false)
 	if len(got) != 2 || got[0].String() != short || plain[0].String() != long || len(plain) != len(got) {

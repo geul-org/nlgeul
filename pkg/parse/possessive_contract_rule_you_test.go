@@ -5,7 +5,7 @@ package parse
 import "testing"
 
 func TestPossessiveContractRuleYou(t *testing.T) {
-	const fused, alone = "너[열쇠:체언]+(의)[관형격:의]", "네[열쇠:감탄사]"
+	const fused, alone = "너[ko:열쇠:체언]+(의)[ko:관형격:의]", "네[ko:열쇠:감탄사]"
 	ix := streamReader(t, "words-possessive.tsv").ix
 	rules := []sentenceRule{interjectionAloneRule(ix.lex, ix.closed), possessiveContractRule()}
 	line := func(v, why string) string {

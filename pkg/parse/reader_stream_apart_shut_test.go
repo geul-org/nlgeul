@@ -13,19 +13,19 @@ func TestReaderStreamApartShut(t *testing.T) {
 		t.Fatal(err)
 	}
 	for in, want := range map[string]string{
-		"‘사업’용 공장":   "\n+용[접미:용]\n",
-		"‘사업’용으로 보다": "\n+용[접미:용]+으로[부사격:으로]\n",
-		"사람(학교)루 보다": "\n+루[부사격:로]\n",
-		"(학교)두 보다":   "\n+두[보조사:도]\n",
+		"‘사업’용 공장":   "\n+용[ko:접미:용]\n",
+		"‘사업’용으로 보다": "\n+용[ko:접미:용]+으로[ko:부사격:으로]\n",
+		"사람(학교)루 보다": "\n+루[ko:부사격:로]\n",
+		"(학교)두 보다":   "\n+두[ko:보조사:도]\n",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %q\n%s", in, want, got)
 		}
 	}
 	for in, not := range map[string]string{
-		"‘사업’ 용 공장": "+용[접미:용]",
-		"‘용 공장":     "+용[접미:용]",
-		"학교 루 보다":   "+루[부사격:로]",
+		"‘사업’ 용 공장": "+용[ko:접미:용]",
+		"‘용 공장":     "+용[ko:접미:용]",
+		"학교 루 보다":   "+루[ko:부사격:로]",
 	} {
 		if got := streamText(r, in); strings.Contains(got, not) {
 			t.Errorf("%s: %q read with no closing sign before it\n%s", in, not, got)

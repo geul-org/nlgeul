@@ -13,20 +13,20 @@ func TestReaderStreamOldYeo(t *testing.T) {
 		t.Fatal(err)
 	}
 	for in, want := range map[string]string{
-		"하야":   "하[열쇠:동사]+야[맺음:야]",
-		"듯하야":  "듯하[열쇠:형용사]+야[맺음:야]",
-		"학교야":  "학교[열쇠:체언]+(이)[서술격:이(빠짐)]+야[맺음:야]",
-		"학교이야": "학교[열쇠:체언]+이[서술격:이]+야[맺음:야]",
+		"하야":   "하[ko:열쇠:동사]+야[ko:맺음:야]",
+		"듯하야":  "듯하[ko:열쇠:형용사]+야[ko:맺음:야]",
+		"학교야":  "학교[ko:열쇠:체언]+(이)[ko:서술격:이(빠짐)]+야[ko:맺음:야]",
+		"학교이야": "학교[ko:열쇠:체언]+이[ko:서술격:이]+야[ko:맺음:야]",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %s\n%s", in, want, got)
 		}
 	}
-	if got := streamText(r, "가야"); strings.Contains(got, "가[열쇠:동사]+야[맺음:야]") {
+	if got := streamText(r, "가야"); strings.Contains(got, "가[ko:열쇠:동사]+야[ko:맺음:야]") {
 		t.Fatal("야 after a stem that does not end in 하\n" + got)
 	}
 	bare, _ := New(Options{})
-	if got := streamText(bare, "하야"); strings.Contains(got, "하+야[맺음:야]") {
+	if got := streamText(bare, "하야"); strings.Contains(got, "하+야[ko:맺음:야]") {
 		t.Fatal("the old spelling 야 without a word table\n" + got)
 	}
 }

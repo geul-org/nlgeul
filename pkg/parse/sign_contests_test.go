@@ -16,13 +16,13 @@ func TestSignContests(t *testing.T) {
 		after bool
 		want  []string
 	}{
-		{unit{text: "뭐?!"}, "뭐", "?!", 1, true, []string{`?: "기호:물음표"/stem=false/depth=0/end=1`, `!: "기호:느낌표"/stem=false/depth=0/end=1`}},
-		{unit{text: "뭐..."}, "뭐", "...", 1, true, []string{`...: "기호:줄임표"/stem=false/depth=0/end=1`}},
-		{unit{text: "뭐."}, "뭐", ".", 1, true, []string{`.: "기호:마침표"/stem=false/depth=0/end=1`}},
-		{unit{text: "#태그"}, "기호:태그", "#", 0, false, []string{`#: "기호:샵"/stem=false/depth=0/end=0; "기호:태그"/stem=false/depth=0/end=0`}},
+		{unit{text: "뭐?!"}, "뭐", "?!", 1, true, []string{`?: ":기호:물음표"/stem=false/depth=0/end=1`, `!: ":기호:느낌표"/stem=false/depth=0/end=1`}},
+		{unit{text: "뭐..."}, "뭐", "...", 1, true, []string{`...: ":기호:줄임표"/stem=false/depth=0/end=1`}},
+		{unit{text: "뭐."}, "뭐", ".", 1, true, []string{`.: ":기호:마침표"/stem=false/depth=0/end=1`}},
+		{unit{text: "#태그"}, "기호:태그", "#", 0, false, []string{`#: ":기호:샵"/stem=false/depth=0/end=0; ":기호:태그"/stem=false/depth=0/end=0`}},
 		{unit{text: "->"}, "", "->", 0, true, []string{`->: ""/stem=true/depth=0/end=0`}},
 		{unit{text: "-->"}, "", "-->", 0, true, []string{`-->: ""/stem=true/depth=0/end=0`}},
-		{unit{text: "?->!"}, "", "?->!", 0, true, []string{`?: "기호:물음표"/stem=false/depth=0/end=0`, `->: ""/stem=true/depth=0/end=0`, `!: "기호:느낌표"/stem=false/depth=0/end=0`}},
+		{unit{text: "?->!"}, "", "?->!", 0, true, []string{`?: ":기호:물음표"/stem=false/depth=0/end=0`, `->: ""/stem=true/depth=0/end=0`, `!: ":기호:느낌표"/stem=false/depth=0/end=0`}},
 		{unit{text: "뭐"}, "뭐", "", 1, true, nil},
 	}
 	for _, c := range cases {

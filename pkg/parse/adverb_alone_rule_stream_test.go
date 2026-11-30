@@ -7,17 +7,17 @@ import "testing"
 func TestAdverbAloneRuleStream(t *testing.T) {
 	r := adverbAloneRule(streamReader(t, "words-alone.tsv").ix.lex)
 	line := func(stem, v, why string) string {
-		return "  · " + stem + "[열쇠:부사]\t" + ruleAdverbAlone + "\t" + v + "\t" + why
+		return "  · " + stem + "[ko:열쇠:부사]\t" + ruleAdverbAlone + "\t" + v + "\t" + why
 	}
 	for _, c := range []struct {
 		sentence, word, ruled, note string
 	}{
-		{"모두 학교에 갔다", "모두", "모두[열쇠:부사]", line("모두", "1.00", "통과")},
-		{"학교의 모두 비용", "모두", "모두[열쇠:체언]", line("모두", "-1.00", "기각: "+whyModifierBefore)},
-		{"학교에모두 갔다", "모두", "모두[열쇠:체언]", line("모두", "-1.00", "기각: "+whyGluedWord)},
-		{"우선출자를 했다", "우선", "우선[열쇠:체언]", line("우선", "-1.00", "기각: "+whyGluedNext)},
+		{"모두 학교에 갔다", "모두", "모두[ko:열쇠:부사]", line("모두", "1.00", "통과")},
+		{"학교의 모두 비용", "모두", "모두[ko:열쇠:체언]", line("모두", "-1.00", "기각: "+whyModifierBefore)},
+		{"학교에모두 갔다", "모두", "모두[ko:열쇠:체언]", line("모두", "-1.00", "기각: "+whyGluedWord)},
+		{"우선출자를 했다", "우선", "우선[ko:열쇠:체언]", line("우선", "-1.00", "기각: "+whyGluedNext)},
 	} {
-		if got, _ := aloneFirst(t, c.sentence, c.word); got != c.word+"[열쇠:체언]" {
+		if got, _ := aloneFirst(t, c.sentence, c.word); got != c.word+"[ko:열쇠:체언]" {
 			t.Errorf("%s: %s with no rule is %s", c.sentence, c.word, got)
 		}
 		got, notes := aloneFirst(t, c.sentence, c.word, r)

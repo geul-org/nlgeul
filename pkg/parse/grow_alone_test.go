@@ -10,7 +10,7 @@ func TestGrowAlone(t *testing.T) {
 	alone.adnEnds[2], alone.detEnds[2] = true, true
 	e := alone.stepsOf(2, 5, tail{start: 5})[0]
 	got := alone.growAlone(nil, kept, e, 2, 5)
-	if len(got) != 1 || got[0].prev != kept[0] || got[0].last.sig != "아이고[열쇠:감탄사]" {
+	if len(got) != 1 || got[0].prev != kept[0] || got[0].last.sig != "아이고[ko:열쇠:감탄사]" {
 		t.Fatal("아이고 right after what modifies a nominal", got)
 	}
 	noun := wordsScan("먹을사과", layerCost)
@@ -30,7 +30,7 @@ func TestGrowAlone(t *testing.T) {
 	}
 	bin := scanOf("1010")
 	e = bin.stepsOf(0, 4, tail{start: 4})[0]
-	if got := bin.growAlone(nil, kept[:1], e, 0, 4); len(got) != 2 || got[0].last.sig != "1010[수:십진]" || got[1].last.sig != "1010[수:2진법]" {
+	if got := bin.growAlone(nil, kept[:1], e, 0, 4); len(got) != 2 || got[0].last.sig != "1010[:수:십진]" || got[1].last.sig != "1010[:수:2진법]" {
 		t.Fatal("a number in binary has two candidates", got)
 	}
 	if got := bin.growAlone(nil, nil, e, 0, 4); len(got) != 0 {

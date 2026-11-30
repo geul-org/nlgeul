@@ -20,21 +20,21 @@ func TestReaderStreamNounSuffixOpen(t *testing.T) {
 		sentence, first string
 		suffix          bool
 	}{
-		{"증가율은 높다", "증가[열쇠:체언]+율[접미:율]+은[보조사:은]", true},
-		{"출산율이 낮다", "출산[열쇠:체언]+율[접미:율]+이[주격:이]", true},
-		{"증가율이다", "증가[열쇠:체언]+율[접미:율]+이[서술격:이]+다[맺음:다]", true},
-		{"출산율", "출산[열쇠:체언]+율[접미:율]", true},
-		{"비율이 높다", "비율[열쇠:체언]+이[주격:이]", false},
+		{"증가율은 높다", "증가[ko:열쇠:체언]+율[ko:접미:율]+은[ko:보조사:은]", true},
+		{"출산율이 낮다", "출산[ko:열쇠:체언]+율[ko:접미:율]+이[ko:주격:이]", true},
+		{"증가율이다", "증가[ko:열쇠:체언]+율[ko:접미:율]+이[ko:서술격:이]+다[ko:맺음:다]", true},
+		{"출산율", "출산[ko:열쇠:체언]+율[ko:접미:율]", true},
+		{"비율이 높다", "비율[ko:열쇠:체언]+이[ko:주격:이]", false},
 		{"보장율은 틀렸다", "", true},
 		{"야투율은 낮다", "", false},
-		{"학교가 높다", "학교[열쇠:체언]+가[주격:가]", false},
+		{"학교가 높다", "학교[ko:열쇠:체언]+가[ko:주격:가]", false},
 	}
 	for _, c := range cases {
 		first := "\n" + strings.Join(bestLines(with, c.sentence), "\n") + "\n"
 		if c.first != "" && !strings.Contains(first, "\n"+c.first+"\n") {
 			t.Errorf("%s: %q is not first in\n%s", c.sentence, c.first, first)
 		}
-		if all := streamText(with, c.sentence); strings.Contains(all, "[접미:율]") != c.suffix {
+		if all := streamText(with, c.sentence); strings.Contains(all, "[ko:접미:율]") != c.suffix {
 			t.Errorf("%s: 접미:율 read %v, want %v\n%s", c.sentence, !c.suffix, c.suffix, all)
 		}
 		if bare := streamText(without, c.sentence); strings.Contains(bare, "접미:율") {

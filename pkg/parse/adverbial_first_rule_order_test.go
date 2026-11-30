@@ -7,8 +7,8 @@ import "testing"
 func TestAdverbialFirstRuleOrder(t *testing.T) {
 	r := streamReader(t, "words-adverbial.tsv")
 	cases := []struct{ text, adv, nom string }{
-		{"학교에서", "학교[열쇠:체언]+에서[부사격:에서]", "학교[열쇠:체언]+에서[주격:에서]"},
-		{"여기서", "여기[열쇠:체언]+서[부사격:서]", "여기[열쇠:체언]+서[주격:서]"},
+		{"학교에서", "학교[ko:열쇠:체언]+에서[ko:부사격:에서]", "학교[ko:열쇠:체언]+에서[ko:주격:에서]"},
+		{"여기서", "여기[ko:열쇠:체언]+서[ko:부사격:서]", "여기[ko:열쇠:체언]+서[ko:주격:서]"},
 	}
 	for _, c := range cases {
 		bare := r.Stream(c.text)

@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestStepsOfSurname — with article 48 on, the family name 김 before 군은 is the word's candidates as they were (a new word without a word table) and then one more, 김[성:김], a nominal with verdict 1; with the rule off it is not there
+//ff:what TestStepsOfSurname — with article 48 on, the family name 김 before 군은 is the word's candidates as they were (a new word without a word table) and then one more, 김[ko:성:김], a nominal with verdict 1; with the rule off it is not there
 package parse
 
 import "testing"
@@ -16,11 +16,11 @@ func TestStepsOfSurname(t *testing.T) {
 		}
 	}
 	last := on[len(on)-1]
-	if last.sig != "김[성:김]" || last.kind != kindNominal || last.verdict != 1 {
+	if last.sig != "김[ko:성:김]" || last.kind != kindNominal || last.verdict != 1 {
 		t.Fatal(last.sig, last.kind, last.verdict)
 	}
 	for _, e := range off {
-		if e.sig == "김[성:김]" {
+		if e.sig == "김[ko:성:김]" {
 			t.Fatal("the rule is off", e.sig)
 		}
 	}

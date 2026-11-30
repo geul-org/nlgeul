@@ -13,30 +13,30 @@ func TestReaderStreamCopula(t *testing.T) {
 		t.Fatal(err)
 	}
 	for in, want := range map[string]string{
-		"abc야":  "\nabc[열:영숫자]+(이)[서술격:이(빠짐)]+야[맺음:야]\n",
-		"3야":    "\n3[수:십진]+(이)[서술격:이(빠짐)]+야[맺음:야]\n",
-		"abc다":  "\nabc[열:영숫자]+(이)[서술격:이(빠짐)]+다[맺음:다]\n",
-		"abc네":  "\nabc[열:영숫자]+(이)[서술격:이(빠짐)]+네[맺음:네]\n",
-		"3다":    "\n3[수:십진]+(이)[서술격:이(빠짐)]+다[맺음:다]\n",
-		"(가)다":  "\n+(이)[서술격:이(빠짐)]+다[맺음:다]\n",
-		"'가'냐고": "\n+(이)[서술격:이(빠짐)]+냐고[맺음:냐고]\n",
-		"문제기도":  "\n문제[열쇠:체언]+(이)[서술격:이(빠짐)]+기[이름:기]+도[보조사:도]\n",
-		"문제기는":  "\n문제[열쇠:체언]+(이)[서술격:이(빠짐)]+기[이름:기]+는[보조사:는]\n",
+		"abc야":  "\nabc[:열:영숫자]+(이)[ko:서술격:이(빠짐)]+야[ko:맺음:야]\n",
+		"3야":    "\n3[:수:십진]+(이)[ko:서술격:이(빠짐)]+야[ko:맺음:야]\n",
+		"abc다":  "\nabc[:열:영숫자]+(이)[ko:서술격:이(빠짐)]+다[ko:맺음:다]\n",
+		"abc네":  "\nabc[:열:영숫자]+(이)[ko:서술격:이(빠짐)]+네[ko:맺음:네]\n",
+		"3다":    "\n3[:수:십진]+(이)[ko:서술격:이(빠짐)]+다[ko:맺음:다]\n",
+		"(가)다":  "\n+(이)[ko:서술격:이(빠짐)]+다[ko:맺음:다]\n",
+		"'가'냐고": "\n+(이)[ko:서술격:이(빠짐)]+냐고[ko:맺음:냐고]\n",
+		"문제기도":  "\n문제[ko:열쇠:체언]+(이)[ko:서술격:이(빠짐)]+기[ko:이름:기]+도[ko:보조사:도]\n",
+		"문제기는":  "\n문제[ko:열쇠:체언]+(이)[ko:서술격:이(빠짐)]+기[ko:이름:기]+는[ko:보조사:는]\n",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %q\n%s", in, want, got)
 		}
 	}
 	for in, not := range map[string]string{
-		"(다":   "(이)[서술격:이(빠짐)]",
-		"문제기":  "(이)[서술격:이(빠짐)]+기",
+		"(다":   "(이)[ko:서술격:이(빠짐)]",
+		"문제기":  "(이)[ko:서술격:이(빠짐)]+기",
 	} {
 		if got := streamText(r, in); strings.Contains(got, not) {
 			t.Errorf("%s: %q read\n%s", in, not, got)
 		}
 	}
 	bare, _ := New(Options{})
-	if got := streamText(bare, "abc야"); !strings.Contains(got, "\nabc[열:영숫자]+야[보조사:야]\n") || !strings.Contains(got, "\nabc[열:영숫자]+야[호격:야]\n") || strings.Contains(got, "(이)[서술격:이(빠짐)]") {
+	if got := streamText(bare, "abc야"); !strings.Contains(got, "\nabc[:열:영숫자]+야[ko:보조사:야]\n") || !strings.Contains(got, "\nabc[:열:영숫자]+야[ko:호격:야]\n") || strings.Contains(got, "(이)[ko:서술격:이(빠짐)]") {
 		t.Fatal("abc야 without a word table\n" + got)
 	}
 }

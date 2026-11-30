@@ -9,7 +9,7 @@ import (
 
 func TestStreamNextRebuttal(t *testing.T) {
 	const s = "학생이 되었다"
-	const subj, comp = "학생[열쇠:체언]+이[주격:이]", "학생[열쇠:체언]+이[보격:이]"
+	const subj, comp = "학생[ko:열쇠:체언]+이[ko:주격:이]", "학생[ko:열쇠:체언]+이[ko:보격:이]"
 	plain, _ := sentenceStream(t, s, false).Next()
 	st := sentenceStream(t, s, true, subjectRebuttalRule(), afterComplementRule())
 	seg, _ := st.Next()

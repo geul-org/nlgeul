@@ -10,9 +10,9 @@ import (
 func TestReaderStreamLinkCommand(t *testing.T) {
 	r := streamReader(t, "words-hao.tsv")
 	for _, c := range []struct{ sentence, want string }{
-		{"물을 먹으라!", "먹[열쇠:동사]+으[이음:으]+라[맺음:라]"},
-		{"결과를 받으라.", "받[열쇠:동사]+으[이음:으]+라[맺음:라]"},
-		{"학교에 가라.", "가[열쇠:동사]+라[맺음:라]"},
+		{"물을 먹으라!", "먹[ko:열쇠:동사]+으[ko:이음:으]+라[ko:맺음:라]"},
+		{"결과를 받으라.", "받[ko:열쇠:동사]+으[ko:이음:으]+라[ko:맺음:라]"},
+		{"학교에 가라.", "가[ko:열쇠:동사]+라[ko:맺음:라]"},
 	} {
 		if lines := streamLines(r, c.sentence); !slices.Contains(lines, c.want) {
 			t.Errorf("%s: no %q in %q", c.sentence, c.want, lines)

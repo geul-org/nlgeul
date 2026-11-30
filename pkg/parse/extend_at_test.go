@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestExtendAt — the function is worked through by the net over the sentences of the tests and made-up long units, and each is read to at least one stretch; a word that begins the unit with a prefix of the table of prefixes on a known stem grows with its tail (개예쁘다: 개[접두:개]+예쁘+다), and a tail that names a stem other than the letters grows nothing, with a prefix or without
+//ff:what TestExtendAt — the function is worked through by the net over the sentences of the tests and made-up long units, and each is read to at least one stretch; a word that begins the unit with a prefix of the table of prefixes on a known stem grows with its tail (개예쁘다: 개[ko:접두:개]+예쁘+다), and a tail that names a stem other than the letters grows nothing, with a prefix or without
 package parse
 
 import (
@@ -17,7 +17,7 @@ func TestExtendAt(t *testing.T) {
 	for _, p := range sc.extendAt(nil, [][]*path{{{verdict: 1}}, nil, nil, nil, nil}, da, 0, 4) {
 		sigs[p.last.sig] = true
 	}
-	if !sigs["개[접두:개]+예쁘[열쇠:형용사]+다[맺음:다]"] {
+	if !sigs["개[ko:접두:개]+예쁘[ko:열쇠:형용사]+다[ko:맺음:다]"] {
 		t.Fatal("개예쁘다: the prefix on the known stem with its tail", sigs)
 	}
 	only := da

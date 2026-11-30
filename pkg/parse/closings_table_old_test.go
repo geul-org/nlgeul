@@ -25,16 +25,16 @@ func TestMoreClosingsOld(t *testing.T) {
 		}
 	}
 	for in, want := range map[string]string{
-		"본즉":    "보[열쇠:동사]+(ㄴ)즉[맺음:ㄴ즉]",
-		"어기리오":  "어기[열쇠:동사]+리오[맺음:리오]",
-		"어렵지마는": "어렵[열쇠:형용사]+지마는[맺음:지마는]",
-		"지낼새":   "지내[열쇠:동사]+(ㄹ)새[맺음:ㄹ새]",
+		"본즉":    "보[ko:열쇠:동사]+(ㄴ)즉[ko:맺음:ㄴ즉]",
+		"어기리오":  "어기[ko:열쇠:동사]+리오[ko:맺음:리오]",
+		"어렵지마는": "어렵[ko:열쇠:형용사]+지마는[ko:맺음:지마는]",
+		"지낼새":   "지내[ko:열쇠:동사]+(ㄹ)새[ko:맺음:ㄹ새]",
 	} {
 		if got := flatNodes(r, in, true); len(got) != 1 || !strings.HasSuffix(got[0], "} "+want) {
 			t.Errorf("%s: want %s first\n%v", in, want, got)
 		}
 	}
-	if got := streamText(r, "뜻인즉"); strings.Contains(got, "이[서술격:이]+(ㄴ)즉") || !strings.Contains(got, "인즉[보조사:인즉]") {
+	if got := streamText(r, "뜻인즉"); strings.Contains(got, "이[ko:서술격:이]+(ㄴ)즉") || !strings.Contains(got, "인즉[ko:보조사:인즉]") {
 		t.Errorf("뜻인즉\n%s", got)
 	}
 }

@@ -6,7 +6,7 @@ import "testing"
 
 func TestLifted(t *testing.T) {
 	n := firstNode(t, "학생이")
-	const subj, comp = "학생[열쇠:체언]+이[주격:이]", "학생[열쇠:체언]+이[보격:이]"
+	const subj, comp = "학생[ko:열쇠:체언]+이[ko:주격:이]", "학생[ko:열쇠:체언]+이[ko:보격:이]"
 	if _, i := branchNamed(n, subj); i != 0 || n.Contest.Branches[1].String() != comp || n.Contest.Branches[0].Lambda() != n.Contest.Branches[1].Lambda() {
 		t.Fatal("the tied 주격 is first before the lift", n.Contest.Branches)
 	}

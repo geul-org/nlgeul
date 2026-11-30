@@ -10,7 +10,7 @@ import (
 
 func TestMainUnlinkedRule(t *testing.T) {
 	brs, _ := auxLinkedLast(t, "있다", false, false)
-	adj := auxLinkedPick(t, brs, "있[열쇠:형용사]+다[맺음:다]")
+	adj := auxLinkedPick(t, brs, "있[ko:열쇠:형용사]+다[ko:맺음:다]")
 	r := mainUnlinkedRule([]string{"있", "보"})
 	if r.name != ruleMainUnlinked || r.bonus != bonusMainFirst || r.waits != nil || r.graph == nil {
 		t.Fatalf("%+v", r)
@@ -30,7 +30,7 @@ func TestMainUnlinkedRule(t *testing.T) {
 	}
 	st := sentenceStream(t, "", true, r)
 	line := func(v, why string) string {
-		return "  · 있[열쇠:형용사]+다[맺음:다]\t" + ruleMainUnlinked + "\t" + v + "\t" + why
+		return "  · 있[ko:열쇠:형용사]+다[ko:맺음:다]\t" + ruleMainUnlinked + "\t" + v + "\t" + why
 	}
 	for _, c := range []struct {
 		before []rule.Near

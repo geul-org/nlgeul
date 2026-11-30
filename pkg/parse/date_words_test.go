@@ -9,7 +9,7 @@ func TestDateWords(t *testing.T) {
 	best := make([][]*path, 7)
 	best[0] = []*path{{verdict: 1}}
 	got := sc.dateWords(nil, best, 5)
-	if len(got) != 1 || got[0].sig != "1.28.[수:날짜]" || got[0].verdict != 1 {
+	if len(got) != 1 || got[0].sig != "1.28.[:수:날짜]" || got[0].verdict != 1 {
 		t.Fatal(got)
 	}
 	given := &path{sig: "given"}
@@ -25,7 +25,7 @@ func TestDateWords(t *testing.T) {
 	end := scanOf("2005.3.1.")
 	best = make([][]*path, 10)
 	best[0] = []*path{{verdict: 1}}
-	if got := end.dateWords(nil, best, 9); len(got) != 1 || got[0].sig != "2005.3.1.[수:날짜]" {
+	if got := end.dateWords(nil, best, 9); len(got) != 1 || got[0].sig != "2005.3.1.[:수:날짜]" {
 		t.Fatal("at the unit's end", got)
 	}
 }

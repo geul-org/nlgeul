@@ -13,21 +13,21 @@ func TestReaderStreamNamedLinked(t *testing.T) {
 		t.Fatal(err)
 	}
 	for in, want := range map[string]string{
-		"먹어들": "\n먹[열쇠:동사]+어[맺음:어]+들[접미:들]\n",
-		"먹고들": "\n먹[열쇠:동사]+고[맺음:고]+들[접미:들]\n",
-		"마셔들": "\n마시[열쇠:동사]+(어)[맺음:어(합침)]+들[접미:들]\n",
-		"먹어나": "\n먹[열쇠:동사]+어[맺음:어]+나[보조사:나]\n",
-		"마셔나": "\n마시[열쇠:동사]+(어)[맺음:어(합침)]+나[보조사:나]\n",
+		"먹어들": "\n먹[ko:열쇠:동사]+어[ko:맺음:어]+들[ko:접미:들]\n",
+		"먹고들": "\n먹[ko:열쇠:동사]+고[ko:맺음:고]+들[ko:접미:들]\n",
+		"마셔들": "\n마시[ko:열쇠:동사]+(어)[ko:맺음:어(합침)]+들[ko:접미:들]\n",
+		"먹어나": "\n먹[ko:열쇠:동사]+어[ko:맺음:어]+나[ko:보조사:나]\n",
+		"마셔나": "\n마시[ko:열쇠:동사]+(어)[ko:맺음:어(합침)]+나[ko:보조사:나]\n",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %q\n%s", in, want, got)
 		}
 	}
-	if got := streamText(r, "먹으면들"); strings.Contains(got, "면[맺음:으면]+들") || strings.Contains(got, "면[맺음:면]+들") {
+	if got := streamText(r, "먹으면들"); strings.Contains(got, "면[ko:맺음:으면]+들") || strings.Contains(got, "면[ko:맺음:면]+들") {
 		t.Fatal("들 after a closing that is not of its row\n" + got)
 	}
 	r.ix.lex["마셔나"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
-	if got := streamText(r, "마셔나"); strings.Contains(got, "[맺음:어(합침)]+나[보조사:나]") {
+	if got := streamText(r, "마셔나"); strings.Contains(got, "[ko:맺음:어(합침)]+나[ko:보조사:나]") {
 		t.Fatal("나 where the letters are a word of the word table\n" + got)
 	}
 }

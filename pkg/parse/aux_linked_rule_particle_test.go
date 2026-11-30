@@ -18,11 +18,11 @@ func TestAuxLinkedRuleParticle(t *testing.T) {
 		verdict  string
 		reason   string
 	}{
-		{"있는", "있[보조 용언:있]+는[꾸밈:는]", rule.Near{Stem: "하", Kind: "열쇠:동사", Last: "보조사:는", Marks: "맺음:고+보조사:는"}, bonusOverCount, "1.00\t통과", ""},
-		{"보니", "보[보조 용언:보]+니[맺음:니]", rule.Near{Stem: "읽", Kind: "열쇠:동사", Last: "보조사:도", Marks: "맺음:어+보조사:도"}, bonusOverCount, "1.00\t통과", ""},
-		{"있는", "있[보조 용언:있]+는[꾸밈:는]", rule.Near{Stem: "집", Kind: "열쇠:체언", Last: "보조사:는", Marks: "보조사:는"}, 0, "-1.00\t기각: ", whyNotLinked},
-		{"있는", "있[보조 용언:있]+는[꾸밈:는]", rule.Near{Stem: "하", Kind: "열쇠:동사", Last: "목적격:를", Marks: "맺음:고+목적격:를"}, 0, "-1.00\t기각: ", whyNotLinked},
-		{"주는", "주[보조 용언:주]+는[꾸밈:는]", rule.Near{Stem: "받", Kind: "열쇠:동사", Last: "보조사:는", Marks: "맺음:고+보조사:는"}, 0, "-1.00\t기각: ", whyGoNotAux},
+		{"있는", "있[ko:보조 용언:있]+는[ko:꾸밈:는]", rule.Near{Stem: "하", Kind: "열쇠:동사", Last: "보조사:는", Marks: "맺음:고+보조사:는"}, bonusOverCount, "1.00\t통과", ""},
+		{"보니", "보[ko:보조 용언:보]+니[ko:맺음:니]", rule.Near{Stem: "읽", Kind: "열쇠:동사", Last: "보조사:도", Marks: "맺음:어+보조사:도"}, bonusOverCount, "1.00\t통과", ""},
+		{"있는", "있[ko:보조 용언:있]+는[ko:꾸밈:는]", rule.Near{Stem: "집", Kind: "열쇠:체언", Last: "보조사:는", Marks: "보조사:는"}, 0, "-1.00\t기각: ", whyNotLinked},
+		{"있는", "있[ko:보조 용언:있]+는[ko:꾸밈:는]", rule.Near{Stem: "하", Kind: "열쇠:동사", Last: "목적격:를", Marks: "맺음:고+목적격:를"}, 0, "-1.00\t기각: ", whyNotLinked},
+		{"주는", "주[ko:보조 용언:주]+는[ko:꾸밈:는]", rule.Near{Stem: "받", Kind: "열쇠:동사", Last: "보조사:는", Marks: "맺음:고+보조사:는"}, 0, "-1.00\t기각: ", whyGoNotAux},
 	} {
 		words, _ := linkBeforeWords(t, c.in, false)
 		cand := auxLinkedPick(t, words[0], c.cand)

@@ -13,17 +13,17 @@ func TestReaderStreamLinkMore(t *testing.T) {
 		t.Fatal(err)
 	}
 	for in, want := range map[string]string{
-		"먹게까지":  "\n먹[열쇠:동사]+게[맺음:게]+까지[보조사:까지]\n",
-		"하면서라도": "\n하[열쇠:동사]+면서[맺음:면서]+라도[보조사:라도]\n",
-		"먹으면은":  "\n먹[열쇠:동사]+으면[맺음:으면]+은[보조사:은]\n",
-		"가면은":   "\n가[열쇠:동사]+면[맺음:면]+은[보조사:은]\n",
-		"가면도":   "\n가[열쇠:동사]+면[맺음:면]+도[보조사:도]\n",
+		"먹게까지":  "\n먹[ko:열쇠:동사]+게[ko:맺음:게]+까지[ko:보조사:까지]\n",
+		"하면서라도": "\n하[ko:열쇠:동사]+면서[ko:맺음:면서]+라도[ko:보조사:라도]\n",
+		"먹으면은":  "\n먹[ko:열쇠:동사]+으면[ko:맺음:으면]+은[ko:보조사:은]\n",
+		"가면은":   "\n가[ko:열쇠:동사]+면[ko:맺음:면]+은[ko:보조사:은]\n",
+		"가면도":   "\n가[ko:열쇠:동사]+면[ko:맺음:면]+도[ko:보조사:도]\n",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %q\n%s", in, want, got)
 		}
 	}
-	if got := streamText(r, "가면을"); strings.Contains(got, "면[맺음:면]+을") {
+	if got := streamText(r, "가면을"); strings.Contains(got, "면[ko:맺음:면]+을") {
 		t.Fatal("a case particle after 면\n" + got)
 	}
 }

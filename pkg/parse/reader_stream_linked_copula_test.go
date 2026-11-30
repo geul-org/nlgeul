@@ -13,15 +13,15 @@ func TestReaderStreamLinkedCopula(t *testing.T) {
 		t.Fatal(err)
 	}
 	for in, want := range map[string]string{
-		"먹어서이다": "\n먹[열쇠:동사]+어서[맺음:어서]+이[서술격:이]+다[맺음:다]\n",
-		"가서일까":  "\n가[열쇠:동사]+(아)서[맺음:어서(합침)]+이[서술격:이]+(ㄹ)까[맺음:ㄹ까]\n",
-		"해서다":   "\n하[열쇠:동사]+(여)서[맺음:어서(합침)]+(이)[서술격:이(빠짐)]+다[맺음:다]\n",
+		"먹어서이다": "\n먹[ko:열쇠:동사]+어서[ko:맺음:어서]+이[ko:서술격:이]+다[ko:맺음:다]\n",
+		"가서일까":  "\n가[ko:열쇠:동사]+(아)서[ko:맺음:어서(합침)]+이[ko:서술격:이]+(ㄹ)까[ko:맺음:ㄹ까]\n",
+		"해서다":   "\n하[ko:열쇠:동사]+(여)서[ko:맺음:어서(합침)]+(이)[ko:서술격:이(빠짐)]+다[ko:맺음:다]\n",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %q\n%s", in, want, got)
 		}
 	}
-	if got := streamText(r, "먹고이다"); strings.Contains(got, "고[맺음:고]+이[서술격:이]") {
+	if got := streamText(r, "먹고이다"); strings.Contains(got, "고[ko:맺음:고]+이[ko:서술격:이]") {
 		t.Fatal("the copula after 고\n" + got)
 	}
 }

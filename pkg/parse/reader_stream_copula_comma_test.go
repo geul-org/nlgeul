@@ -9,7 +9,7 @@ import (
 )
 
 func TestReaderStreamCopulaComma(t *testing.T) {
-	const copula, particle = "책[열쇠:체언]+이[서술격:이]+나[맺음:나]", "책[열쇠:체언]+이나[보조사:이나]"
+	const copula, particle = "책[ko:열쇠:체언]+이[ko:서술격:이]+나[ko:맺음:나]", "책[ko:열쇠:체언]+이나[ko:보조사:이나]"
 	got, notes := copulaBranches(t, "그건 책이나, 얇다.", "책이나", true)
 	plain, _ := copulaBranches(t, "그건 책이나, 얇다.", "책이나", false)
 	if len(plain) == 0 || plain[0].String() != particle {

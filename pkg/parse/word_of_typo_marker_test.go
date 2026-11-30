@@ -16,11 +16,11 @@ func TestWordOfTypoMarker(t *testing.T) {
 	if last.Text != "게" || last.Hidden != "ㄹ" || last.Written != "ㄹ께" || last.Stem || last.Name != (Name{"맺음", "ㄹ게"}) {
 		t.Fatal(last)
 	}
-	if e.sig != "하[열쇠:동사]+(ㄹ)게[맺음:ㄹ게,오타정정:ㄹ께]" || e.word.Parts[0].Written != "" {
+	if e.sig != "하[ko:열쇠:동사]+(ㄹ)게[ko:맺음:ㄹ게,오타정정:ㄹ께]" || e.word.Parts[0].Written != "" {
 		t.Fatal(e.sig)
 	}
 	pc.wrote = ""
-	if right := sc.wordOf(0, 2, tail{start: 1, base: '하', pieces: []piece{pc}}); right.sig != "하[열쇠:동사]+(ㄹ)게[맺음:ㄹ게]" {
+	if right := sc.wordOf(0, 2, tail{start: 1, base: '하', pieces: []piece{pc}}); right.sig != "하[ko:열쇠:동사]+(ㄹ)게[ko:맺음:ㄹ게]" {
 		t.Fatal(right.sig)
 	}
 	if stem := typoScan("맞겨", layerCost).wordOf(0, 2, tail{start: 2, base: '기', shown: "맡기", wrote: "맞기", kinds: kindVerb, pieces: []piece{{"(어)", "맺음:어(합침)", 1, 0, rule.TailPred, false, ""}}}); stem.word.Parts[0].Written != "맞기" {

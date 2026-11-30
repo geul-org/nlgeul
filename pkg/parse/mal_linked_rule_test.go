@@ -10,8 +10,8 @@ import (
 
 func TestMalLinkedRule(t *testing.T) {
 	words, _ := linkBeforeWords(t, "집 마라", false)
-	mal := auxLinkedPick(t, words[1], "말[열쇠:동사]+(아)라[맺음:어라(합침)]")
-	noun := auxLinkedPick(t, words[1], "마라[열쇠:체언]")
+	mal := auxLinkedPick(t, words[1], "말[ko:열쇠:동사]+(아)라[ko:맺음:어라(합침)]")
+	noun := auxLinkedPick(t, words[1], "마라[ko:열쇠:체언]")
 	r := malLinkedRule()
 	if r.name != ruleMalLinked || r.bonus != bonusShortTaken || r.graph == nil || r.waits != nil {
 		t.Fatalf("%+v", r)
@@ -21,7 +21,7 @@ func TestMalLinkedRule(t *testing.T) {
 	}
 	st := sentenceStream(t, "", true, r)
 	line := func(v, why string) string {
-		return "  · 말[열쇠:동사]+(아)라[맺음:어라(합침)]\t" + ruleMalLinked + "\t" + v + "\t" + why
+		return "  · 말[ko:열쇠:동사]+(아)라[ko:맺음:어라(합침)]\t" + ruleMalLinked + "\t" + v + "\t" + why
 	}
 	for _, c := range []struct {
 		before []rule.Near

@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestReadOnto — a closing sign with a particle written onto it is read as two contests: the sign (its closing, and its letter alone when it is unsure), then the particle with no stem (+를[목적격:를]) at verdict 1, beside the particle's letters as a new word; the particle's preference is the old one less the sign's own; the signs after the letters come last; a trace has the head's lines once
+//ff:what TestReadOnto — a closing sign with a particle written onto it is read as two contests: the sign (its closing, and its letter alone when it is unsure), then the particle with no stem (+를[ko:목적격:를]) at verdict 1, beside the particle's letters as a new word; the particle's preference is the old one less the sign's own; the signs after the letters come last; a trace has the head's lines once
 package parse
 
 import (

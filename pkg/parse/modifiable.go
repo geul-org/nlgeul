@@ -16,6 +16,6 @@ func modifiable(parts []Part) bool {
 	if nominalStem(first) || (first.Stem && (determiner(first.Name) || first.Name.Kind == nameOf(orderName).Kind)) {
 		return true
 	}
-	last := parts[len(parts)-1].Name.String()
+	last := parts[len(parts)-1].Name.kindForm()
 	return strings.HasPrefix(last, adnPrefix) || strings.HasPrefix(last, namingPrefix)
 }

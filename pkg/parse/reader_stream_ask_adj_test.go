@@ -13,15 +13,15 @@ func TestReaderStreamAskAdj(t *testing.T) {
 		t.Fatal(err)
 	}
 	for in, want := range map[string]string{
-		"예쁜가를 묻다":    "\n예쁘[열쇠:형용사]+(ㄴ)가[맺음:ㄴ가]+를[목적격:를]\n",
-		"고양이인가는 모르다": "\n고양이[열쇠:체언]+이[서술격:이]+(ㄴ)가[맺음:ㄴ가]+는[보조사:는]\n",
-		"작은가에 달리다":   "\n작[열쇠:형용사]+은가[맺음:은가]+에[부사격:에]\n",
+		"예쁜가를 묻다":    "\n예쁘[ko:열쇠:형용사]+(ㄴ)가[ko:맺음:ㄴ가]+를[ko:목적격:를]\n",
+		"고양이인가는 모르다": "\n고양이[ko:열쇠:체언]+이[ko:서술격:이]+(ㄴ)가[ko:맺음:ㄴ가]+는[ko:보조사:는]\n",
+		"작은가에 달리다":   "\n작[ko:열쇠:형용사]+은가[ko:맺음:은가]+에[ko:부사격:에]\n",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %q\n%s", in, want, got)
 		}
 	}
-	if got := streamText(r, "예쁜가처럼 묻다"); strings.Contains(got, "[맺음:ㄴ가]+처럼") {
+	if got := streamText(r, "예쁜가처럼 묻다"); strings.Contains(got, "[ko:맺음:ㄴ가]+처럼") {
 		t.Fatal("a particle an asking closing does not take\n" + got)
 	}
 }

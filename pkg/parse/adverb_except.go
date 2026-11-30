@@ -13,7 +13,7 @@ import (
 // that is a nominal as well takes the copula as the nominal (물론이다).
 // A run of Latin letters and digits that the
 // word table lists as an adverb is read before such a tail as the run it
-// is (off[열:영숫자]+이+다).
+// is (off[:열:영숫자]+이+다).
 func adverbExcept(g *toulmin.Graph, claim, tail *toulmin.Rule) int {
 	loose := except(g, rule.StemTail, whyAdverbLoose, &rule.Bits{Of: "tail", Mask: ^adverbLoose})
 	loose.Attacks(tail)

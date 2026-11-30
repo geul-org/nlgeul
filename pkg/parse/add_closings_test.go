@@ -68,16 +68,16 @@ func TestAddClosings(t *testing.T) {
 	}
 	r, _ := New(Options{Words: "testdata/words.tsv"})
 	for in, want := range map[string]string{
-		"먹되":    "먹[열쇠:동사]+되[맺음:되]",
-		"먹어서는":  "먹[열쇠:동사]+어서[맺음:어서]+는[보조사:는]",
-		"먹고는":   "먹[열쇠:동사]+고[맺음:고]+는[보조사:는]",
-		"먹으면서도": "먹[열쇠:동사]+으면서도[맺음:으면서도]",
+		"먹되":    "먹[ko:열쇠:동사]+되[ko:맺음:되]",
+		"먹어서는":  "먹[ko:열쇠:동사]+어서[ko:맺음:어서]+는[ko:보조사:는]",
+		"먹고는":   "먹[ko:열쇠:동사]+고[ko:맺음:고]+는[ko:보조사:는]",
+		"먹으면서도": "먹[ko:열쇠:동사]+으면서도[ko:맺음:으면서도]",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %s\n%s", in, want, got)
 		}
 	}
-	if got := streamText(r, "먹으면서도"); strings.Contains(got, "+으면서[맺음:으면서]+도") {
+	if got := streamText(r, "먹으면서도"); strings.Contains(got, "+으면서[ko:맺음:으면서]+도") {
 		t.Fatal("으면서도 read as 으면서 and 도\n" + got)
 	}
 }

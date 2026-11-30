@@ -8,15 +8,15 @@ func TestInterjectionAloneRuleStream(t *testing.T) {
 	ix := streamReader(t, "words-alone.tsv").ix
 	r := interjectionAloneRule(ix.lex, ix.closed)
 	line := func(v, why string) string {
-		return "  · 흠[열쇠:감탄사]\t" + ruleInterjectionAlone + "\t" + v + "\t" + why
+		return "  · 흠[ko:열쇠:감탄사]\t" + ruleInterjectionAlone + "\t" + v + "\t" + why
 	}
 	for _, c := range []struct {
 		sentence, ruled, note string
 	}{
-		{"흠, 좋다", "흠[열쇠:감탄사]", line("1.00", "통과")},
-		{"좋은 흠", "흠[열쇠:체언]", line("-1.00", "기각: "+whyModifierBefore)},
+		{"흠, 좋다", "흠[ko:열쇠:감탄사]", line("1.00", "통과")},
+		{"좋은 흠", "흠[ko:열쇠:체언]", line("-1.00", "기각: "+whyModifierBefore)},
 	} {
-		if got, _ := aloneFirst(t, c.sentence, "흠"); got != "흠[열쇠:체언]" {
+		if got, _ := aloneFirst(t, c.sentence, "흠"); got != "흠[ko:열쇠:체언]" {
 			t.Errorf("%s: 흠 with no rule is %s", c.sentence, got)
 		}
 		got, notes := aloneFirst(t, c.sentence, "흠", r)

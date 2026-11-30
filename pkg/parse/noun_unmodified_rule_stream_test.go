@@ -6,7 +6,7 @@ import "testing"
 
 func TestNounUnmodifiedRuleStream(t *testing.T) {
 	boundCases(t, []boundCase{
-		{"인구 수는 많다", "수는", "수[의존명사:수]+는[보조사:는]", "수[열쇠:체언]+는[보조사:는]"},
-		{"그는 알 수 있다", "수", "수[의존명사:수]", "수[의존명사:수]"},
+		{"인구 수는 많다", "수는", "수[ko:의존명사:수]+는[ko:보조사:는]", "수[ko:열쇠:체언]+는[ko:보조사:는]"},
+		{"그는 알 수 있다", "수", "수[ko:의존명사:수]", "수[ko:의존명사:수]"},
 	}, boundBeforeRule(boundNext, boundNominal), nounUnmodifiedRule(adnBound))
 }

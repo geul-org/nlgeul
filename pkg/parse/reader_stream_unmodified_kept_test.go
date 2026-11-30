@@ -7,7 +7,7 @@ import "testing"
 func TestReaderStreamUnmodifiedKept(t *testing.T) {
 	got, _ := ruledBranches(t, "words-unmodified.tsv", "감정인 사람", "감정인", true)
 	plain, _ := ruledBranches(t, "words-unmodified.tsv", "감정인 사람", "감정인", false)
-	if len(got) == 0 || len(got) != len(plain) || got[0].String() != "감정[열쇠:체언]+이[서술격:이]+(ㄴ)[꾸밈:ㄴ]" {
+	if len(got) == 0 || len(got) != len(plain) || got[0].String() != "감정[ko:열쇠:체언]+이[ko:서술격:이]+(ㄴ)[ko:꾸밈:ㄴ]" {
 		t.Fatal(got, plain)
 	}
 	for i := range got {

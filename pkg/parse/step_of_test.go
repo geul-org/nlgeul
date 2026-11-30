@@ -13,11 +13,11 @@ func TestStepOf(t *testing.T) {
 	verb := stemCandidate{kindCandidate{kindVerb, "열쇠:동사", 1}, "열", ""}
 	to := tail{start: 3, pieces: []piece{{"는", "꾸밈:는", 0.8, -1, rule.TailVerb, false, ""}}}
 	e := sc.stepOf(2, 4, to, verb)
-	if e.sig != "열[열쇠:동사]+는[꾸밈:는]" || e.end != 4 || e.kind != kindVerb || e.verdict != 0.8 || !e.adn || e.det || e.conn || e.word.End != 4 || len(e.word.Parts) != 2 || !e.word.Parts[0].Stem {
+	if e.sig != "열[ko:열쇠:동사]+는[ko:꾸밈:는]" || e.end != 4 || e.kind != kindVerb || e.verdict != 0.8 || !e.adn || e.det || e.conn || e.word.End != 4 || len(e.word.Parts) != 2 || !e.word.Parts[0].Stem {
 		t.Fatal(e)
 	}
 	aux := stemCandidate{kindCandidate{kindVerb, "보조 용언:두", 1}, "두", ""}
-	if e = sc.stepOf(2, 4, to, aux); e.sig != "두[보조 용언:두]+는[꾸밈:는]" {
+	if e = sc.stepOf(2, 4, to, aux); e.sig != "두[ko:보조 용언:두]+는[ko:꾸밈:는]" {
 		t.Fatal("an auxiliary verb's stem after a boundary, before a predicate tail", e)
 	}
 	case_ := tail{start: 3, pieces: []piece{{"를", "목적격:를", 1, -1, rule.TailCase, false, ""}}}

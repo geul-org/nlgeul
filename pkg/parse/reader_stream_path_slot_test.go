@@ -16,16 +16,16 @@ func TestReaderStreamPathSlot(t *testing.T) {
 		sentence, line string
 		want           bool
 	}{
-		{"~/ab/cd/{partId}/ 마신다", "\n~/ab/cd/{partId}/[열:URI]\n", true},
-		{"/ab/cd/{id}를 마신다", "\n/ab/cd/{id}[열:URI]+를[목적격:를]\n", true},
-		{"ab/cd/{name}/main.go 마신다", "\nab/cd/{name}/main.go[열:URI]\n", true},
-		{"(~/ab/{id}) 마신다", "\n~/ab/{id}[열:URI]\n", true},
-		{"ab/{id} 마신다", "\n{[열기:1]\n", true},
-		{"물 {id} 마신다", "\n{[열기:1]\n", true},
-		{"물~/.ab/cd/ef.md 마신다", "\n~/.ab/cd/ef.md[열:URI]\n", true},
-		{"물~/ab를 마신다", "\n~/ab[열:URI]+를[목적격:를]\n", true},
-		{"물~/ab를 마신다", "\n물[열쇠:체언]\n", true},
-		{"물~사과", "[열:URI]", false},
+		{"~/ab/cd/{partId}/ 마신다", "\n~/ab/cd/{partId}/[:열:URI]\n", true},
+		{"/ab/cd/{id}를 마신다", "\n/ab/cd/{id}[:열:URI]+를[ko:목적격:를]\n", true},
+		{"ab/cd/{name}/main.go 마신다", "\nab/cd/{name}/main.go[:열:URI]\n", true},
+		{"(~/ab/{id}) 마신다", "\n~/ab/{id}[:열:URI]\n", true},
+		{"ab/{id} 마신다", "\n{[:열기:1]\n", true},
+		{"물 {id} 마신다", "\n{[:열기:1]\n", true},
+		{"물~/.ab/cd/ef.md 마신다", "\n~/.ab/cd/ef.md[:열:URI]\n", true},
+		{"물~/ab를 마신다", "\n~/ab[:열:URI]+를[ko:목적격:를]\n", true},
+		{"물~/ab를 마신다", "\n물[ko:열쇠:체언]\n", true},
+		{"물~사과", "[:열:URI]", false},
 	}
 	for _, c := range cases {
 		if text := streamText(r, c.sentence); strings.Contains(text, c.line) != c.want {

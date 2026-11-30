@@ -26,9 +26,9 @@ func TestAddPickedQuote(t *testing.T) {
 		t.Fatal(err)
 	}
 	for in, want := range map[string]string{
-		"간다라고":  "가[열쇠:동사]+(ㄴ)다[맺음:ㄴ다]+라고[부사격:라고]",
-		"먹는다라고": "먹[열쇠:동사]+는다[맺음:는다]+라고[부사격:라고]",
-		"먹었다라고": "먹[열쇠:동사]+었[선어말:었]+다[맺음:다]+라고[부사격:라고]",
+		"간다라고":  "가[ko:열쇠:동사]+(ㄴ)다[ko:맺음:ㄴ다]+라고[ko:부사격:라고]",
+		"먹는다라고": "먹[ko:열쇠:동사]+는다[ko:맺음:는다]+라고[ko:부사격:라고]",
+		"먹었다라고": "먹[ko:열쇠:동사]+었[ko:선어말:었]+다[ko:맺음:다]+라고[ko:부사격:라고]",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %s\n%s", in, want, got)

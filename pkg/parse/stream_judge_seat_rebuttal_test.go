@@ -11,7 +11,7 @@ func TestStreamJudgeSeatRebuttal(t *testing.T) {
 		t.Fatal("주격 first before judging", seats[0].near)
 	}
 	lifts, notes := st.judgeSeat(seats, 0)
-	if len(lifts) != 1 || lifts[0] != (lift{span: Span{0, 3}, word: "학생[열쇠:체언]+이[주격:이]", force: forceUngrammatical}) || len(notes) != 1 {
+	if len(lifts) != 1 || lifts[0] != (lift{span: Span{0, 3}, word: "학생[ko:열쇠:체언]+이[ko:주격:이]", force: forceUngrammatical}) || len(notes) != 1 {
 		t.Fatal(lifts, notes)
 	}
 	if seats[0].near.Last != "보격:이" {

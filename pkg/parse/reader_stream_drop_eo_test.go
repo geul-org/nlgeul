@@ -16,17 +16,17 @@ func TestReaderStreamDropEo(t *testing.T) {
 	}
 	bare, _ := New(Options{})
 	for in, want := range map[string]string{
-		"사과어":  "사과[열쇠:체언]+(이)[서술격:이(빠짐)]+어[맺음:어]",
-		"문제어요": "문제[열쇠:체언]+(이)[서술격:이(빠짐)]+어[맺음:어]+요[보조사:요]",
+		"사과어":  "사과[ko:열쇠:체언]+(이)[ko:서술격:이(빠짐)]+어[ko:맺음:어]",
+		"문제어요": "문제[ko:열쇠:체언]+(이)[ko:서술격:이(빠짐)]+어[ko:맺음:어]+요[ko:보조사:요]",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, "\n"+want+"\n") {
 			t.Errorf("%s: no %q\n%s", in, want, got)
 		}
-		if got := streamText(bare, in); strings.Contains(got, "(이)[서술격:이(빠짐)]+어") {
+		if got := streamText(bare, in); strings.Contains(got, "(이)[ko:서술격:이(빠짐)]+어") {
 			t.Errorf("%s without a word table\n%s", in, got)
 		}
 	}
-	if got := streamText(r, "뚜루어"); strings.Contains(got, "(이)[서술격:이(빠짐)]+어") {
+	if got := streamText(r, "뚜루어"); strings.Contains(got, "(이)[ko:서술격:이(빠짐)]+어") {
 		t.Errorf("after a word no table has\n%s", got)
 	}
 	sc := wordsScan("사과어", layerCost)

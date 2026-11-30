@@ -5,7 +5,7 @@ package parse
 import "testing"
 
 func TestAdverbialFirstRuleCut(t *testing.T) {
-	const verb, split = "가[열쇠:동사]+(아)서[맺음:어서(합침)]+는[보조사:는]", "가[열쇠:체언]+서[부사격:서]+는[보조사:는]"
+	const verb, split = "가[ko:열쇠:동사]+(아)서[ko:맺음:어서(합침)]+는[ko:보조사:는]", "가[ko:열쇠:체언]+서[ko:부사격:서]+는[ko:보조사:는]"
 	r := streamReader(t, "words-adverbial.tsv")
 	bare := r.Stream("가서는")
 	bare.rules = nil

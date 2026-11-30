@@ -9,11 +9,11 @@ func TestLinkBeforeAuxRuleReader(t *testing.T) {
 		in, link string
 		raised   bool
 	}{
-		{"남아 있다", "남[열쇠:동사]+아[맺음:아]", true},
-		{"남아있다", "남[열쇠:동사]+아[맺음:아]", true},
-		{"서 있다", "서[열쇠:동사]+(어)[맺음:어(합침)]", true},
-		{"남아 먹다", "남[열쇠:동사]+아[맺음:아]", false},
-		{"서 먹다", "서[열쇠:동사]+(어)[맺음:어(합침)]", false},
+		{"남아 있다", "남[ko:열쇠:동사]+아[ko:맺음:아]", true},
+		{"남아있다", "남[ko:열쇠:동사]+아[ko:맺음:아]", true},
+		{"서 있다", "서[ko:열쇠:동사]+(어)[ko:맺음:어(합침)]", true},
+		{"남아 먹다", "남[ko:열쇠:동사]+아[ko:맺음:아]", false},
+		{"서 먹다", "서[ko:열쇠:동사]+(어)[ko:맺음:어(합침)]", false},
 	} {
 		got, notes := linkBeforeWords(t, c.in, true)
 		bare, _ := linkBeforeWords(t, c.in, false)
@@ -26,7 +26,7 @@ func TestLinkBeforeAuxRuleReader(t *testing.T) {
 			t.Fatalf("%q: raised by %v, %d candidates (%d with no rule)", c.in, gain, len(got[0]), len(bare[0]))
 		}
 		auxLinkedHas(t, notes, "  · "+c.link+"\t"+ruleLinkBeforeAux+"\t"+note)
-		if c.raised && (got[0][0].String() != c.link || got[1][0].String() != "있[보조 용언:있]+다[맺음:다]") {
+		if c.raised && (got[0][0].String() != c.link || got[1][0].String() != "있[ko:보조 용언:있]+다[ko:맺음:다]") {
 			t.Fatalf("%q: %q first, then %q", c.in, got[0][0].String(), got[1][0].String())
 		}
 	}

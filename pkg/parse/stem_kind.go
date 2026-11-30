@@ -6,5 +6,5 @@ func stemKind(p Part) string {
 	if guessStem(p) {
 		return ""
 	}
-	return p.Name.String()
+	return p.Name.kindForm()
 }

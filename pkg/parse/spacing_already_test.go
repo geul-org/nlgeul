@@ -7,17 +7,17 @@ import "testing"
 func TestSpacingAlready(t *testing.T) {
 	off, all := spacingReader(t, "words-spacing.tsv"), spacingReader(t, "words-spacing.tsv", SpacingArticles...)
 	for in, line := range map[string]string{
-		"마당에서놀았다": "마당[열쇠:체언]+에서[부사격:에서] 놀[열쇠:동사]+았[선어말:았]+다[맺음:다]",
-		"읽어보았다":   "읽[열쇠:동사]+어[맺음:어] 보[열쇠:동사]+았[선어말:았]+다[맺음:다]",
+		"마당에서놀았다": "마당[ko:열쇠:체언]+에서[ko:부사격:에서] 놀[ko:열쇠:동사]+았[ko:선어말:았]+다[ko:맺음:다]",
+		"읽어보았다":   "읽[ko:열쇠:동사]+어[ko:맺음:어] 보[ko:열쇠:동사]+았[ko:선어말:았]+다[ko:맺음:다]",
 	} {
 		if !branchLines(off, in)[line] || len(branchLines(off, in)) != len(branchLines(all, in)) {
 			t.Fatal(in, len(branchLines(off, in)), len(branchLines(all, in)))
 		}
 	}
-	const line = "고양이[열쇠:체언] 세[열쇠:관형사] 마리[열쇠:체언]"
+	const line = "고양이[ko:열쇠:체언] 세[ko:열쇠:관형사] 마리[ko:열쇠:체언]"
 	unit := spacingReader(t, "words-spacing.tsv", "43")
 	was, now := branchLines(off, "고양이세마리"), branchLines(unit, "고양이세마리")
-	if !was[line] || !now[line] || !now["고양이세[추정:체언] 마리[열쇠:체언]"] || !now["고양이세[추정:체언] 마리[단위:마리]"] || len(now) != len(was)+2 {
+	if !was[line] || !now[line] || !now["고양이세[ko:추정:체언] 마리[ko:열쇠:체언]"] || !now["고양이세[ko:추정:체언] 마리[ko:단위:마리]"] || len(now) != len(was)+2 {
 		t.Fatal(len(was), len(now))
 	}
 }

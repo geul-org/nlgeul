@@ -1,11 +1,11 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestMainUnlinkedRuleAskedReader — read with words-aux-linked.tsv: after 오나, 좋은가, 먹는가, 갈까 and 먹을까 the main verb 보[열쇠:동사] of 보다 is not raised and its trace line says 기각: 앞 어절이 물음 꼴(나, ㄴ가, ㄹ까)로 끝난다 under 문장:연결 꼴 뒤가 아닌 본용언, so the auxiliary 보[보조 용언:보] of the same lambda stays first with the preference it has with no rule, and the candidates are as many as with no rule; after 먹어 보다 the auxiliary is first by the first rule, as ever
+//ff:what TestMainUnlinkedRuleAskedReader — read with words-aux-linked.tsv: after 오나, 좋은가, 먹는가, 갈까 and 먹을까 the main verb 보[ko:열쇠:동사] of 보다 is not raised and its trace line says 기각: 앞 어절이 물음 꼴(나, ㄴ가, ㄹ까)로 끝난다 under 문장:연결 꼴 뒤가 아닌 본용언, so the auxiliary 보[ko:보조 용언:보] of the same lambda stays first with the preference it has with no rule, and the candidates are as many as with no rule; after 먹어 보다 the auxiliary is first by the first rule, as ever
 package parse
 
 import "testing"
 
 func TestMainUnlinkedRuleAskedReader(t *testing.T) {
-	aux, main := "보[보조 용언:보]+다[맺음:다]", "보[열쇠:동사]+다[맺음:다]"
+	aux, main := "보[ko:보조 용언:보]+다[ko:맺음:다]", "보[ko:열쇠:동사]+다[ko:맺음:다]"
 	for _, in := range []string{"오나 보다", "좋은가 보다", "먹는가 보다", "갈까 보다", "먹을까 보다"} {
 		got, notes := auxLinkedLast(t, in, true, true)
 		bare, _ := auxLinkedLast(t, in, false, false)

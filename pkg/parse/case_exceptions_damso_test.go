@@ -10,14 +10,14 @@ import (
 
 func TestCaseExceptionsDamso(t *testing.T) {
 	rows := caseExceptions["맺음:소"]
-	if len(rows) != 1 || rows[0].Word != "담소" || rows[0].Reading != "담소[열쇠:체언]" || rows[0].GroundKind != groundSeen || rows[0].Row.Line != 2 {
+	if len(rows) != 1 || rows[0].Word != "담소" || rows[0].Reading != "담소[ko:열쇠:체언]" || rows[0].GroundKind != groundSeen || rows[0].Row.Line != 2 {
 		t.Fatal(caseExceptions)
 	}
 	r := streamReader(t, "words-damso.tsv")
 	for _, s := range []string{"담소", "두 사람은 오랜 담소 끝에 헤어졌다."} {
 		w, ok := jsonWordAt(r.JSONSentence(s, 0), "담소")
 		got := jsonWordShown(w)
-		if !ok || got[0] != rows[0].Reading || slices.Contains(got, "담[열쇠:동사]+소[맺음:소]") {
+		if !ok || got[0] != rows[0].Reading || slices.Contains(got, "담[ko:열쇠:동사]+소[ko:맺음:소]") {
 			t.Errorf("%s: %v", s, got)
 		}
 	}
@@ -25,12 +25,12 @@ func TestCaseExceptionsDamso(t *testing.T) {
 		t.Errorf("the trace names the row:\n%s", got)
 	}
 	for _, c := range []struct{ sentence, word, first string }{
-		{"내 이름을 여기 적소.", "적소", "+소[맺음:소]"},
-		{"그만 하오.", "하오", "하[열쇠:동사]+오[맺음:오]"},
-		{"나는 이제 가오.", "가오", "가[열쇠:동사]+오[맺음:오]"},
+		{"내 이름을 여기 적소.", "적소", "+소[ko:맺음:소]"},
+		{"그만 하오.", "하오", "하[ko:열쇠:동사]+오[ko:맺음:오]"},
+		{"나는 이제 가오.", "가오", "가[ko:열쇠:동사]+오[ko:맺음:오]"},
 	} {
 		w, ok := jsonWordAt(r.JSONSentence(c.sentence, 0), c.word)
-		if got := jsonWordShown(w); !ok || !strings.HasSuffix(got[0], c.first) || !strings.HasPrefix(got[0], string([]rune(c.word)[0])+"[열쇠:") {
+		if got := jsonWordShown(w); !ok || !strings.HasSuffix(got[0], c.first) || !strings.HasPrefix(got[0], string([]rune(c.word)[0])+"[ko:열쇠:") {
 			t.Errorf("%s: %v, want the 하오체 first", c.sentence, got)
 		}
 	}
@@ -38,7 +38,7 @@ func TestCaseExceptionsDamso(t *testing.T) {
 	t.Cleanup(func() { caseExceptions = old })
 	caseExceptions = map[string][]caseException{}
 	w, _ := jsonWordAt(streamReader(t, "words-damso.tsv").JSONSentence("담소", 0), "담소")
-	if got := jsonWordShown(w); !slices.Contains(got, "담[열쇠:동사]+소[맺음:소]") {
+	if got := jsonWordShown(w); !slices.Contains(got, "담[ko:열쇠:동사]+소[ko:맺음:소]") {
 		t.Fatal("without the row the 하오체 reading stands", got)
 	}
 }

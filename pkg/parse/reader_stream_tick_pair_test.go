@@ -19,9 +19,9 @@ func TestReaderStreamTickPair(t *testing.T) {
 		first  string
 		second string
 	}{
-		{"곰 `솜 봄`을 본다", 1, Span{1, 6}, "`[열기:1] 솜[추정:체언] 봄[추정:체언] `[닫기:1] +을[목적격:을]", "`솜 봄`[열:코드]+을[목적격:을]"},
-		{"`a b`를 쓴다", 0, Span{0, 5}, "`a b`[열:코드]+를[목적격:를]", "`[열기:1] a[열:영숫자] b[열:영숫자] `[닫기:1] +를[목적격:를]"},
-		{"(`솜`)", 1, Span{1, 4}, "`[열기:2] 솜[추정:체언] `[닫기:2]", "`솜`[열:코드]"},
+		{"곰 `솜 봄`을 본다", 1, Span{1, 6}, "`[:열기:1] 솜[ko:추정:체언] 봄[ko:추정:체언] `[:닫기:1] +을[ko:목적격:을]", "`솜 봄`[:열:코드]+을[ko:목적격:을]"},
+		{"`a b`를 쓴다", 0, Span{0, 5}, "`a b`[:열:코드]+를[ko:목적격:를]", "`[:열기:1] a[:열:영숫자] b[:열:영숫자] `[:닫기:1] +를[ko:목적격:를]"},
+		{"(`솜`)", 1, Span{1, 4}, "`[:열기:2] 솜[ko:추정:체언] `[:닫기:2]", "`솜`[:열:코드]"},
 	} {
 		st := r.Stream(c.in)
 		for i := 0; i < c.skip; i++ {
@@ -41,7 +41,7 @@ func TestReaderStreamTickPair(t *testing.T) {
 		}
 	}
 	st := r.Stream("```")
-	if seg, ok := st.Next(); !ok || seg.Ways.Int64() != 1 || !strings.HasPrefix(firstLine(seg), "``[열:코드]") {
+	if seg, ok := st.Next(); !ok || seg.Ways.Int64() != 1 || !strings.HasPrefix(firstLine(seg), "``[:열:코드]") {
 		t.Fatal("three backticks in a row", firstLine(seg))
 	}
 }

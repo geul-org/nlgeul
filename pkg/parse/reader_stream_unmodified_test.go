@@ -9,7 +9,7 @@ import (
 )
 
 func TestReaderStreamUnmodified(t *testing.T) {
-	const noun, copula = "감정인[열쇠:체언]", "감정[열쇠:체언]+이[서술격:이]+(ㄴ)[꾸밈:ㄴ]"
+	const noun, copula = "감정인[ko:열쇠:체언]", "감정[ko:열쇠:체언]+이[ko:서술격:이]+(ㄴ)[ko:꾸밈:ㄴ]"
 	for _, in := range []string{"감정인 및 사람", "사람은 감정인."} {
 		got, notes := ruledBranches(t, "words-unmodified.tsv", in, "감정인", true)
 		plain, _ := ruledBranches(t, "words-unmodified.tsv", in, "감정인", false)

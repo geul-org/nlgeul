@@ -5,5 +5,5 @@ package parse
 import "strings"
 
 func bigPart(p Part) bool {
-	return p.Name.String() == bigName && len([]rune(p.Text)) == 1 && strings.Contains(sinoBigs, p.Text)
+	return p.Name.kindForm() == bigName && len([]rune(p.Text)) == 1 && strings.Contains(sinoBigs, p.Text)
 }

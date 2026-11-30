@@ -5,9 +5,9 @@ package parse
 import "testing"
 
 func TestCountedShortRuleStream(t *testing.T) {
-	const table, apart = "words-bound-table.tsv", "대[열쇠:체언]+가[주격:가]"
+	const table, apart = "words-bound-table.tsv", "대[ko:열쇠:체언]+가[ko:주격:가]"
 	r := countedShortRule(numDeterminers)
-	if got, _ := tableFirst(t, table, "차 한 대가 지나간다", "대가"); got != "대가[열쇠:체언]" {
+	if got, _ := tableFirst(t, table, "차 한 대가 지나간다", "대가"); got != "대가[ko:열쇠:체언]" {
 		t.Fatalf("with no rule: %s", got)
 	}
 	got, notes := tableFirst(t, table, "차 한 대가 지나간다", "대가", r)
@@ -16,7 +16,7 @@ func TestCountedShortRuleStream(t *testing.T) {
 	}
 	auxLinkedHas(t, notes, "  · "+apart+"\t"+ruleCountedShort+"\t1.00\t통과")
 	got, notes = tableFirst(t, table, "차 그 대가 지나간다", "대가", r)
-	if got != "대가[열쇠:체언]" {
+	if got != "대가[ko:열쇠:체언]" {
 		t.Errorf("after 그: %s", got)
 	}
 	auxLinkedHas(t, notes, "  · "+apart+"\t"+ruleCountedShort+"\t-1.00\t기각: "+whyNoNumDet)

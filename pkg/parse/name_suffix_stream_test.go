@@ -6,20 +6,20 @@ import "testing"
 
 func TestNameSuffixStream(t *testing.T) {
 	r := streamReader(t, "words-name.tsv")
-	suffixed := "영숙[열쇠:체언]+이[접미:이]\n"
+	suffixed := "영숙[ko:열쇠:체언]+이[ko:접미:이]\n"
 	for _, c := range []struct {
 		sentence   string
 		has, lacks []string
 	}{
-		{"영숙이, 가자", []string{suffixed, "영숙[열쇠:체언]+이[주격:이]\n", "영숙[열쇠:체언]+이[보격:이]\n"}, nil},
-		{"영숙이! 가자", []string{suffixed, "영숙[열쇠:체언]+이[주격:이]\n"}, nil},
-		{"\"길동이!\"", []string{"길동[열쇠:체언]+이[접미:이]\n", "길동[열쇠:체언]+이[주격:이]\n"}, nil},
-		{"영숙이가 온다", []string{"영숙[열쇠:체언]+이[접미:이]+가[주격:가]\n"}, nil},
-		{"영숙이 온다", []string{"영숙[열쇠:체언]+이[주격:이]\n"}, []string{suffixed}},
-		{"영숙이. 가자", []string{"영숙[열쇠:체언]+이[주격:이]\n"}, []string{suffixed}},
-		{"영숙이? 가자", []string{"영숙[열쇠:체언]+이[주격:이]\n"}, []string{suffixed}},
-		{"꼬박이, 온다", nil, []string{"이[접미:이]"}},
-		{"온 듯이, 가자", nil, []string{"이[접미:이]"}},
+		{"영숙이, 가자", []string{suffixed, "영숙[ko:열쇠:체언]+이[ko:주격:이]\n", "영숙[ko:열쇠:체언]+이[ko:보격:이]\n"}, nil},
+		{"영숙이! 가자", []string{suffixed, "영숙[ko:열쇠:체언]+이[ko:주격:이]\n"}, nil},
+		{"\"길동이!\"", []string{"길동[ko:열쇠:체언]+이[ko:접미:이]\n", "길동[ko:열쇠:체언]+이[ko:주격:이]\n"}, nil},
+		{"영숙이가 온다", []string{"영숙[ko:열쇠:체언]+이[ko:접미:이]+가[ko:주격:가]\n"}, nil},
+		{"영숙이 온다", []string{"영숙[ko:열쇠:체언]+이[ko:주격:이]\n"}, []string{suffixed}},
+		{"영숙이. 가자", []string{"영숙[ko:열쇠:체언]+이[ko:주격:이]\n"}, []string{suffixed}},
+		{"영숙이? 가자", []string{"영숙[ko:열쇠:체언]+이[ko:주격:이]\n"}, []string{suffixed}},
+		{"꼬박이, 온다", nil, []string{"이[ko:접미:이]"}},
+		{"온 듯이, 가자", nil, []string{"이[ko:접미:이]"}},
 	} {
 		checkLines(t, c.sentence, streamText(r, c.sentence), c.has, c.lacks)
 	}

@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=sequence
-//ff:what readOnto — a unit whose head is a sign of a pair with letters written onto it, read as the contests of the sign alone, then the contests of the letters: those read on their own (their words are numbered on from where the whole unit's were), with the candidates that took the sign as their first word moved over with the sign taken off (the first word then has no stem: +를[목적격:를]); then the signs after the letters
+//ff:what readOnto — a unit whose head is a sign of a pair with letters written onto it, read as the contests of the sign alone, then the contests of the letters: those read on their own (their words are numbered on from where the whole unit's were), with the candidates that took the sign as their first word moved over with the sign taken off (the first word then has no stem: +를[ko:목적격:를]); then the signs after the letters
 package parse
 
 // The sign's contests are read as a sign alone is. The candidates of the

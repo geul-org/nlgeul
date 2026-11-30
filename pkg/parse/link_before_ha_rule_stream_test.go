@@ -6,7 +6,7 @@ import "testing"
 
 func TestLinkBeforeHaRuleStream(t *testing.T) {
 	r := linkBeforeHaRule()
-	verb := "내[열쇠:동사]+(어)야[맺음:어야(합침)]"
+	verb := "내[ko:열쇠:동사]+(어)야[ko:맺음:어야(합침)]"
 	line := func(v, why string) string {
 		return "  · " + verb + "\t" + ruleLinkBeforeHa + "\t" + v + "\t" + why
 	}
@@ -15,9 +15,9 @@ func TestLinkBeforeHaRuleStream(t *testing.T) {
 	}{
 		{"그가 내야 한다", verb, line("1.00", "통과")},
 		{"그가 내야 된다", verb, line("1.00", "통과")},
-		{"그가 내야 간다", "내야[열쇠:체언]", line("-1.00", "기각: "+whyNoHaNext)},
+		{"그가 내야 간다", "내야[ko:열쇠:체언]", line("-1.00", "기각: "+whyNoHaNext)},
 	} {
-		if got, _ := ruledFirst(t, "words-link-before-ha.tsv", c.sentence, "내야"); got != "내야[열쇠:체언]" {
+		if got, _ := ruledFirst(t, "words-link-before-ha.tsv", c.sentence, "내야"); got != "내야[ko:열쇠:체언]" {
 			t.Errorf("%s: 내야 with no rule is %s", c.sentence, got)
 		}
 		got, notes := ruledFirst(t, "words-link-before-ha.tsv", c.sentence, "내야", r)

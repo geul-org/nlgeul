@@ -10,14 +10,14 @@ import (
 
 func TestCaseExceptionsGoreum(t *testing.T) {
 	rows := caseExceptions["이름:ㅁ"]
-	if len(rows) != 1 || rows[0].Word != "고름" || rows[0].Reading != "고름[열쇠:체언]" || rows[0].GroundKind != groundSeen || rows[0].Row.Line != 3 {
+	if len(rows) != 1 || rows[0].Word != "고름" || rows[0].Reading != "고름[ko:열쇠:체언]" || rows[0].GroundKind != groundSeen || rows[0].Row.Line != 3 {
 		t.Fatal(caseExceptions)
 	}
 	r := streamReader(t, "words-goreum.tsv")
 	for _, c := range []struct{ sentence, word, first, gone string }{
-		{"고름을 짰다", "고름을", "고름[열쇠:체언]+을[목적격:을]", "고르[열쇠:동사]+[이름:ㅁ]+을[목적격:을]"},
-		{"저고리 고름에 손이 갔다", "고름에", "고름[열쇠:체언]+에[부사격:에]", "고르[열쇠:동사]+[이름:ㅁ]+에[부사격:에]"},
-		{"옷을 고름에 시간이 걸렸다", "고름에", "고름[열쇠:체언]+에[부사격:에]", "고르[열쇠:동사]+[이름:ㅁ]+에[부사격:에]"},
+		{"고름을 짰다", "고름을", "고름[ko:열쇠:체언]+을[ko:목적격:을]", "고르[ko:열쇠:동사]+[ko:이름:ㅁ]+을[ko:목적격:을]"},
+		{"저고리 고름에 손이 갔다", "고름에", "고름[ko:열쇠:체언]+에[ko:부사격:에]", "고르[ko:열쇠:동사]+[ko:이름:ㅁ]+에[ko:부사격:에]"},
+		{"옷을 고름에 시간이 걸렸다", "고름에", "고름[ko:열쇠:체언]+에[ko:부사격:에]", "고르[ko:열쇠:동사]+[ko:이름:ㅁ]+에[ko:부사격:에]"},
 	} {
 		w, ok := jsonWordAt(r.JSONSentence(c.sentence, 0), c.word)
 		got := jsonWordShown(w)
@@ -29,14 +29,14 @@ func TestCaseExceptionsGoreum(t *testing.T) {
 		t.Errorf("the trace names the row:\n%s", got)
 	}
 	w, ok := jsonWordAt(r.JSONSentence("무효가 됨을 알았다", 0), "됨을")
-	if got := jsonWordShown(w); !ok || got[0] != "되[열쇠:동사]+[이름:ㅁ]+을[목적격:을]" {
+	if got := jsonWordShown(w); !ok || got[0] != "되[ko:열쇠:동사]+[ko:이름:ㅁ]+을[ko:목적격:을]" {
 		t.Errorf("됨을: %v, want the naming closing first", got)
 	}
 	old := caseExceptions
 	t.Cleanup(func() { caseExceptions = old })
 	caseExceptions = map[string][]caseException{}
 	w, _ = jsonWordAt(streamReader(t, "words-goreum.tsv").JSONSentence("고름을 짰다", 0), "고름을")
-	if got := jsonWordShown(w); !slices.Contains(got, "고르[열쇠:동사]+[이름:ㅁ]+을[목적격:을]") {
+	if got := jsonWordShown(w); !slices.Contains(got, "고르[ko:열쇠:동사]+[ko:이름:ㅁ]+을[ko:목적격:을]") {
 		t.Fatal("without the row the naming closing's reading stands", got)
 	}
 }

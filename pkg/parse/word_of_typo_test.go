@@ -17,14 +17,14 @@ func TestWordOfTypo(t *testing.T) {
 	if stem.Text != "맡기" || stem.Written != "맞기" || !stem.Stem || stem.Name != (Name{"열쇠", "동사"}) {
 		t.Fatal(stem)
 	}
-	if e.sig != "맡기[열쇠:동사,오타정정:맞기]+(어)[맺음:어(합침)]" || math.Abs(e.verdict-(2/(1+forceTypo)-1)) > 1e-9 {
+	if e.sig != "맡기[ko:열쇠:동사,오타정정:맞기]+(어)[ko:맺음:어(합침)]" || math.Abs(e.verdict-(2/(1+forceTypo)-1)) > 1e-9 {
 		t.Fatal(e.sig, e.verdict)
 	}
 	if e.word.Parts[1].Written != "" {
 		t.Fatal("a marker is written right", e.word.Parts[1])
 	}
 	right := typoScan("맡겨", layerCost).wordOf(0, 2, tail{start: 2, base: '기', pieces: conn})
-	if right.sig != "맡기[열쇠:동사]+(어)[맺음:어(합침)]" || right.word.Parts[0].Written != "" || right.verdict <= e.verdict {
+	if right.sig != "맡기[ko:열쇠:동사]+(어)[ko:맺음:어(합침)]" || right.word.Parts[0].Written != "" || right.verdict <= e.verdict {
 		t.Fatal(right.sig, right.verdict)
 	}
 	if e = sc.wordOf(0, 2, tail{start: 2, shown: "맡기", wrote: "맞기", kinds: kindVerb, pieces: []piece{{"이", "주격:이", 1, -1, rule.TailCase, false, ""}}}); e.word.Parts[0].Written != "" || e.word.Parts[0].Name != (Name{"추정", "체언"}) {

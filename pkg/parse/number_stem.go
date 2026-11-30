@@ -3,5 +3,5 @@
 package parse
 
 func numberStem(p Part) bool {
-	return p.Stem && ((numberName(p.Name) && !pointed(p.Name.String(), p.Text)) || sinoTokens(p.Text) > 0 || nativeTokens(p.Text) > 0)
+	return p.Stem && ((numberName(p.Name) && !pointed(p.Name.kindForm(), p.Text)) || sinoTokens(p.Text) > 0 || nativeTokens(p.Text) > 0)
 }

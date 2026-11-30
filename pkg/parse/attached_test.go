@@ -9,21 +9,21 @@ import (
 
 func TestAttached(t *testing.T) {
 	for in, wants := range map[string][]string{
-		"로":   {"+로[부사격:로]"},
-		"에서":  {"+에서[주격:에서]", "+에서[부사격:에서]"},
-		"까지는": {"+까지[보조사:까지]+는[보조사:는]"},
-		"인데":  {"+이[서술격:이]+(ㄴ)데[맺음:ㄴ데]"},
-		"이다":  {"+이[서술격:이]+다[맺음:다]"},
+		"로":   {"+로[ko:부사격:로]"},
+		"에서":  {"+에서[ko:주격:에서]", "+에서[ko:부사격:에서]"},
+		"까지는": {"+까지[ko:보조사:까지]+는[ko:보조사:는]"},
+		"인데":  {"+이[ko:서술격:이]+(ㄴ)데[ko:맺음:ㄴ데]"},
+		"이다":  {"+이[ko:서술격:이]+다[ko:맺음:다]"},
 	} {
 		checkAttached(t, in, wants)
 	}
 	ge := scanOf("게")
-	if got := ge.attached(); len(got) != 3 || got[1].sig != "거[의존명사:거]+(이)[주격:이]" || got[2].sig != "거[의존명사:거]+(이)[보격:이]" || got[1].last.word.Attach || got[0].sig != "+게[맺음:게]" || !got[0].last.word.Attach || got[0].verdict >= got[1].verdict || ge.attach {
+	if got := ge.attached(); len(got) != 3 || got[1].sig != "거[ko:의존명사:거]+(이)[ko:주격:이]" || got[2].sig != "거[ko:의존명사:거]+(이)[ko:보격:이]" || got[1].last.word.Attach || got[0].sig != "+게[ko:맺음:게]" || !got[0].last.word.Attach || got[0].verdict >= got[1].verdict || ge.attach {
 		t.Fatal("게 after a modifying form", got)
 	}
 	for in, want := range map[string]string{
-		"테니까": "터[줄임:테]+(이)[서술격:이]+니까[맺음:니까]",
-		"텐데":  "터[줄임:테]+(이)[서술격:이]+(ㄴ)데[맺음:ㄴ데]",
+		"테니까": "터[ko:줄임:테]+(이)[ko:서술격:이]+니까[ko:맺음:니까]",
+		"텐데":  "터[ko:줄임:테]+(이)[ko:서술격:이]+(ㄴ)데[ko:맺음:ㄴ데]",
 	} {
 		sc := scanOf(in)
 		if got := sc.attached(); len(got) != 1 || got[0].sig != want || got[0].last.word.Attach || got[0].last.end != len([]rune(in)) || sc.attach {
@@ -33,17 +33,17 @@ func TestAttached(t *testing.T) {
 	if got := scanOf("건요").attached(); len(got) != 0 {
 		t.Errorf("건요: 거 with a particle and more after it: %s", got[0].sig)
 	}
-	if got := scanOf("게요").attached(); len(got) != 1 || got[0].sig != "+게[맺음:게]+요[보조사:요]" {
+	if got := scanOf("게요").attached(); len(got) != 1 || got[0].sig != "+게[ko:맺음:게]+요[ko:보조사:요]" {
 		t.Errorf("게요: no 거 with a particle and more after it, the closing 게 and 요 only: %v", got)
 	}
 	if got := scanOf("곰이").attached(); len(got) != 0 {
 		t.Fatal("a unit with a stem", got[0].sig)
 	}
 	r, _ := New(Options{Words: "testdata/words.tsv"})
-	if got := streamText(r, "곰 이"); !strings.Contains(got, "이[관형사:이]") || !strings.Contains(got, "+이[주격:이]") || !strings.Contains(got, "+이[보격:이]") {
+	if got := streamText(r, "곰 이"); !strings.Contains(got, "이[ko:관형사:이]") || !strings.Contains(got, "+이[ko:주격:이]") || !strings.Contains(got, "+이[ko:보격:이]") {
 		t.Fatal("이 keeps its word candidate next to the attached one\n" + got)
 	}
-	if got := streamText(r, "곰 만"); !strings.Contains(got, "+만[보조사:만]") || !strings.Contains(got, "\n만[의존명사:만]\n") {
+	if got := streamText(r, "곰 만"); !strings.Contains(got, "+만[ko:보조사:만]") || !strings.Contains(got, "\n만[ko:의존명사:만]\n") {
 		t.Fatal("만 keeps its candidate as a word next to the attached one\n" + got)
 	}
 }

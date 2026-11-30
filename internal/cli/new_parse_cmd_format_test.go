@@ -61,7 +61,7 @@ func TestNewParseCmdFormat(t *testing.T) {
 	}
 	stem := d.Segments[0].Words[0].Candidates[0].Parts[0]
 	whole := d.Segments[1].Words[0].Candidates[0].Parts[0]
-	if stem.Text != "쪼간" || stem.Known || stem.Name == nil || *stem.Name != "추정:체언" || whole.Text != "해줘" || whole.Known || len(d.Segments[0].Words[0].Candidates) < 2 {
+	if stem.Text != "쪼간" || stem.Known || stem.Name == nil || *stem.Name != "ko:추정:체언" || whole.Text != "해줘" || whole.Known || len(d.Segments[0].Words[0].Candidates) < 2 {
 		t.Fatalf("%v %v", stem, whole)
 	}
 	if err := json.Unmarshal([]byte(lines[1]), &d); err != nil || d.Sentence != 1 {

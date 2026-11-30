@@ -13,19 +13,19 @@ func TestReaderStreamNamedQuoted(t *testing.T) {
 		t.Fatal(err)
 	}
 	for in, want := range map[string]string{
-		"간다를":   "\n가[열쇠:동사]+(ㄴ)다[맺음:ㄴ다]+를[목적격:를]\n",
-		"먹는다의":  "\n먹[열쇠:동사]+는다[맺음:는다]+의[관형격:의]\n",
-		"갑니다가":  "\n가[열쇠:동사]+(ㅂ)니다[맺음:ㅂ니다]+가[주격:가]\n",
-		"학교이다를": "\n학교[열쇠:체언]+이[서술격:이]+다[맺음:다]+를[목적격:를]\n",
+		"간다를":   "\n가[ko:열쇠:동사]+(ㄴ)다[ko:맺음:ㄴ다]+를[ko:목적격:를]\n",
+		"먹는다의":  "\n먹[ko:열쇠:동사]+는다[ko:맺음:는다]+의[ko:관형격:의]\n",
+		"갑니다가":  "\n가[ko:열쇠:동사]+(ㅂ)니다[ko:맺음:ㅂ니다]+가[ko:주격:가]\n",
+		"학교이다를": "\n학교[ko:열쇠:체언]+이[ko:서술격:이]+다[ko:맺음:다]+를[ko:목적격:를]\n",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %q\n%s", in, want, got)
 		}
 	}
-	if got := streamText(r, "학교다를"); strings.Contains(got, "다[맺음:다]+를") {
+	if got := streamText(r, "학교다를"); strings.Contains(got, "다[ko:맺음:다]+를") {
 		t.Fatal("a case particle after a dropped copula stem\n" + got)
 	}
-	if got := streamText(r, "먹다가"); strings.Contains(got, "다[맺음:다]+가") {
+	if got := streamText(r, "먹다가"); strings.Contains(got, "다[ko:맺음:다]+가") {
 		t.Fatal("다 and 가 are the closing 다가\n" + got)
 	}
 }

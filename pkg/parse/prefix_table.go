@@ -4,10 +4,10 @@ import "github.com/geul-org/nlgeul/pkg/data"
 
 // prefixes are the prefixes read at the head of a word (prefixes.tsv),
 // one part each, named 접두:<form> and printed before the stem
-// (개[접두:개]+귀엽[열쇠:형용사]+다[맺음:다]). A prefix is read only with a word
+// (개[ko:접두:개]+귀엽[ko:열쇠:형용사]+다[ko:맺음:다]). A prefix is read only with a word
 // table and only written onto what it takes with no space between: a
 // nominal or a predicate's stem of the word table (낱말), or a number,
-// a run of digits with or without the prefix 제 (수: 갑[접두:갑]+제9[차례:십진]).
+// a run of digits with or without the prefix 제 (수: 갑[ko:접두:갑]+제9[ko:차례:십진]).
 // It is not read where the prefix and the word after it together are a
 // word of the table (the whole word stands first, as with a suffix:
 // 재검토), nor before a word no table lists. A word of one syllable after

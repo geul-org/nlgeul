@@ -9,7 +9,7 @@ import (
 )
 
 func TestReaderStreamQuotedAdn(t *testing.T) {
-	const adn, particle = "+는[꾸밈:는]", "+는[보조사:는]"
+	const adn, particle = "+는[ko:꾸밈:는]", "+는[ko:보조사:는]"
 	got, notes := shutTopicBranches(t, "\"다음을 말한다\"는 뜻이다", "는", true)
 	plain, _ := shutTopicBranches(t, "\"다음을 말한다\"는 뜻이다", "는", false)
 	if len(got) == 0 || got[0].String() != adn || len(plain) == 0 || plain[0].String() != particle {

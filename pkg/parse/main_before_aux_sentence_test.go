@@ -17,8 +17,8 @@ func TestMainBeforeAuxSentence(t *testing.T) {
 	}
 	r.ix.lexTotal *= 100
 	for _, c := range []struct{ in, want, main string }{
-		{"빨리 가봐라.", "가[열쇠:동사]+(아)[맺음:어(합침)] │ 보[보조 용언:보]+(아)라[맺음:어라(합침)]", "가[열쇠:동사]+(아)[맺음:어(합침)]"},
-		{"돈을 꿔줄 사람", "꾸[열쇠:동사]+(어)[맺음:어(합침)] │ 주[보조 용언:주]+(ㄹ)[꾸밈:ㄹ]", "꾸[열쇠:동사]+(어)[맺음:어(합침)]"},
+		{"빨리 가봐라.", "가[ko:열쇠:동사]+(아)[ko:맺음:어(합침)] │ 보[ko:보조 용언:보]+(아)라[ko:맺음:어라(합침)]", "가[ko:열쇠:동사]+(아)[ko:맺음:어(합침)]"},
+		{"돈을 꿔줄 사람", "꾸[ko:열쇠:동사]+(어)[ko:맺음:어(합침)] │ 주[ko:보조 용언:주]+(ㄹ)[ko:꾸밈:ㄹ]", "꾸[ko:열쇠:동사]+(어)[ko:맺음:어(합침)]"},
 	} {
 		var words []string
 		main := -1.0
@@ -36,11 +36,11 @@ func TestMainBeforeAuxSentence(t *testing.T) {
 			t.Errorf("%s: the node %s stands at %v", c.in, c.main, main)
 		}
 	}
-	if !slices.Contains(streamLines(r, "그걸 빼둬."), "빼[열쇠:동사]+(어)[맺음:어(합침)] 두[보조 용언:두]+(어)[맺음:어(합침)]") {
+	if !slices.Contains(streamLines(r, "그걸 빼둬."), "빼[ko:열쇠:동사]+(어)[ko:맺음:어(합침)] 두[ko:보조 용언:두]+(어)[ko:맺음:어(합침)]") {
 		t.Error("빼둬: no way of the main verb and the auxiliary")
 	}
 	for _, b := range bestNodes(r, "또가봐라.") {
-		if strings.HasPrefix(b.String(), "가[열쇠:동사]") && b.Verdict >= 1 {
+		if strings.HasPrefix(b.String(), "가[ko:열쇠:동사]") && b.Verdict >= 1 {
 			t.Errorf("away from the unit's head %s stands at %v", b.String(), b.Verdict)
 		}
 	}

@@ -13,15 +13,15 @@ func TestOldParticles(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, c := range []struct{ in, want string }{
-		{"학교라야", "학교[열쇠:체언]+라야[보조사:라야]"},
-		{"마당인즉", "마당[열쇠:체언]+인즉[보조사:인즉]"},
+		{"학교라야", "학교[ko:열쇠:체언]+라야[ko:보조사:라야]"},
+		{"마당인즉", "마당[ko:열쇠:체언]+인즉[ko:보조사:인즉]"},
 	} {
 		lines := streamLines(r, c.in)
 		if len(lines) == 0 || lines[0] != c.want {
 			t.Errorf("%s: want first %q\n%s", c.in, c.want, strings.Join(lines, "\n"))
 		}
 	}
-	if got := strings.Join(streamLines(r, "마당이라야"), "\n"); !strings.Contains(got, "마당[열쇠:체언]+이라야[보조사:이라야]") {
+	if got := strings.Join(streamLines(r, "마당이라야"), "\n"); !strings.Contains(got, "마당[ko:열쇠:체언]+이라야[ko:보조사:이라야]") {
 		t.Errorf("마당이라야: no 이라야\n%s", got)
 	}
 }

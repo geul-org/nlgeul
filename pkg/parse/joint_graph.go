@@ -1,5 +1,5 @@
 //ff:func feature=parse type=rule control=sequence
-//ff:what jointGraph — the judgment graph of the hyphen that joins two amounts written with no space (jointName: 2021년-2030년 → -[붙임:-]): the claim "this hyphen joins the words on its two sides", and the exception that it is not the hyphen cut out between two amounts (MarkJoins); the number of edges is returned
+//ff:what jointGraph — the judgment graph of the hyphen that joins two amounts written with no space (jointName: 2021년-2030년 → -[:붙임:-]): the claim "this hyphen joins the words on its two sides", and the exception that it is not the hyphen cut out between two amounts (MarkJoins); the number of edges is returned
 package parse
 
 import (

@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=sequence
-//ff:what fractionWord — a word whose stem is two numbers joined by a slash (its first part, a stem named fractionKind with no form) with that part as three: the number before the slash, the word's stem; the slash, named as a slash that stands alone (slashName); the number after it (1[수:십진]+/[기호:빗금]+3[수:십진]), each number named as it is where it stands alone (sideNumberName); the parts after the stem follow as they are (5[수:십진]+/[기호:빗금]+12[수:십진]+%[단위:퍼센트]); any other word, and a stem whose letters are no two numbers and one slash, is given back as it is
+//ff:what fractionWord — a word whose stem is two numbers joined by a slash (its first part, a stem named fractionKind with no form) with that part as three: the number before the slash, the word's stem; the slash, named as a slash that stands alone (slashName); the number after it (1[:수:십진]+/[:기호:빗금]+3[:수:십진]), each number named as it is where it stands alone (sideNumberName); the parts after the stem follow as they are (5[:수:십진]+/[:기호:빗금]+12[:수:십진]+%[ko:단위:퍼센트]); any other word, and a stem whose letters are no two numbers and one slash, is given back as it is
 package parse
 
 func fractionWord(w Eojeol) Eojeol {

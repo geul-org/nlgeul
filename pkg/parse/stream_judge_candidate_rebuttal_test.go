@@ -10,15 +10,15 @@ import (
 
 func TestStreamJudgeCandidateRebuttal(t *testing.T) {
 	n := firstNode(t, "학생이")
-	subj, _ := branchNamed(n, "학생[열쇠:체언]+이[주격:이]")
+	subj, _ := branchNamed(n, "학생[ko:열쇠:체언]+이[ko:주격:이]")
 	st := sentenceStream(t, "", true, subjectRebuttalRule())
 	before := rule.Around{Self: nearOf(subj), After: []rule.Near{{Stem: "되", Pred: true}}}
 	add, forces, notes := st.judgeCandidate(subj, before)
-	if add != 0 || len(forces) != 1 || forces[0] != forceUngrammatical || len(notes) != 1 || notes[0] != "  · 학생[열쇠:체언]+이[주격:이]\t되 앞 주격\t1.00\t통과" {
+	if add != 0 || len(forces) != 1 || forces[0] != forceUngrammatical || len(notes) != 1 || notes[0] != "  · 학생[ko:열쇠:체언]+이[ko:주격:이]\t되 앞 주격\t1.00\t통과" {
 		t.Fatalf("%v %v %q", add, forces, notes)
 	}
 	add, forces, notes = st.judgeCandidate(subj, rule.Around{Self: nearOf(subj), After: []rule.Near{{Stem: "밥"}}})
-	if add != 0 || forces != nil || len(notes) != 1 || notes[0] != "  · 학생[열쇠:체언]+이[주격:이]\t되 앞 주격\t-1.00\t기각: 뒤 어절이 되가 아니다" {
+	if add != 0 || forces != nil || len(notes) != 1 || notes[0] != "  · 학생[ko:열쇠:체언]+이[ko:주격:이]\t되 앞 주격\t-1.00\t기각: 뒤 어절이 되가 아니다" {
 		t.Fatalf("%v %v %q", add, forces, notes)
 	}
 	again := subjectRebuttalRule()

@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what stopAt — the full stop, the dots, the ellipsis (…) or the comma that end at j inside a unit, read as a piece that closes the word before it (가,나 → 가+,[기호:쉼표] 나): where it starts and a piece for each candidate that stands, with that candidate's verdict; not the full stop kept at the unit's end with the initials before it (endStop: it is a word of its own there)
+//ff:what stopAt — the full stop, the dots, the ellipsis (…) or the comma that end at j inside a unit, read as a piece that closes the word before it (가,나 → 가+,[:기호:쉼표] 나): where it starts and a piece for each candidate that stands, with that candidate's verdict; not the full stop kept at the unit's end with the initials before it (endStop: it is a word of its own there)
 package parse
 
 import "strings"

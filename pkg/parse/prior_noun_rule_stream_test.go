@@ -6,7 +6,7 @@ import "testing"
 
 func TestPriorNounRuleStream(t *testing.T) {
 	r := priorNounRule(streamReader(t, "words-prior.tsv").ix.lex)
-	noun := "전[열쇠:체언]"
+	noun := "전[ko:열쇠:체언]"
 	line := func(v, why string) string {
 		return "  · " + noun + "\t" + rulePriorNoun + "\t" + v + "\t" + why
 	}
@@ -16,9 +16,9 @@ func TestPriorNounRuleStream(t *testing.T) {
 		{"먹기 전 사람", noun, line("1.00", "통과")},
 		{"3년 전 사람", noun, line("1.00", "통과")},
 		{"발병 전 사람", noun, line("1.00", "통과")},
-		{"사람 전 사람", "전[열쇠:관형사]", line("-1.00", "기각: "+whyNoPrior)},
+		{"사람 전 사람", "전[ko:열쇠:관형사]", line("-1.00", "기각: "+whyNoPrior)},
 	} {
-		if got, _ := ruledFirst(t, "words-prior.tsv", c.sentence, "전"); got != "전[열쇠:관형사]" {
+		if got, _ := ruledFirst(t, "words-prior.tsv", c.sentence, "전"); got != "전[ko:열쇠:관형사]" {
 			t.Errorf("%s: 전 with no rule is %s", c.sentence, got)
 		}
 		got, notes := ruledFirst(t, "words-prior.tsv", c.sentence, "전", r)

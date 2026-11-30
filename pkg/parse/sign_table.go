@@ -27,7 +27,7 @@ var roleNames = []string{headingName, "기호:태그", "기호:명칭"}
 
 const headingName = "제목"
 
-// bareSignName is the name of the backslash (\[기호:역빗금]).
+// bareSignName is the name of the backslash (\[:기호:역빗금]).
 const bareSignName = "기호:역빗금"
 
 // arrowSigns stand right next to < or > in a run that is no bracket
@@ -57,7 +57,7 @@ const (
 // askSigns are the marks that end a sentence that asks or exclaims: the
 // question mark and the exclamation mark. Between letters of a unit each
 // is also read as a word of its own (apartSigns), named as it is at a
-// unit's edge (?[기호:물음표], ![기호:느낌표]); a mark that closes the word
+// unit's edge (?[:기호:물음표], ![:기호:느낌표]); a mark that closes the word
 // before it (stopSigns) right after one closes that word of a sign
 // (stopWords: 교차?…다음 is 교차, ?+… and 다음).
 const askSigns = "?!"
@@ -89,13 +89,13 @@ const plainDashes = "-─"
 
 // jointName is the candidate of the one hyphen the cutter cuts out
 // between two amounts written with no space (minusCut: 2021년-2030년),
-// read as the hyphen that joins the two (-[붙임:-]), behind its letters
+// read as the hyphen that joins the two (-[:붙임:-]), behind its letters
 // with no name (jointGraph, jointBranches).
 const jointName = "붙임:-"
 
 // minusName is the candidate of one hyphen alone as the minus of a sum
 // (가 - 나), printed as the minus between two numbers is
-// (10-20[기호:빼기]).
+// (10-20[:기호:빼기]).
 const minusName = "기호:빼기"
 
 // textMarks are the punctuation marks of a sentence that may stand

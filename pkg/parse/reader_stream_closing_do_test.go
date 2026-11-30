@@ -13,9 +13,9 @@ func TestStreamClosingDo(t *testing.T) {
 	r.ix.lex["좋"] = word{kinds: kindAdj, count: 50, by: [8]int{0, 0, 50}}
 	r.ix.lex["먹"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
 	for in, want := range map[string]string{
-		"가는데도": "가[열쇠:동사]+는데[맺음:는데]+도[보조사:도]",
-		"좋은데도": "좋[열쇠:형용사]+은데[맺음:은데]+도[보조사:도]",
-		"먹던데도": "먹[열쇠:동사]+던데[맺음:던데]+도[보조사:도]",
+		"가는데도": "가[ko:열쇠:동사]+는데[ko:맺음:는데]+도[ko:보조사:도]",
+		"좋은데도": "좋[ko:열쇠:형용사]+은데[ko:맺음:은데]+도[ko:보조사:도]",
+		"먹던데도": "먹[ko:열쇠:동사]+던데[ko:맺음:던데]+도[ko:보조사:도]",
 	} {
 		if got := flatNodes(r, in, true); len(got) != 1 || !strings.HasSuffix(got[0], "} "+want) {
 			t.Errorf("%s: want %s first\n%v", in, want, got)

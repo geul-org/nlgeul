@@ -15,10 +15,10 @@ func TestAuxLinkedRuleGo(t *testing.T) {
 		add            float64
 		note           string
 	}{
-		{"주는", "주[보조 용언:주]+는[꾸밈:는]", "맺음:고", 0, "-1.00\t기각: " + whyGoNotAux},
-		{"있는", "있[보조 용언:있]+는[꾸밈:는]", "맺음:고", bonusOverCount, "1.00\t통과"},
-		{"보니", "보[보조 용언:보]+니[맺음:니]", "맺음:고", bonusOverCount, "1.00\t통과"},
-		{"주는", "주[보조 용언:주]+는[꾸밈:는]", "맺음:어", bonusOverCount, "1.00\t통과"},
+		{"주는", "주[ko:보조 용언:주]+는[ko:꾸밈:는]", "맺음:고", 0, "-1.00\t기각: " + whyGoNotAux},
+		{"있는", "있[ko:보조 용언:있]+는[ko:꾸밈:는]", "맺음:고", bonusOverCount, "1.00\t통과"},
+		{"보니", "보[ko:보조 용언:보]+니[ko:맺음:니]", "맺음:고", bonusOverCount, "1.00\t통과"},
+		{"주는", "주[ko:보조 용언:주]+는[ko:꾸밈:는]", "맺음:어", bonusOverCount, "1.00\t통과"},
 	} {
 		words, _ := linkBeforeWords(t, c.in, false)
 		cand := auxLinkedPick(t, words[0], c.cand)

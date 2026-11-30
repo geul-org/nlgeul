@@ -14,11 +14,11 @@ func TestPrefixGrown(t *testing.T) {
 	p := prefix{form: "개", takes: prefixWord, short: true}
 	sc := wordsScan("개예쁘다", layerCost)
 	got := sc.prefixGrown(nil, kept, p, tail{start: 3, pieces: da}, 0, 1, 4)
-	if len(got) != 2 || got[0].last.sig != "개[접두:개]+예쁘[열쇠:형용사]+다[맺음:다]" || got[0].prev != kept[0] || got[1].prev != kept[1] {
+	if len(got) != 2 || got[0].last.sig != "개[ko:접두:개]+예쁘[ko:열쇠:형용사]+다[ko:맺음:다]" || got[0].prev != kept[0] || got[1].prev != kept[1] {
 		t.Fatal(got)
 	}
 	bare := wordsScan("개학교", layerCost)
-	if got := bare.prefixGrown(nil, kept[:1], p, tail{start: 3}, 0, 1, 3); len(got) != 1 || got[0].last.sig != "개[접두:개]+학교[열쇠:체언]" {
+	if got := bare.prefixGrown(nil, kept[:1], p, tail{start: 3}, 0, 1, 3); len(got) != 1 || got[0].last.sig != "개[ko:접두:개]+학교[ko:열쇠:체언]" {
 		t.Fatal("a nominal with no marker", got)
 	}
 	if got := wordsScan("개뚜루다", layerCost).prefixGrown(nil, kept, p, tail{start: 3, pieces: da}, 0, 1, 4); len(got) != 0 {

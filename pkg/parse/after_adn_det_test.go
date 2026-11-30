@@ -45,16 +45,16 @@ func TestAfterAdnDet(t *testing.T) {
 
 	r, _ := New(Options{Words: "testdata/words.tsv"})
 	got := netText(r, "어떤마시다 어떤아이고 먹을아이고")
-	if strings.Contains(got, "] 마시[열쇠:동사]+다") || strings.Contains(got, "어떤[관형사:어떤] 아이고[열쇠:감탄사]") || strings.Contains(got, "[꾸밈:을] 아이고[열쇠:감탄사]") || !strings.Contains(got, "\n먹[추정:체언]+을[목적격:을] 아이고[열쇠:감탄사]\n") {
+	if strings.Contains(got, "] 마시[ko:열쇠:동사]+다") || strings.Contains(got, "어떤[ko:관형사:어떤] 아이고[ko:열쇠:감탄사]") || strings.Contains(got, "[ko:꾸밈:을] 아이고[ko:열쇠:감탄사]") || !strings.Contains(got, "\n먹[ko:추정:체언]+을[ko:목적격:을] 아이고[ko:열쇠:감탄사]\n") {
 		t.Fatal("a predicate or an interjection right after what modifies a nominal\n" + got)
 	}
 	got = netText(r, "어떤마시는 어떤사과를 사과아이고 먹을빨리")
-	for _, want := range []string{"\n어떤[관형사:어떤] 마시[열쇠:동사]+는[꾸밈:는]\n", "\n어떤[관형사:어떤] 사과[열쇠:체언]+를[목적격:를]\n", "\n사과[열쇠:체언] 아이고[열쇠:감탄사]\n", "\n먹[열쇠:동사]+을[꾸밈:을] 빨리[열쇠:부사]\n"} {
+	for _, want := range []string{"\n어떤[ko:관형사:어떤] 마시[ko:열쇠:동사]+는[ko:꾸밈:는]\n", "\n어떤[ko:관형사:어떤] 사과[ko:열쇠:체언]+를[ko:목적격:를]\n", "\n사과[ko:열쇠:체언] 아이고[ko:열쇠:감탄사]\n", "\n먹[ko:열쇠:동사]+을[ko:꾸밈:을] 빨리[ko:열쇠:부사]\n"} {
 		if !strings.Contains(got, want) {
 			t.Errorf("no %s\n%s", want, got)
 		}
 	}
-	if got := netText(r, "어떤 마시다"); !strings.Contains(got, "어떤[관형사:어떤]") || !strings.Contains(got, "\n마시[열쇠:동사]+다[맺음:다]\n") {
+	if got := netText(r, "어떤 마시다"); !strings.Contains(got, "어떤[ko:관형사:어떤]") || !strings.Contains(got, "\n마시[ko:열쇠:동사]+다[ko:맺음:다]\n") {
 		t.Fatal("a verb in the unit after a determiner\n" + got)
 	}
 }

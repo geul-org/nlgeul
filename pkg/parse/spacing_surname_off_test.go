@@ -12,10 +12,10 @@ func TestSpacingSurnameOff(t *testing.T) {
 	but := spacingReader(t, "words-surname.tsv", slices.DeleteFunc(slices.Clone(SpacingArticles), func(a string) bool { return a == "48" })...)
 	only := spacingReader(t, "words-surname.tsv", "48")
 	for _, s := range []string{"김군은 왔다", "오과장이다", "남궁씨가 왔다"} {
-		if netHas(none, s, "[성:") || unitHas(none, s, "[성:") || netHas(but, s, "[성:") || unitHas(but, s, "[성:") {
+		if netHas(none, s, "[ko:성:") || unitHas(none, s, "[ko:성:") || netHas(but, s, "[ko:성:") || unitHas(but, s, "[ko:성:") {
 			t.Error("the rule is off", s)
 		}
-		if !netHas(only, s, "[성:") || !unitHas(only, s, "[성:") {
+		if !netHas(only, s, "[ko:성:") || !unitHas(only, s, "[ko:성:") {
 			t.Error("the rule is on", s)
 		}
 	}

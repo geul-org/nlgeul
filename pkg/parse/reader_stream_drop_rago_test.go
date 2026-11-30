@@ -13,11 +13,11 @@ func TestReaderStreamDropRago(t *testing.T) {
 		t.Fatal(err)
 	}
 	bare, _ := New(Options{})
-	const dropped = "(이)[서술격:이(빠짐)]+라고[맺음:라고]"
+	const dropped = "(이)[ko:서술격:이(빠짐)]+라고[ko:맺음:라고]"
 	for _, in := range []string{"사과라고", "세대라고"} {
-		noun := strings.TrimSuffix(in, "라고") + "[열쇠:체언]+"
+		noun := strings.TrimSuffix(in, "라고") + "[ko:열쇠:체언]+"
 		got := streamText(r, in)
-		if !strings.Contains(got, "\n"+noun+dropped+"\n") || !strings.Contains(got, "\n"+noun+"라고[부사격:라고]\n") {
+		if !strings.Contains(got, "\n"+noun+dropped+"\n") || !strings.Contains(got, "\n"+noun+"라고[ko:부사격:라고]\n") {
 			t.Errorf("%s: the dropped stem before 라고 and the particle 라고\n%s", in, got)
 		}
 		if got = streamText(bare, in); strings.Contains(got, dropped) {

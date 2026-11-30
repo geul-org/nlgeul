@@ -39,7 +39,7 @@ import (
 const emphName = "보조사:가(강조)"
 
 // quoteGoName is the particle of quotation 고 written right onto a sign
-// that closes what is quoted ("간다"+고[부사격:고]).
+// that closes what is quoted ("간다"+고[ko:부사격:고]).
 const quoteGoName = "부사격:고"
 
 // comparing, together, directional and shortTopics tell kinds of particle apart for

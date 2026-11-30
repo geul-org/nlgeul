@@ -13,14 +13,14 @@ func TestReaderStreamPicked(t *testing.T) {
 		t.Fatal(err)
 	}
 	for in, want := range map[string]string{
-		"먹지를 않는다": "\n먹[열쇠:동사]+지[맺음:지]+를[목적격:를]\n",
-		"가지를":     "\n가[열쇠:동사]+지[맺음:지]+를[목적격:를]\n",
+		"먹지를 않는다": "\n먹[ko:열쇠:동사]+지[ko:맺음:지]+를[ko:목적격:를]\n",
+		"가지를":     "\n가[ko:열쇠:동사]+지[ko:맺음:지]+를[ko:목적격:를]\n",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %q\n%s", in, want, got)
 		}
 	}
-	if got := streamText(r, "먹지가 않다"); strings.Contains(got, "지[맺음:지]+가[주격:가]") || strings.Contains(got, "지[맺음:지]+가[보격:가]") {
+	if got := streamText(r, "먹지가 않다"); strings.Contains(got, "지[ko:맺음:지]+가[ko:주격:가]") || strings.Contains(got, "지[ko:맺음:지]+가[ko:보격:가]") {
 		t.Fatal("the case particle 가 after 지\n" + got)
 	}
 }

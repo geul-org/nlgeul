@@ -13,16 +13,16 @@ func TestReaderStreamParticleHago(t *testing.T) {
 		t.Fatal(err)
 	}
 	for in, want := range map[string]string{
-		"나하고 가다":   "\n나[열쇠:체언]+하고[부사격:하고]\n",
-		"사람하고는 가다": "\n사람[열쇠:체언]+하고[부사격:하고]+는[보조사:는]\n",
-		"나하고의 일":   "\n나[열쇠:체언]+하고[부사격:하고]+의[관형격:의]\n",
-		"공부하고 가다":  "\n공부하[열쇠:동사]+고[맺음:고]\n",
+		"나하고 가다":   "\n나[ko:열쇠:체언]+하고[ko:부사격:하고]\n",
+		"사람하고는 가다": "\n사람[ko:열쇠:체언]+하고[ko:부사격:하고]+는[ko:보조사:는]\n",
+		"나하고의 일":   "\n나[ko:열쇠:체언]+하고[ko:부사격:하고]+의[ko:관형격:의]\n",
+		"공부하고 가다":  "\n공부하[ko:열쇠:동사]+고[ko:맺음:고]\n",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %q\n%s", in, want, got)
 		}
 	}
-	if got := streamText(r, "사람하고가 가다"); strings.Contains(got, "+하고[부사격:하고]+가[주격:가]") {
+	if got := streamText(r, "사람하고가 가다"); strings.Contains(got, "+하고[ko:부사격:하고]+가[ko:주격:가]") {
 		t.Errorf("a case particle after 하고\n%s", got)
 	}
 }

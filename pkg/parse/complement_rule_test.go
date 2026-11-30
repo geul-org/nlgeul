@@ -9,11 +9,11 @@ import (
 )
 
 func TestComplementRule(t *testing.T) {
-	complementLifted(t, "물이 얼음이 되었다", 1, "얼음[열쇠:체언]+이[보격:이]", "얼음[열쇠:체언]+이[주격:이]")
-	complementLifted(t, "그는 학생이 아니다", 1, "학생[열쇠:체언]+이[보격:이]", "학생[열쇠:체언]+이[주격:이]")
+	complementLifted(t, "물이 얼음이 되었다", 1, "얼음[ko:열쇠:체언]+이[ko:보격:이]", "얼음[ko:열쇠:체언]+이[ko:주격:이]")
+	complementLifted(t, "그는 학생이 아니다", 1, "학생[ko:열쇠:체언]+이[ko:보격:이]", "학생[ko:열쇠:체언]+이[ko:주격:이]")
 	plain, _ := complementNodes(complementStream(t, "물이 얼음이 되었다", false, false))
 	ruled, _ := complementNodes(complementStream(t, "물이 얼음이 되었다", false, true))
-	if ruled[0].Contest.Branches[0].String() != "물[열쇠:체언]+이[주격:이]" {
+	if ruled[0].Contest.Branches[0].String() != "물[ko:열쇠:체언]+이[ko:주격:이]" {
 		t.Fatal(ruled[0].Contest.Branches)
 	}
 	for i, br := range plain[0].Contest.Branches {

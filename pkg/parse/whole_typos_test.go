@@ -8,7 +8,7 @@ func TestWholeTypos(t *testing.T) {
 	sc := typoScan("역활", layerCost)
 	best := [][]*path{{{verdict: 1}}, nil, nil}
 	got := sc.wholeTypos(nil, best, 0, 2)
-	if len(got) != 1 || got[0].sig != "역할[열쇠:체언,오타정정:역활]" {
+	if len(got) != 1 || got[0].sig != "역할[ko:열쇠:체언,오타정정:역활]" {
 		t.Fatal(got)
 	}
 	if got := sc.wholeTypos(nil, [][]*path{nil, nil, nil}, 0, 2); len(got) != 0 {
@@ -21,11 +21,11 @@ func TestWholeTypos(t *testing.T) {
 		t.Fatal("letters that are not misspelt", got)
 	}
 	two := typoScan("가역활", layerCost)
-	if got := two.wholeTypos(nil, [][]*path{{{verdict: 1}}, {{verdict: 1, sig: "가"}}, nil, nil}, 1, 3); len(got) != 1 || got[0].sig != "가 역할[열쇠:체언,오타정정:역활]" {
+	if got := two.wholeTypos(nil, [][]*path{{{verdict: 1}}, {{verdict: 1, sig: "가"}}, nil, nil}, 1, 3); len(got) != 1 || got[0].sig != "가 역할[ko:열쇠:체언,오타정정:역활]" {
 		t.Fatal(got)
 	}
 	bound := typoScan("입력/역활", layerCost)
-	if got := bound.wholeTypos(nil, [][]*path{{{verdict: 1}}, nil, nil, nil, nil, nil}, 0, 5); len(got) != 1 || got[0].sig != "입력/역할[대비:/,오타정정:입력/역활]" {
+	if got := bound.wholeTypos(nil, [][]*path{{{verdict: 1}}, nil, nil, nil, nil, nil}, 0, 5); len(got) != 1 || got[0].sig != "입력/역할[:대비:/,오타정정:입력/역활]" {
 		t.Fatal(got)
 	}
 	ix, err := newIndex(Options{Words: "testdata/words-typo-alone.tsv", Layers: layerCost})
@@ -37,7 +37,7 @@ func TestWholeTypos(t *testing.T) {
 	alone.adnEnds[0], alone.detEnds[0] = true, true
 	kept := []*path{{verdict: 1}, {verdict: 1, last: step{adn: true}}, {verdict: 1, last: step{det: true}}}
 	got = alone.wholeTypos(nil, [][]*path{kept, nil, nil, nil}, 0, 3)
-	if len(got) != 1 || got[0].prev != kept[0] || got[0].last.sig != "아이고[열쇠:감탄사,오타정정:아이구]" {
+	if len(got) != 1 || got[0].prev != kept[0] || got[0].last.sig != "아이고[ko:열쇠:감탄사,오타정정:아이구]" {
 		t.Fatal("a right form that only stands alone grows only the candidates that end in no modifying closing and no determiner", got)
 	}
 }

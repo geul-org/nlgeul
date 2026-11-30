@@ -13,18 +13,18 @@ func TestReaderStreamSpoken(t *testing.T) {
 		t.Fatal(err)
 	}
 	for in, want := range map[string]string{
-		"마시구":  "\n마시[열쇠:동사]+구[맺음:고]\n",
-		"마당두":  "\n마당[열쇠:체언]+두[보조사:도]\n",
-		"작게두":  "\n작[열쇠:형용사]+게[맺음:게]+두[보조사:도]\n",
-		"켜두":   "\n켜[열쇠:동사]+(어)두[맺음:어도(합침)]\n",
-		"마신다구": "\n마시[열쇠:동사]+(ㄴ)다구[맺음:ㄴ다고]\n",
-		"학교에두": "\n학교[열쇠:체언]+에[부사격:에]+두[보조사:도]\n",
+		"마시구":  "\n마시[ko:열쇠:동사]+구[ko:맺음:고]\n",
+		"마당두":  "\n마당[ko:열쇠:체언]+두[ko:보조사:도]\n",
+		"작게두":  "\n작[ko:열쇠:형용사]+게[ko:맺음:게]+두[ko:보조사:도]\n",
+		"켜두":   "\n켜[ko:열쇠:동사]+(어)두[ko:맺음:어도(합침)]\n",
+		"마신다구": "\n마시[ko:열쇠:동사]+(ㄴ)다구[ko:맺음:ㄴ다고]\n",
+		"학교에두": "\n학교[ko:열쇠:체언]+에[ko:부사격:에]+두[ko:보조사:도]\n",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %q\n%s", in, want, got)
 		}
 	}
-	for in, not := range map[string]string{"뷁구": "구[맺음:고]", "뷁두": "두[보조사:도]", "듣두": "듣[열쇠:동사]+두[보조사:도]"} {
+	for in, not := range map[string]string{"뷁구": "구[ko:맺음:고]", "뷁두": "두[ko:보조사:도]", "듣두": "듣[ko:열쇠:동사]+두[ko:보조사:도]"} {
 		if got := streamText(r, in); strings.Contains(got, not) {
 			t.Errorf("%s: %q after a stem that does not take it\n%s", in, not, got)
 		}
@@ -33,7 +33,7 @@ func TestReaderStreamSpoken(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := streamText(bare, "마시구"); strings.Contains(got, "구[맺음:고]") {
+	if got := streamText(bare, "마시구"); strings.Contains(got, "구[ko:맺음:고]") {
 		t.Errorf("a written form without a word table\n%s", got)
 	}
 }

@@ -7,7 +7,7 @@ import "github.com/geul-org/nlgeul/pkg/data"
 // brackets, Ⅲ is 3 as a Roman numeral). A line gives a letter its shape
 // (꼴), what it writes (내용), the letters it writes (값) and the number
 // it stands for; the shape and what it writes are the letter's name in
-// the output as they stand (①[원:수]). special-forms.tsv is made from
+// the output as they stand (①[:원:수]). special-forms.tsv is made from
 // the Unicode Character Database by the program in pkg/data/gen and
 // is not written by hand; special-etc.tsv holds the letters that table
 // lacks, written by hand in the same columns (its lines come first).
@@ -36,8 +36,8 @@ const loneFormGraph = "꼴 글자(홀로 섬)"
 // defaultTable is the table of the kinds signs fall into when no other
 // table names them (special-groups.tsv, made from the Unicode Character
 // Database as special-forms.tsv is): an arrow with its direction
-// (→[화살표:오른쪽]), a box-drawing line (┌[기호:상자 그림]), an emoji
-// (😅[기호:이모지]), a shape, a sign of mathematics, a sign of money, and
+// (→[:화살표:오른쪽]), a box-drawing line (┌[:기호:상자 그림]), an emoji
+// (😅[:기호:이모지]), a shape, a sign of mathematics, a sign of money, and
 // any other sign (기호:그 밖). A line of it is read only for a letter
 // that special-etc.tsv and special-forms.tsv do not hold (withDefaults)
 // and that no hand-written table names (addForms). madeTable is the

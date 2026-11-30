@@ -22,7 +22,7 @@ func TestExtend(t *testing.T) {
 		t.Fatal("a tail of 아니 after another stem", got)
 	}
 	got := sc.extend(nil, best, tail{start: 1, pieces: []piece{{"이", "주격:이", 1, -1, 0, false, ""}}}, 2)
-	if len(got) != 1 || got[0].sig != "곰[추정:체언]+이[주격:이]" {
+	if len(got) != 1 || got[0].sig != "곰[ko:추정:체언]+이[ko:주격:이]" {
 		t.Fatal(got)
 	}
 	ws := wordsScan("학교래", layerCost)

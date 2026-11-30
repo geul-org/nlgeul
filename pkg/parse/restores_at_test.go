@@ -34,10 +34,10 @@ func TestRestoresAt(t *testing.T) {
 	}
 	r, _ := New(Options{Words: "testdata/words.tsv"})
 	r.ix.lex["말"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
-	if got := streamText(r, "하지 마"); !strings.Contains(got, "말[열쇠:동사]+(아)[맺음:어(합침)]") {
+	if got := streamText(r, "하지 마"); !strings.Contains(got, "말[ko:열쇠:동사]+(아)[ko:맺음:어(합침)]") {
 		t.Fatal("하지 마\n" + got)
 	}
-	if got := streamText(r, "마라"); !strings.Contains(got, "말[열쇠:동사]+(아)라[맺음:어라(합침)]") {
+	if got := streamText(r, "마라"); !strings.Contains(got, "말[ko:열쇠:동사]+(아)라[ko:맺음:어라(합침)]") {
 		t.Fatal("마라\n" + got)
 	}
 	bare, _ := New(Options{})

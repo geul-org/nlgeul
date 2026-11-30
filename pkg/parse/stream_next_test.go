@@ -71,7 +71,7 @@ func TestStreamNext(t *testing.T) {
 	}
 	lifting := far.Stream(windowText(5))
 	lifting.rules = []sentenceRule{sentenceRuleOf("고양이", 1, func(rule.Near) bool { return true }, nil, listed("고양이", rule.ListSelfStem, []string{"고양이"}), nil, "")}
-	if _, ok := lifting.Next(); !ok || lifting.sent[0].redo == nil || len(lifting.sent[0].lifts) == 0 || lifting.sent[0].lifts[0].word != "고양이[열쇠:체언]+가[주격:가]" {
+	if _, ok := lifting.Next(); !ok || lifting.sent[0].redo == nil || len(lifting.sent[0].lifts) == 0 || lifting.sent[0].lifts[0].word != "고양이[ko:열쇠:체언]+가[ko:주격:가]" {
 		t.Fatal("the lifts of a stretch cut off are kept", lifting.sent[0].lifts)
 	}
 }

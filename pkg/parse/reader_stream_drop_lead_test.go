@@ -16,16 +16,16 @@ func TestReaderStreamDropLead(t *testing.T) {
 	}
 	bare, _ := New(Options{})
 	for in, tail := range map[string]string{
-		"사과 이니":  "니[맺음:니]",
-		"사과 이면":  "면[맺음:면]",
-		"사과 이라는": "라는[꾸밈:라는]",
+		"사과 이니":  "니[ko:맺음:니]",
+		"사과 이면":  "면[ko:맺음:면]",
+		"사과 이라는": "라는[ko:꾸밈:라는]",
 	} {
 		got := streamText(r, in)
-		said, gone := strings.Index(got, "\n+이[서술격:이]+"+tail+"\n"), strings.Index(got, "\n이[열쇠:체언]+(이)[서술격:이(빠짐)]+"+tail+"\n")
+		said, gone := strings.Index(got, "\n+이[ko:서술격:이]+"+tail+"\n"), strings.Index(got, "\n이[ko:열쇠:체언]+(이)[ko:서술격:이(빠짐)]+"+tail+"\n")
 		if said < 0 || gone < said {
 			t.Errorf("%s: the nominal 이 with the stem dropped behind the stem said\n%s", in, got)
 		}
-		if got = streamText(bare, in); strings.Contains(got, "이[열쇠:체언]+(이)[서술격:이(빠짐)]") {
+		if got = streamText(bare, in); strings.Contains(got, "이[ko:열쇠:체언]+(이)[ko:서술격:이(빠짐)]") {
 			t.Errorf("%s without a word table\n%s", in, got)
 		}
 	}

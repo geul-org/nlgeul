@@ -1,11 +1,11 @@
 //ff:func feature=parse type=reader control=sequence
-//ff:what TestLimitOneRuleReader — read with words-one.tsv: after the modifying 는 (살아 있는 한 웃는다) the first candidate of 한 is the noun 한[열쇠:체언] with bonusOverCount more than it has with no rule, the determiner and 하다 with ㄴ are not raised and the candidates are as many as with no rule; at the head of a sentence the noun is not raised
+//ff:what TestLimitOneRuleReader — read with words-one.tsv: after the modifying 는 (살아 있는 한 웃는다) the first candidate of 한 is the noun 한[ko:열쇠:체언] with bonusOverCount more than it has with no rule, the determiner and 하다 with ㄴ are not raised and the candidates are as many as with no rule; at the head of a sentence the noun is not raised
 package parse
 
 import "testing"
 
 func TestLimitOneRuleReader(t *testing.T) {
-	noun, det, ha := "한[열쇠:체언]", "한[열쇠:관형사]", "하[열쇠:동사]+(ㄴ)[꾸밈:ㄴ]"
+	noun, det, ha := "한[ko:열쇠:체언]", "한[ko:열쇠:관형사]", "하[ko:열쇠:동사]+(ㄴ)[ko:꾸밈:ㄴ]"
 	got, notes := oneCandidates(t, "살아 있는 한 웃는다", true, true)
 	bare, _ := oneCandidates(t, "살아 있는 한 웃는다", false, false)
 	if bare[0].String() != ha || got[0].String() != noun || len(got) != len(bare) {

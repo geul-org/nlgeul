@@ -14,7 +14,7 @@ func TestPrefixedAt(t *testing.T) {
 	da := []piece{{text: "다", names: "맺음:다", verdict: 1, tail: rule.TailPred}}
 	sc := wordsScan("개예쁘다", layerCost)
 	got := sc.prefixedAt(given, kept, tail{start: 3, pieces: da}, 0, 4)
-	if len(got) != 2 || got[0] != given[0] || got[1].last.sig != "개[접두:개]+예쁘[열쇠:형용사]+다[맺음:다]" {
+	if len(got) != 2 || got[0] != given[0] || got[1].last.sig != "개[ko:접두:개]+예쁘[ko:열쇠:형용사]+다[ko:맺음:다]" {
 		t.Fatal(got)
 	}
 	if got := sc.prefixedAt(given, nil, tail{start: 3, pieces: da}, 0, 4); len(got) != 1 {

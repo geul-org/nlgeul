@@ -23,6 +23,14 @@ var AfterNames = map[string]int{
 	"하 뒤":       rule.AfterHa,
 }
 
+// SystemNames are the systems of the table of systems (systems.tsv):
+// the grammar a printed name belongs to (ko the Korean grammar, md the
+// markup of Markdown, en the English one), and - for a name that
+// belongs to none, printed with its system left empty (.[:기호:마침표]).
+// Only the letters of the column are read: the values only tell the
+// names apart.
+var SystemNames = map[string]int{"-": 0, "ko": 1, "md": 2, "en": 3}
+
 // SuffixNames tell whether particles follow a suffix read after a
 // nominal: its kind in a chain.
 var SuffixNames = map[string]int{"조사 이어짐": rule.LinkSuffix, "조사 없음": rule.LinkLast}

@@ -24,7 +24,7 @@ func TestReaderJSONSentence(t *testing.T) {
 		t.Fatal(first)
 	}
 	last := d.Segments[1].Words[0].Candidates[0].Parts
-	if len(last) != 2 || last[0].Text != "쪼간" || last[0].Known || last[0].Name == nil || *last[0].Name != "추정:체언" || !last[1].Known || last[1].Name == nil || *last[1].Name != "보조사:만" {
+	if len(last) != 2 || last[0].Text != "쪼간" || last[0].Known || last[0].Name == nil || *last[0].Name != "ko:추정:체언" || !last[1].Known || last[1].Name == nil || *last[1].Name != "ko:보조사:만" {
 		t.Fatal(last)
 	}
 	if e := r.JSONSentence("  ", 0); len(e.Segments) != 0 || e.Segments == nil {

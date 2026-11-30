@@ -13,17 +13,17 @@ func TestReaderStreamCopulaYo(t *testing.T) {
 		t.Fatal(err)
 	}
 	for in, want := range map[string]string{
-		"학교이요": "\n학교[열쇠:체언]+이[서술격:이]+요[맺음:요]\n",
-		"문제이요": "\n문제[열쇠:체언]+이[서술격:이]+요[맺음:요]\n",
-		"아니요":  "\n아니[추정:용언]+요[맺음:요]\n",
+		"학교이요": "\n학교[ko:열쇠:체언]+이[ko:서술격:이]+요[ko:맺음:요]\n",
+		"문제이요": "\n문제[ko:열쇠:체언]+이[ko:서술격:이]+요[ko:맺음:요]\n",
+		"아니요":  "\n아니[ko:추정:용언]+요[ko:맺음:요]\n",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %q\n%s", in, want, got)
 		}
 	}
 	for in, not := range map[string]string{
-		"먹요":  "[맺음:요]",
-		"학교요": "[맺음:요]",
+		"먹요":  "[ko:맺음:요]",
+		"학교요": "[ko:맺음:요]",
 	} {
 		if got := streamText(r, in); strings.Contains(got, not) {
 			t.Errorf("%s: %q read\n%s", in, not, got)

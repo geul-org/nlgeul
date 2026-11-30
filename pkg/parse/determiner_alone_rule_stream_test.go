@@ -7,18 +7,18 @@ import "testing"
 func TestDeterminerAloneRuleStream(t *testing.T) {
 	r := determinerAloneRule()
 	line := func(stem, v, why string) string {
-		return "  · " + stem + "[관형사:" + stem + "]\t" + ruleDeterminerAlone + "\t" + v + "\t" + why
+		return "  · " + stem + "[ko:관형사:" + stem + "]\t" + ruleDeterminerAlone + "\t" + v + "\t" + why
 	}
 	for _, c := range []struct {
 		sentence, word, ruled, note string
 	}{
-		{"이 책을 읽었다", "이", "이[관형사:이]", line("이", "1.00", "통과")},
-		{"“그 책을 읽었다", "그", "그[관형사:그]", line("그", "1.00", "통과")},
-		{"그 “책”을 읽었다", "그", "그[관형사:그]", line("그", "1.00", "통과")},
-		{"그 다시 읽었다", "그", "그[열쇠:체언]", line("그", "-1.00", "기각: "+whyNoModifiableNext)},
-		{"책을 읽은 이", "이", "이[열쇠:체언]", line("이", "-1.00", "기각: "+whyNoModifiableNext)},
+		{"이 책을 읽었다", "이", "이[ko:관형사:이]", line("이", "1.00", "통과")},
+		{"“그 책을 읽었다", "그", "그[ko:관형사:그]", line("그", "1.00", "통과")},
+		{"그 “책”을 읽었다", "그", "그[ko:관형사:그]", line("그", "1.00", "통과")},
+		{"그 다시 읽었다", "그", "그[ko:열쇠:체언]", line("그", "-1.00", "기각: "+whyNoModifiableNext)},
+		{"책을 읽은 이", "이", "이[ko:열쇠:체언]", line("이", "-1.00", "기각: "+whyNoModifiableNext)},
 	} {
-		if got, _ := determinerFirst(t, c.sentence, c.word); got != c.word+"[열쇠:체언]" {
+		if got, _ := determinerFirst(t, c.sentence, c.word); got != c.word+"[ko:열쇠:체언]" {
 			t.Errorf("%s: %s with no rule is %s", c.sentence, c.word, got)
 		}
 		got, notes := determinerFirst(t, c.sentence, c.word, r)

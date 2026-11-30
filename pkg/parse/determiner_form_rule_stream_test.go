@@ -7,15 +7,15 @@ import "testing"
 func TestDeterminerFormRuleStream(t *testing.T) {
 	r := determinerFormRule()
 	line := func(stem, v, why string) string {
-		return "  · " + stem + "[열쇠:관형사]\t" + ruleDeterminerForm + "\t" + v + "\t" + why
+		return "  · " + stem + "[ko:열쇠:관형사]\t" + ruleDeterminerForm + "\t" + v + "\t" + why
 	}
 	for _, c := range []struct {
 		sentence, word, plain, ruled, note string
 	}{
-		{"다른 사람이 왔다", "다른", "다르[열쇠:형용사]+(ㄴ)[꾸밈:ㄴ]", "다른[열쇠:관형사]", line("다른", "1.00", "통과")},
-		{"책과 그런 사람이 왔다", "그런", "그렇[열쇠:형용사]+(ㄴ)[꾸밈:ㄴ]", "그런[열쇠:관형사]", line("그런", "1.00", "통과")},
-		{"“다른 책이다", "다른", "다르[열쇠:형용사]+(ㄴ)[꾸밈:ㄴ]", "다른[열쇠:관형사]", line("다른", "1.00", "통과")},
-		{"책과 다른 사람이 왔다", "다른", "다르[열쇠:형용사]+(ㄴ)[꾸밈:ㄴ]", "다르[열쇠:형용사]+(ㄴ)[꾸밈:ㄴ]", line("다른", "-1.00", "기각: "+whyComparedBefore)},
+		{"다른 사람이 왔다", "다른", "다르[ko:열쇠:형용사]+(ㄴ)[ko:꾸밈:ㄴ]", "다른[ko:열쇠:관형사]", line("다른", "1.00", "통과")},
+		{"책과 그런 사람이 왔다", "그런", "그렇[ko:열쇠:형용사]+(ㄴ)[ko:꾸밈:ㄴ]", "그런[ko:열쇠:관형사]", line("그런", "1.00", "통과")},
+		{"“다른 책이다", "다른", "다르[ko:열쇠:형용사]+(ㄴ)[ko:꾸밈:ㄴ]", "다른[ko:열쇠:관형사]", line("다른", "1.00", "통과")},
+		{"책과 다른 사람이 왔다", "다른", "다르[ko:열쇠:형용사]+(ㄴ)[ko:꾸밈:ㄴ]", "다르[ko:열쇠:형용사]+(ㄴ)[ko:꾸밈:ㄴ]", line("다른", "-1.00", "기각: "+whyComparedBefore)},
 	} {
 		if got, _ := formFirst(t, c.sentence, c.word); got != c.plain {
 			t.Errorf("%s: %s with no rule is %s, want %s", c.sentence, c.word, got, c.plain)

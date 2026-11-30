@@ -14,7 +14,7 @@ func TestStreamNextBefore(t *testing.T) {
 
 	st := sentenceStream(t, "학생이 되었다", false, afterComplementRule())
 	first, _ := st.Next()
-	if begun(st) != 1 || len(st.queue) != 0 || first.Nodes[0].Contest.Branches[0].String() != "학생[열쇠:체언]+이[주격:이]" {
+	if begun(st) != 1 || len(st.queue) != 0 || first.Nodes[0].Contest.Branches[0].String() != "학생[ko:열쇠:체언]+이[ko:주격:이]" {
 		t.Fatal("not read on", begun(st))
 	}
 	second, _ := st.Next()
@@ -25,7 +25,7 @@ func TestStreamNextBefore(t *testing.T) {
 	raise := sentenceRuleOf("보격", 1, waitingComplementRule().about, nil, listed("보격", rule.ListSelfLast, []string{"보격:이"}), nil, "")
 	both := sentenceStream(t, "학생이 되었다", false, raise, afterComplementRule())
 	first, _ = both.Next()
-	if begun(both) != 1 || first.Nodes[0].Contest.Branches[0].String() != "학생[열쇠:체언]+이[보격:이]" {
+	if begun(both) != 1 || first.Nodes[0].Contest.Branches[0].String() != "학생[ko:열쇠:체언]+이[ko:보격:이]" {
 		t.Fatal("raised and sent alone")
 	}
 	second, _ = both.Next()

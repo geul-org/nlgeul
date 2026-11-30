@@ -13,8 +13,8 @@ func TestReaderStreamSun(t *testing.T) {
 		t.Fatal(err)
 	}
 	for in, want := range map[string]string{
-		"먹을 순 없다": "\n수[의존명사:수]+(는)[보조사:는]\n",
-		"먹는 건 사과": "\n거[의존명사:거]+(는)[보조사:는]\n",
+		"먹을 순 없다": "\n수[ko:의존명사:수]+(는)[ko:보조사:는]\n",
+		"먹는 건 사과": "\n거[ko:의존명사:거]+(는)[ko:보조사:는]\n",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %q\n%s", in, want, got)

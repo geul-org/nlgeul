@@ -13,14 +13,14 @@ func TestReaderStreamSpokenParticles(t *testing.T) {
 		t.Fatal(err)
 	}
 	for in, want := range map[string]string{
-		"나무루 가다": "\n나무[열쇠:체언]+루[부사격:로]\n",
-		"길루 가다":  "\n길[열쇠:체언]+루[부사격:로]\n",
+		"나무루 가다": "\n나무[ko:열쇠:체언]+루[ko:부사격:로]\n",
+		"길루 가다":  "\n길[ko:열쇠:체언]+루[ko:부사격:로]\n",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %q\n%s", in, want, got)
 		}
 	}
-	for in, not := range map[string]string{"집루 가다": "루[부사격:로]", "뷁루 가다": "루[부사격:로]"} {
+	for in, not := range map[string]string{"집루 가다": "루[ko:부사격:로]", "뷁루 가다": "루[ko:부사격:로]"} {
 		if got := streamText(r, in); strings.Contains(got, not) {
 			t.Errorf("%s: %q where the standard particle does not stand\n%s", in, not, got)
 		}

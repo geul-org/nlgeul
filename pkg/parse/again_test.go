@@ -28,11 +28,11 @@ func TestAgain(t *testing.T) {
 	r, _ := New(Options{})
 	seen := 0
 	for _, line := range netLines(r, "한건") {
-		if !strings.Contains(line, " 거[의존명사:거]+(는)[보조사:는]") {
+		if !strings.Contains(line, " 거[ko:의존명사:거]+(는)[ko:보조사:는]") {
 			continue
 		}
 		seen++
-		if !strings.Contains(line, "+(ㄴ)[꾸밈:ㄴ] 거[의존명사:거]") {
+		if !strings.Contains(line, "+(ㄴ)[ko:꾸밈:ㄴ] 거[ko:의존명사:거]") {
 			t.Error("거+(는) after a word that does not end in a modifying closing: " + line)
 		}
 	}

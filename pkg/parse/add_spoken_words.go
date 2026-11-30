@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what addSpokenWords — the key of every row of the table of closed-set words written as they are spoken (그리구 for 그리고), in the order of the written forms: the entry of the standard word under the written form, with the standard word's name, graph, kinds and what its set takes, so that the word is printed with the letters as they stand and the standard name (그리구[접속 부사:그리고]); a row whose standard word is no closed-set word makes none
+//ff:what addSpokenWords — the key of every row of the table of closed-set words written as they are spoken (그리구 for 그리고), in the order of the written forms: the entry of the standard word under the written form, with the standard word's name, graph, kinds and what its set takes, so that the word is printed with the letters as they stand and the standard name (그리구[ko:접속 부사:그리고]); a row whose standard word is no closed-set word makes none
 package parse
 
 import "sort"

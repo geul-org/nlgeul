@@ -8,15 +8,15 @@ func TestTableDeterminerRuleStream(t *testing.T) {
 	ix := streamReader(t, "words-alone.tsv").ix
 	r := tableDeterminerRule(ix.lex, ix.closed)
 	line := func(v, why string) string {
-		return "  · 총[열쇠:관형사]\t" + ruleTableDeterminer + "\t" + v + "\t" + why
+		return "  · 총[ko:열쇠:관형사]\t" + ruleTableDeterminer + "\t" + v + "\t" + why
 	}
 	for _, c := range []struct {
 		sentence, ruled, note string
 	}{
-		{"총 비용이 좋다", "총[열쇠:관형사]", line("1.00", "통과")},
-		{"비용이 총 좋다", "총[열쇠:체언]", line("-1.00", "기각: "+whyNoModifiableNext)},
+		{"총 비용이 좋다", "총[ko:열쇠:관형사]", line("1.00", "통과")},
+		{"비용이 총 좋다", "총[ko:열쇠:체언]", line("-1.00", "기각: "+whyNoModifiableNext)},
 	} {
-		if got, _ := aloneFirst(t, c.sentence, "총"); got != "총[열쇠:체언]" {
+		if got, _ := aloneFirst(t, c.sentence, "총"); got != "총[ko:열쇠:체언]" {
 			t.Errorf("%s: 총 with no rule is %s", c.sentence, got)
 		}
 		got, notes := aloneFirst(t, c.sentence, "총", r)

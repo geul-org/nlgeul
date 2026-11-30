@@ -9,7 +9,7 @@ import (
 
 func TestRaisedForce(t *testing.T) {
 	n := firstNode(t, "학생이")
-	subj, _ := branchNamed(n, "학생[열쇠:체언]+이[주격:이]")
+	subj, _ := branchNamed(n, "학생[ko:열쇠:체언]+이[ko:주격:이]")
 	verdict, pref, score := subj.Verdict, subj.Pref, subj.scores[0].verdict
 	m := 2/(1+forceUngrammatical) - 1
 	one := lift{span: n.Span, word: subj.String(), force: forceUngrammatical}
@@ -27,7 +27,7 @@ func TestRaisedForce(t *testing.T) {
 	if !almost(two.Verdict, verdict*m*m) || !almost(two.scores[0].verdict, score*m*m) || two.Pref != pref+1 {
 		t.Fatal(two.Verdict, two.Pref)
 	}
-	other := lift{span: n.Span, word: "학생[열쇠:체언]+이[보격:이]", force: forceUngrammatical}
+	other := lift{span: n.Span, word: "학생[ko:열쇠:체언]+이[ko:보격:이]", force: forceUngrammatical}
 	if same := raised(subj, []lift{other, {span: n.Span, word: subj.String()}}); same.Verdict != verdict || &same.scores[0] != &subj.scores[0] {
 		t.Fatal("a rebuttal of another candidate or a force of 0 changes nothing")
 	}

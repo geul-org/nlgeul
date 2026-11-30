@@ -33,7 +33,7 @@ func TestStreamRedoAgain(t *testing.T) {
 	}
 
 	raised := redoWaysRuled(t, r, []sentenceRule{honorRule()}, 3)
-	if len(raised) != 3 || raised[0].Nodes[0].Contest.Branches[0].String() != "들어가신[추정:용언]+다[맺음:다]" || segmentLine(raised[0]) != want[0] {
+	if len(raised) != 3 || raised[0].Nodes[0].Contest.Branches[0].String() != "들어가신[ko:추정:용언]+다[ko:맺음:다]" || segmentLine(raised[0]) != want[0] {
 		t.Fatal("the lift puts 들어가신+다 first", raised[0].Nodes[0].Contest.Branches[0].String())
 	}
 	ruled := r.Stream(redoText)
@@ -41,7 +41,7 @@ func TestStreamRedoAgain(t *testing.T) {
 	ruled.Next()
 	ruled.Next()
 	sent, _ := ruled.Next()
-	if sent.Lambda != raised[0].Lambda || sent.Nodes[0].Contest.Branches[0].String() != "들어가신[추정:용언]+다[맺음:다]" || len(ruled.sent[2].lifts) == 0 {
+	if sent.Lambda != raised[0].Lambda || sent.Nodes[0].Contest.Branches[0].String() != "들어가신[ko:추정:용언]+다[ko:맺음:다]" || len(ruled.sent[2].lifts) == 0 {
 		t.Fatal("Next sends it raised", sent.Lambda, raised[0].Lambda)
 	}
 	for k := 1; k < 3; k++ {
@@ -50,7 +50,7 @@ func TestStreamRedoAgain(t *testing.T) {
 			t.Fatal("way", k, segmentLine(seg), seg.Lambda, raised[k].Lambda)
 		}
 	}
-	if re := ruled.redone; len(re.lifts) != len(ruled.sent[2].lifts) || re.out[0].Nodes[0].Contest.Branches[0].String() != "들어가신[추정:용언]+다[맺음:다]" || re.out[0].Lambda != sent.Lambda {
+	if re := ruled.redone; len(re.lifts) != len(ruled.sent[2].lifts) || re.out[0].Nodes[0].Contest.Branches[0].String() != "들어가신[ko:추정:용언]+다[ko:맺음:다]" || re.out[0].Lambda != sent.Lambda {
 		t.Fatal("the stretch read again holds the lift", re.lifts)
 	}
 }

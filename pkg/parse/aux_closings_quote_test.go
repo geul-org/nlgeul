@@ -12,18 +12,18 @@ func TestAuxClosingsQuote(t *testing.T) {
 	r.ix.lex["좋"] = word{kinds: kindAdj, count: 50, by: [8]int{0, 0, 50}}
 	r.ix.lex["떠나"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
 	for in, want := range map[string]string{
-		"좋다고만":  "좋[열쇠:형용사]+다고[맺음:다고]+만[보조사:만]",
-		"가자고는":  "가[열쇠:동사]+자고[맺음:자고]+는[보조사:는]",
-		"먹느냐고도": "먹[열쇠:동사]+느냐고[맺음:느냐고]+도[보조사:도]",
-		"떠난다고는": "떠나[열쇠:동사]+(ㄴ)다고[맺음:ㄴ다고]+는[보조사:는]",
-		"먹는다고도": "먹[열쇠:동사]+는다고[맺음:는다고]+도[보조사:도]",
+		"좋다고만":  "좋[ko:열쇠:형용사]+다고[ko:맺음:다고]+만[ko:보조사:만]",
+		"가자고는":  "가[ko:열쇠:동사]+자고[ko:맺음:자고]+는[ko:보조사:는]",
+		"먹느냐고도": "먹[ko:열쇠:동사]+느냐고[ko:맺음:느냐고]+도[ko:보조사:도]",
+		"떠난다고는": "떠나[ko:열쇠:동사]+(ㄴ)다고[ko:맺음:ㄴ다고]+는[ko:보조사:는]",
+		"먹는다고도": "먹[ko:열쇠:동사]+는다고[ko:맺음:는다고]+도[ko:보조사:도]",
 	} {
 		if got := flatNodes(r, in, true); len(got) != 1 || !strings.HasSuffix(got[0], "} "+want) {
 			t.Errorf("%s: want %s first\n%v", in, want, got)
 		}
 	}
 	r.ix.lex["학생"] = word{kinds: kindNominal, count: 50, by: [8]int{50}}
-	if got := flatNodes(r, "학생이라고는", true); len(got) != 1 || !strings.HasSuffix(got[0], "} 학생[열쇠:체언]+이라고[부사격:이라고]+는[보조사:는]") {
+	if got := flatNodes(r, "학생이라고는", true); len(got) != 1 || !strings.HasSuffix(got[0], "} 학생[ko:열쇠:체언]+이라고[ko:부사격:이라고]+는[ko:보조사:는]") {
 		t.Fatal(got)
 	}
 }

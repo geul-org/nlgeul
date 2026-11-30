@@ -10,7 +10,7 @@ func TestGrowTypo(t *testing.T) {
 	tl := sc.typoCandidates(nil, "역활", tail{start: 2})[0]
 	e := sc.stepsOf(0, 2, tl)[0]
 	got := sc.growTypo(nil, kept, tl, e, 0, 2)
-	if len(got) != 3 || got[0].prev != kept[0] || got[2].prev != kept[2] || got[0].last.sig != "역할[열쇠:체언,오타정정:역활]" || sc.detEnds[2] {
+	if len(got) != 3 || got[0].prev != kept[0] || got[2].prev != kept[2] || got[0].last.sig != "역할[ko:열쇠:체언,오타정정:역활]" || sc.detEnds[2] {
 		t.Fatal("a nominal grows every candidate", got)
 	}
 	dead := e
@@ -37,7 +37,7 @@ func TestGrowTypo(t *testing.T) {
 	}
 	e = alone.stepsOf(0, 3, candidates[0])[0]
 	got = alone.growTypo(nil, kept, candidates[0], e, 0, 3)
-	if len(got) != 1 || got[0].prev != kept[0] || got[0].last.sig != "아이고[열쇠:감탄사,오타정정:아이구]" {
+	if len(got) != 1 || got[0].prev != kept[0] || got[0].last.sig != "아이고[ko:열쇠:감탄사,오타정정:아이구]" {
 		t.Fatal("a right form that only stands alone grows only the candidates that end in no modifying closing and no determiner", got)
 	}
 }

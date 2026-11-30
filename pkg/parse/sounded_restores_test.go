@@ -29,14 +29,14 @@ func TestSoundedRestores(t *testing.T) {
 	r.ix.lex["던지"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
 	r.ix.lex["지"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
 	r.ix.lex["저"] = word{kinds: kindNominal, count: 50, by: [8]int{50}}
-	if got := streamText(r, "던저"); !strings.Contains(got, "던지[열쇠:동사]+(어)[맺음:어(합침)]") {
+	if got := streamText(r, "던저"); !strings.Contains(got, "던지[ko:열쇠:동사]+(어)[ko:맺음:어(합침)]") {
 		t.Fatal("던저\n" + got)
 	}
-	if got := streamText(r, "던젔다"); !strings.Contains(got, "던지[열쇠:동사]+(었)[선어말:ㅆ]+다[맺음:다]") {
+	if got := streamText(r, "던젔다"); !strings.Contains(got, "던지[ko:열쇠:동사]+(었)[ko:선어말:ㅆ]+다[ko:맺음:다]") {
 		t.Fatal("던젔다\n" + got)
 	}
 	got := streamText(r, "저")
-	if noun, verb := strings.Index(got, "저[열쇠:체언]"), strings.Index(got, "지[열쇠:동사]+(어)[맺음:어(합침)]"); noun < 0 || verb < noun {
+	if noun, verb := strings.Index(got, "저[ko:열쇠:체언]"), strings.Index(got, "지[ko:열쇠:동사]+(어)[ko:맺음:어(합침)]"); noun < 0 || verb < noun {
 		t.Fatal("저 the pronoun before 지+어\n" + got)
 	}
 }

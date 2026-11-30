@@ -1,5 +1,5 @@
 //ff:func feature=parse type=rule control=iteration dimension=1
-//ff:what TestBoundTableRule — the rule is named as the trace prints it, adds bonusOverWhole, waits for nothing, and speaks of a candidate that reads its stem as a noun of the word table whose letters are one of the words given, with a marker after it (리+가, 바+를), not the bare noun (리), not a longer noun (리가), not the dependent noun of the closed set (수[의존명사:수]+도) and not another noun (측+은)
+//ff:what TestBoundTableRule — the rule is named as the trace prints it, adds bonusOverWhole, waits for nothing, and speaks of a candidate that reads its stem as a noun of the word table whose letters are one of the words given, with a marker after it (리+가, 바+를), not the bare noun (리), not a longer noun (리가), not the dependent noun of the closed set (수[ko:의존명사:수]+도) and not another noun (측+은)
 package parse
 
 import (

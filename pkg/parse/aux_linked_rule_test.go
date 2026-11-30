@@ -10,8 +10,8 @@ import (
 
 func TestAuxLinkedRule(t *testing.T) {
 	brs, _ := auxLinkedLast(t, "있다", false, false)
-	aux := auxLinkedPick(t, brs, "있[보조 용언:있]+다[맺음:다]")
-	main := auxLinkedPick(t, brs, "있[열쇠:동사]+다[맺음:다]")
+	aux := auxLinkedPick(t, brs, "있[ko:보조 용언:있]+다[ko:맺음:다]")
+	main := auxLinkedPick(t, brs, "있[ko:열쇠:동사]+다[ko:맺음:다]")
 	r := auxLinkedRule([]string{"있", "보"})
 	if r.name != ruleAuxLinked || r.bonus != bonusOverCount || r.waits != nil || r.graph == nil {
 		t.Fatalf("%+v", r)
@@ -21,7 +21,7 @@ func TestAuxLinkedRule(t *testing.T) {
 	}
 	st := sentenceStream(t, "", true, r)
 	line := func(v, why string) string {
-		return "  · 있[보조 용언:있]+다[맺음:다]\t" + ruleAuxLinked + "\t" + v + "\t" + why
+		return "  · 있[ko:보조 용언:있]+다[ko:맺음:다]\t" + ruleAuxLinked + "\t" + v + "\t" + why
 	}
 	for _, c := range []struct {
 		before []rule.Near

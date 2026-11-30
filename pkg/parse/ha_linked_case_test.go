@@ -28,7 +28,7 @@ func TestHaLinkedRuleCase(t *testing.T) {
 			t.Errorf("%s: %v, want %v", c.name, got, c.want)
 		}
 	}
-	verb := "하[열쇠:동사]+지만[맺음:지만]"
+	verb := "하[ko:열쇠:동사]+지만[ko:맺음:지만]"
 	if got, _ := ruledFirst(t, "words-ha-linked.tsv", "돈이 있어야 하지만", "하지만", r); got != verb {
 		t.Errorf("하지만 after -어야 is %s, want %s", got, verb)
 	}

@@ -19,9 +19,9 @@ func TestAskClosingsWonder(t *testing.T) {
 	}
 	r, _ := New(Options{Words: "testdata/words.tsv"})
 	for in, want := range map[string]string{
-		"갔을는지도":  "가[열쇠:동사]+(았)[선어말:ㅆ]+을는지[맺음:을는지]+도[보조사:도]",
-		"갈는지를":   "가[열쇠:동사]+(ㄹ)는지[맺음:ㄹ는지]+를[목적격:를]",
-		"먹었을는지가": "먹[열쇠:동사]+었[선어말:었]+을는지[맺음:을는지]+가[주격:가]",
+		"갔을는지도":  "가[ko:열쇠:동사]+(았)[ko:선어말:ㅆ]+을는지[ko:맺음:을는지]+도[ko:보조사:도]",
+		"갈는지를":   "가[ko:열쇠:동사]+(ㄹ)는지[ko:맺음:ㄹ는지]+를[ko:목적격:를]",
+		"먹었을는지가": "먹[ko:열쇠:동사]+었[ko:선어말:었]+을는지[ko:맺음:을는지]+가[ko:주격:가]",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %s\n%s", in, want, got)

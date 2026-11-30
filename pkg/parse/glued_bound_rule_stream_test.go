@@ -5,11 +5,11 @@ package parse
 import "testing"
 
 func TestGluedBoundRuleStream(t *testing.T) {
-	const table, sentence, apart = "words-bound-table.tsv", "패소자가 부담한다", "자[열쇠:체언]+가[주격:가]"
-	if got, _ := tableFirst(t, table, sentence, "자가"); got != "자가[열쇠:체언]" {
+	const table, sentence, apart = "words-bound-table.tsv", "패소자가 부담한다", "자[ko:열쇠:체언]+가[ko:주격:가]"
+	if got, _ := tableFirst(t, table, sentence, "자가"); got != "자가[ko:열쇠:체언]" {
 		t.Fatalf("with no rule: %s", got)
 	}
-	if got, _ := tableFirst(t, table, sentence, "자가", gluedShortRule()); got != "자가[열쇠:체언]" {
+	if got, _ := tableFirst(t, table, sentence, "자가", gluedShortRule()); got != "자가[ko:열쇠:체언]" {
 		t.Fatalf("with gluedShortRule alone: %s", got)
 	}
 	got, notes := tableFirst(t, table, sentence, "자가", gluedShortRule(), gluedBoundRule(tableBound))

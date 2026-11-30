@@ -41,10 +41,10 @@ func TestMajiTails(t *testing.T) {
 	r.ix.lex["말"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
 	r.ix.lex["아니하"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
 	text := streamText(r, "마지아니하였다")
-	if !strings.Contains(text, "\n말[열쇠:동사]+지[맺음:지] 아니하[열쇠:동사]+였[선어말:였]+다[맺음:다]\n") {
+	if !strings.Contains(text, "\n말[ko:열쇠:동사]+지[ko:맺음:지] 아니하[ko:열쇠:동사]+였[ko:선어말:였]+다[ko:맺음:다]\n") {
 		t.Fatal("마지아니하였다\n" + text)
 	}
-	if text = streamText(r, "마지막"); strings.Contains(text, "말[열쇠:동사]+지[맺음:지]") {
+	if text = streamText(r, "마지막"); strings.Contains(text, "말[ko:열쇠:동사]+지[ko:맺음:지]") {
 		t.Fatal("마지막\n" + text)
 	}
 }

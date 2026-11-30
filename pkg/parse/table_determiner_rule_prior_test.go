@@ -8,15 +8,15 @@ func TestTableDeterminerRulePrior(t *testing.T) {
 	ix := streamReader(t, "words-prior.tsv").ix
 	rules := []sentenceRule{tableDeterminerRule(ix.lex, ix.closed), priorNounRule(ix.lex)}
 	line := func(v, why string) string {
-		return "  · 전[열쇠:관형사]\t" + ruleTableDeterminer + "\t" + v + "\t" + why
+		return "  · 전[ko:열쇠:관형사]\t" + ruleTableDeterminer + "\t" + v + "\t" + why
 	}
 	for _, c := range []struct {
 		sentence, ruled, note string
 	}{
-		{"먹기 전 사람", "전[열쇠:체언]", line("-1.00", "기각: "+whyPriorBefore)},
-		{"3년 전 사람", "전[열쇠:체언]", line("-1.00", "기각: "+whyPriorBefore)},
-		{"발병 전 사람", "전[열쇠:체언]", line("-1.00", "기각: "+whyActionBefore)},
-		{"사람 전 사람", "전[열쇠:관형사]", line("1.00", "통과")},
+		{"먹기 전 사람", "전[ko:열쇠:체언]", line("-1.00", "기각: "+whyPriorBefore)},
+		{"3년 전 사람", "전[ko:열쇠:체언]", line("-1.00", "기각: "+whyPriorBefore)},
+		{"발병 전 사람", "전[ko:열쇠:체언]", line("-1.00", "기각: "+whyActionBefore)},
+		{"사람 전 사람", "전[ko:열쇠:관형사]", line("1.00", "통과")},
 	} {
 		got, notes := ruledFirst(t, "words-prior.tsv", c.sentence, "전", rules...)
 		if got != c.ruled {

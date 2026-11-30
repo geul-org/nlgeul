@@ -8,15 +8,15 @@ func TestGluedNominalRuleStream(t *testing.T) {
 	ix := streamReader(t, "words-compound.tsv").ix
 	r := gluedNominalRule(ix.lex, ix.closed)
 	line := func(v, why string) string {
-		return "  · 전[열쇠:체언]\t" + ruleGluedNominal + "\t" + v + "\t" + why
+		return "  · 전[ko:열쇠:체언]\t" + ruleGluedNominal + "\t" + v + "\t" + why
 	}
 	for _, c := range []struct {
 		sentence, ruled, note string
 	}{
-		{"발병전 학교에 가다", "전[열쇠:체언]", line("1.00", "통과")},
-		{"발병 전 학교에 가다", "전[열쇠:관형사]", line("-1.00", "기각: "+whyApartBefore)},
+		{"발병전 학교에 가다", "전[ko:열쇠:체언]", line("1.00", "통과")},
+		{"발병 전 학교에 가다", "전[ko:열쇠:관형사]", line("-1.00", "기각: "+whyApartBefore)},
 	} {
-		if got, _ := ruledFirst(t, "words-compound.tsv", c.sentence, "전"); got != "전[열쇠:관형사]" {
+		if got, _ := ruledFirst(t, "words-compound.tsv", c.sentence, "전"); got != "전[ko:열쇠:관형사]" {
 			t.Errorf("%s: 전 with no rule is %s", c.sentence, got)
 		}
 		got, notes := ruledFirst(t, "words-compound.tsv", c.sentence, "전", r)

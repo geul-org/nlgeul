@@ -13,15 +13,15 @@ func TestReaderStreamNamed(t *testing.T) {
 		t.Fatal(err)
 	}
 	for in, want := range map[string]string{
-		"간다면야": "\n가[열쇠:동사]+(ㄴ)다면[맺음:ㄴ다면]+야[보조사:야]\n",
-		"먹겠다야": "\n먹[열쇠:동사]+겠[선어말:겠]+다[맺음:다]+야[보조사:야]\n",
-		"학교라야": "\n학교[열쇠:체언]+(이)[서술격:이(빠짐)]+라[맺음:라]+야[보조사:야]\n",
+		"간다면야": "\n가[ko:열쇠:동사]+(ㄴ)다면[ko:맺음:ㄴ다면]+야[ko:보조사:야]\n",
+		"먹겠다야": "\n먹[ko:열쇠:동사]+겠[ko:선어말:겠]+다[ko:맺음:다]+야[ko:보조사:야]\n",
+		"학교라야": "\n학교[ko:열쇠:체언]+(이)[ko:서술격:이(빠짐)]+라[ko:맺음:라]+야[ko:보조사:야]\n",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %q\n%s", in, want, got)
 		}
 	}
-	if got := streamText(r, "먹음야"); strings.Contains(got, "야[보조사:야]") {
+	if got := streamText(r, "먹음야"); strings.Contains(got, "야[ko:보조사:야]") {
 		t.Fatal("야 after a naming closing\n" + got)
 	}
 }

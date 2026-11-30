@@ -13,20 +13,20 @@ func TestAddParticlesQuoteGo(t *testing.T) {
 		text, piece string
 		want        bool
 	}{
-		{"\"곰이다\"고 한다", "\n+고[부사격:고]\n", true}, {"\"곰이다\"고 한다", "\n+고[맺음:고]\n", true},
-		{"'곰'고 '물'이다", "\n+고[부사격:고]\n", true}, {"'곰'고 '물'이다", "\n+고[맺음:고]\n", true},
-		{"\"곰이다\"고는 한다", "\n+고[부사격:고]+는[보조사:는]\n", true},
-		{"곰이다“고 한다", "\n+고[부사격:고]\n", true},
-		{"(곰이다)고 한다", "[부사격:고]", false}, {"(곰이다)고 한다", "\n+고[맺음:고]\n", true},
-		{"\"곰이다\" 고 한다", "[부사격:고]", false},
-		{"곰이다고 한다", "[부사격:고]", false},
+		{"\"곰이다\"고 한다", "\n+고[ko:부사격:고]\n", true}, {"\"곰이다\"고 한다", "\n+고[ko:맺음:고]\n", true},
+		{"'곰'고 '물'이다", "\n+고[ko:부사격:고]\n", true}, {"'곰'고 '물'이다", "\n+고[ko:맺음:고]\n", true},
+		{"\"곰이다\"고는 한다", "\n+고[ko:부사격:고]+는[ko:보조사:는]\n", true},
+		{"곰이다“고 한다", "\n+고[ko:부사격:고]\n", true},
+		{"(곰이다)고 한다", "[ko:부사격:고]", false}, {"(곰이다)고 한다", "\n+고[ko:맺음:고]\n", true},
+		{"\"곰이다\" 고 한다", "[ko:부사격:고]", false},
+		{"곰이다고 한다", "[ko:부사격:고]", false},
 	} {
 		if got := streamText(r, c.text); strings.Contains(got, c.piece) != c.want {
 			t.Errorf("%s: %q, want %v\n%s", c.text, c.piece, c.want, got)
 		}
 	}
 	for _, c := range streamContests(r, "\"곰이다\"고 한다") {
-		if c.Text == "고" && c.Branches[0].String() != "+고[맺음:고]" {
+		if c.Text == "고" && c.Branches[0].String() != "+고[ko:맺음:고]" {
 			t.Errorf("the closing stays first: %q", c.Branches[0].String())
 		}
 	}

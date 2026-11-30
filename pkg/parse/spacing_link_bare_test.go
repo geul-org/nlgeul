@@ -5,7 +5,7 @@ package parse
 import "testing"
 
 func TestSpacingLinkBare(t *testing.T) {
-	const line = "반장[열쇠:체언] 겸[추정:체언] 총무[열쇠:체언]+(이)[서술격:이(빠짐)]+다[맺음:다]"
+	const line = "반장[ko:열쇠:체언] 겸[ko:추정:체언] 총무[ko:열쇠:체언]+(이)[ko:서술격:이(빠짐)]+다[ko:맺음:다]"
 	on, off := spacingReader(t, "words-spacing-bare.tsv", "45"), spacingReader(t, "words-spacing-bare.tsv")
 	if !branchLines(on, "반장겸총무다")[line] || branchLines(off, "반장겸총무다")[line] {
 		t.Fatal(branchLines(on, "반장겸총무다"))

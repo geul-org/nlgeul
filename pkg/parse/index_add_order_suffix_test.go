@@ -28,18 +28,18 @@ func TestAddOrderSuffix(t *testing.T) {
 		t.Fatal(err)
 	}
 	for in, want := range map[string]string{
-		"석 단째 높다": "\n단[열쇠:체언]+째[차례:째]\n",
-		"단째에 높다":  "\n단[열쇠:체언]+째[차례:째]+에[부사격:에]\n",
-		"두 그릇째다":  "\n그릇[열쇠:체언]+째[차례:째]+(이)[서술격:이(빠짐)]+다[맺음:다]\n",
-		"두 그릇째이다": "\n그릇[열쇠:체언]+째[차례:째]+이[서술격:이]+다[맺음:다]\n",
-		"3번째에 높다": "\n3[수:십진]+번[단위:번]+째[차례:째]+에[부사격:에]\n",
+		"석 단째 높다": "\n단[ko:열쇠:체언]+째[ko:차례:째]\n",
+		"단째에 높다":  "\n단[ko:열쇠:체언]+째[ko:차례:째]+에[ko:부사격:에]\n",
+		"두 그릇째다":  "\n그릇[ko:열쇠:체언]+째[ko:차례:째]+(이)[ko:서술격:이(빠짐)]+다[ko:맺음:다]\n",
+		"두 그릇째이다": "\n그릇[ko:열쇠:체언]+째[ko:차례:째]+이[ko:서술격:이]+다[ko:맺음:다]\n",
+		"3번째에 높다": "\n3[:수:십진]+번[ko:단위:번]+째[ko:차례:째]+에[ko:부사격:에]\n",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %q\n%s", in, want, got)
 		}
 	}
 	for _, in := range []string{"두 달째 높다", "뷁째 높다"} {
-		if got := streamText(r, in); strings.Contains(got, "+째[차례:째]") {
+		if got := streamText(r, in); strings.Contains(got, "+째[ko:차례:째]") {
 			t.Errorf("%s: 째 cut off a word of the table or a word it does not hold\n%s", in, got)
 		}
 	}
@@ -47,7 +47,7 @@ func TestAddOrderSuffix(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := streamText(bare, "단째에 높다"); strings.Contains(got, "단[열쇠:체언]+째") {
+	if got := streamText(bare, "단째에 높다"); strings.Contains(got, "단[ko:열쇠:체언]+째") {
 		t.Errorf("read with no word table\n%s", got)
 	}
 }

@@ -20,10 +20,10 @@ func TestReaderStreamBareUnit(t *testing.T) {
 		sentence, first string
 		bare            bool
 	}{
-		{"㎡당 비율이 높다", "㎡[단위:제곱미터]+당[접미:당]", true},
-		{"(㎡당 비율)", "㎡[단위:제곱미터]+당[접미:당]", true},
-		{"㎡당으로 높다", "㎡[단위:제곱미터]+당[접미:당]+으로[부사격:으로]", true},
-		{"3㎡당 비율", "3[수:십진]+㎡[단위:제곱미터]+당[접미:당]", false},
+		{"㎡당 비율이 높다", "㎡[:단위:제곱미터]+당[ko:접미:당]", true},
+		{"(㎡당 비율)", "㎡[:단위:제곱미터]+당[ko:접미:당]", true},
+		{"㎡당으로 높다", "㎡[:단위:제곱미터]+당[ko:접미:당]+으로[ko:부사격:으로]", true},
+		{"3㎡당 비율", "3[:수:십진]+㎡[:단위:제곱미터]+당[ko:접미:당]", false},
 		{"㎡ 비율", "", false},
 	}
 	for _, c := range cases {
@@ -31,7 +31,7 @@ func TestReaderStreamBareUnit(t *testing.T) {
 		if c.first != "" && strings.Count(all, c.first) < 2 {
 			t.Errorf("%s: %q is not read with and without a word table in\n%s", c.sentence, c.first, all)
 		}
-		if strings.Contains(all, "\n㎡[단위:제곱미터]+당[접미:당]") != c.bare {
+		if strings.Contains(all, "\n㎡[:단위:제곱미터]+당[ko:접미:당]") != c.bare {
 			t.Errorf("%s: a unit with no number read %v, want %v\n%s", c.sentence, !c.bare, c.bare, all)
 		}
 	}

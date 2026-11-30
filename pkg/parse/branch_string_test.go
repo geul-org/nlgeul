@@ -13,7 +13,7 @@ func TestBranchString(t *testing.T) {
 		{Parts: []Part{{Text: "마신", Stem: true}}, End: 6},
 		{Parts: []Part{{Text: "물", Stem: true}, {Text: "을", Name: Name{"목적격", "을"}}}, End: 8},
 	}}
-	if got := b.String(); got != "고양이[열쇠:체언]+가[주격:가] 마신 물+을[목적격:을]" {
+	if got := b.String(); got != "고양이[ko:열쇠:체언]+가[ko:주격:가] 마신 물+을[ko:목적격:을]" {
 		t.Fatalf("got %q", got)
 	}
 	if got := (Branch{}).String(); got != "" {

@@ -40,10 +40,10 @@ func TestEuDrops(t *testing.T) {
 	r.ix.lex["따르"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
 	r.ix.lex["나오"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
 	text := streamText(r, "따라나왔다")
-	if !strings.Contains(text, "\n따르[열쇠:동사]+(아)[맺음:어(합침)] 나오[열쇠:동사]+(았)[선어말:ㅆ]+다[맺음:다]\n") {
+	if !strings.Contains(text, "\n따르[ko:열쇠:동사]+(아)[ko:맺음:어(합침)] 나오[ko:열쇠:동사]+(았)[ko:선어말:ㅆ]+다[ko:맺음:다]\n") {
 		t.Fatal("따라나왔다\n" + text)
 	}
-	if text = streamText(r, "가나왔다"); strings.Contains(text, "가[열쇠:동사]+(아)[맺음:어(합침)] ") {
+	if text = streamText(r, "가나왔다"); strings.Contains(text, "가[ko:열쇠:동사]+(아)[ko:맺음:어(합침)] ") {
 		t.Fatal("no 가+아 inside a unit\n" + text)
 	}
 }

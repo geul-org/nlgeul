@@ -14,7 +14,7 @@ func TestWindowLongWord(t *testing.T) {
 		text := windowText(2) + strings.Repeat("물", k) + word + "을마신다" + windowText(2)
 		kept := false
 		for _, line := range flatNodes(r, text, true) {
-			kept = kept || strings.Contains(line, word+"[열쇠:체언]")
+			kept = kept || strings.Contains(line, word+"[ko:열쇠:체언]")
 		}
 		if !kept {
 			t.Fatal(k, "the long word is cut")

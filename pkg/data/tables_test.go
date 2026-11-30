@@ -25,6 +25,7 @@ func TestTables(t *testing.T) {
 		"han-numerals":      1,
 		"hangul-numerals":   1,
 		"english-numerals":  1,
+		"systems":           3,
 	}
 	empty := map[string]bool{"case-exceptions": true, "special-etc": true}
 	entries, err := fs.ReadDir(held, ".")

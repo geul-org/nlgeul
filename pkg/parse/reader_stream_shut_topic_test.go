@@ -9,7 +9,7 @@ import (
 )
 
 func TestReaderStreamShutTopic(t *testing.T) {
-	const in, topic, noun = "\"소득\"이란 다음을 말한다", "+이란[보조사:이란]", "이란[열쇠:체언]"
+	const in, topic, noun = "\"소득\"이란 다음을 말한다", "+이란[ko:보조사:이란]", "이란[ko:열쇠:체언]"
 	got, notes := shutTopicBranches(t, in, "이란", true)
 	plain, _ := shutTopicBranches(t, in, "이란", false)
 	if len(got) == 0 || got[0].String() != topic || len(plain) == 0 || plain[0].String() != noun {
@@ -28,7 +28,7 @@ func TestReaderStreamShutTopic(t *testing.T) {
 	if !strings.Contains(strings.Join(notes, "\n"), topic+"\t"+ruleShutTopic+"\t1.00\t통과") {
 		t.Errorf("no 통과 line of %s in\n%s", ruleShutTopic, strings.Join(notes, "\n"))
 	}
-	const bare, cand = "소득이란 다음을 말한다", "소득[열쇠:체언]+이란[보조사:이란]"
+	const bare, cand = "소득이란 다음을 말한다", "소득[ko:열쇠:체언]+이란[ko:보조사:이란]"
 	got, notes = shutTopicBranches(t, bare, "소득이란", true)
 	plain, _ = shutTopicBranches(t, bare, "소득이란", false)
 	a, found := quotedPref(got, cand)

@@ -11,7 +11,7 @@ func TestPartLabelGuess(t *testing.T) {
 			t.Fatal(form, p.Label(), p.Known())
 		}
 	}
-	if p := (Part{Text: "zz", Name: Name{"추정", "단위"}}); p.Label() != "추정:단위" || !p.Known() {
+	if p := (Part{Text: "zz", Name: Name{"추정", "단위"}}); p.Label() != "ko:추정:단위" || !p.Known() {
 		t.Fatal("a marker guessed a unit", p.Label())
 	}
 }

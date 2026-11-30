@@ -26,18 +26,18 @@ func TestAskClosingsQuestion(t *testing.T) {
 	r.ix.lex["옳"] = word{kinds: kindAdj, count: 50, by: [8]int{0, 0, 50}}
 	r.ix.lex["버티"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
 	for in, want := range map[string]string{
-		"옳으냐에":  "옳[열쇠:형용사]+으[이음:으]+냐[맺음:냐]+에[부사격:에]",
-		"버티느냐가": "버티[열쇠:동사]+느냐[맺음:느냐]+가[주격:가]",
-		"하느냐를":  "하[열쇠:동사]+느냐[맺음:느냐]+를[목적격:를]",
-		"가느냐도":  "가[열쇠:동사]+느냐[맺음:느냐]+도[보조사:도]",
-		"가는가에":  "가[열쇠:동사]+는가[맺음:는가]+에[부사격:에]",
-		"가느냐로":  "가[열쇠:동사]+느냐[맺음:느냐]+로[부사격:로]",
+		"옳으냐에":  "옳[ko:열쇠:형용사]+으[ko:이음:으]+냐[ko:맺음:냐]+에[ko:부사격:에]",
+		"버티느냐가": "버티[ko:열쇠:동사]+느냐[ko:맺음:느냐]+가[ko:주격:가]",
+		"하느냐를":  "하[ko:열쇠:동사]+느냐[ko:맺음:느냐]+를[ko:목적격:를]",
+		"가느냐도":  "가[ko:열쇠:동사]+느냐[ko:맺음:느냐]+도[ko:보조사:도]",
+		"가는가에":  "가[ko:열쇠:동사]+는가[ko:맺음:는가]+에[ko:부사격:에]",
+		"가느냐로":  "가[ko:열쇠:동사]+느냐[ko:맺음:느냐]+로[ko:부사격:로]",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %s\n%s", in, want, got)
 		}
 	}
-	if got := streamText(r, "옳은가에"); !strings.Contains(got, "옳[열쇠:형용사]+은가[맺음:은가]+에[부사격:에]") {
+	if got := streamText(r, "옳은가에"); !strings.Contains(got, "옳[ko:열쇠:형용사]+은가[ko:맺음:은가]+에[ko:부사격:에]") {
 		t.Fatal("은가 takes a particle as 는가 does\n" + got)
 	}
 }
