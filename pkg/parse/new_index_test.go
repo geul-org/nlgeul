@@ -1,5 +1,5 @@
 //ff:func feature=parse type=rule control=iteration dimension=1
-//ff:what TestNewIndex — the index holds the words, particles, closings and slots, and a new word's verdict is the low positive 2/(1+forceNew)-1; with a word table its keys and layers are set, a table that cannot be read is an error, and so is a spacing rule that is not one of SpacingArticles; with a word table the new word's graph turns down a stem that ends in ㅆ with markers after it (떨어졌 before a predicate tail or particles), without one it does not, and it keeps 1/3 for such a stem with no marker (TailBare or none) and for a stem of another final consonant or none (곰갓, 떨어지); with a word table a graph the case exception table names that is no marker graph is an error, without one it is not asked
+//ff:what TestNewIndex — the index holds the words, particles, closings and slots, and a new word's verdict is the low positive 2/(1+forceNew)-1; with a word table its keys and layers are set, a word table or a misses table that cannot be read is an error, and so is a spacing rule that is not one of SpacingArticles; with a word table the new word's graph turns down a stem that ends in ㅆ with markers after it (떨어졌 before a predicate tail or particles), without one it does not, and it keeps 1/3 for such a stem with no marker (TailBare or none) and for a stem of another final consonant or none (곰갓, 떨어지); with a word table a graph the case exception table names that is no marker graph is an error, without one it is not asked
 package parse
 
 import (
@@ -21,6 +21,9 @@ func TestNewIndex(t *testing.T) {
 	}
 	if _, err := newIndex(Options{Words: "testdata/none.tsv"}); err == nil {
 		t.Fatal("a missing word table accepted")
+	}
+	if _, err := newIndex(Options{Misses: "testdata/none.tsv"}); err == nil {
+		t.Fatal("a missing misses table accepted")
 	}
 	if _, err := newIndex(Options{Spacing: []string{"99"}}); err == nil {
 		t.Fatal("a spacing rule that is not one accepted")

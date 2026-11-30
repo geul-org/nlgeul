@@ -25,5 +25,5 @@ func (sc *scan) modifiesAt(b, k, j int) bool {
 	if sc.ix.lex[left].kinds&kindAdverb != 0 && sc.readsAs(k, j, func(r stemCandidate) bool { return r.kind&kindAdverb != 0 }) {
 		return true
 	}
-	return onsetOfAny(sc.s[k], boundForms) && sc.adnFormAt(b, k) && sc.readsAs(k, j, func(r stemCandidate) bool { return slices.Contains(adnOnto, r.stem) })
+	return onsetOfAny(sc.s[k], sc.ix.boundForms) && sc.adnFormAt(b, k) && sc.readsAs(k, j, func(r stemCandidate) bool { return slices.Contains(adnOnto, r.stem) })
 }

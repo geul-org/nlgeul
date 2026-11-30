@@ -8,7 +8,7 @@ import (
 )
 
 func TestReaderStreamTypoClosing(t *testing.T) {
-	r, err := New(Options{Words: "testdata/words-typo.tsv"})
+	r, err := New(Options{Words: "testdata/words-typo.tsv", Misses: missesFile})
 	if err != nil {
 		t.Fatal(err)
 	}

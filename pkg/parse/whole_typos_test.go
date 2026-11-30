@@ -28,8 +28,7 @@ func TestWholeTypos(t *testing.T) {
 	if got := bound.wholeTypos(nil, [][]*path{{{verdict: 1}}, nil, nil, nil, nil, nil}, 0, 5); len(got) != 1 || got[0].sig != "입력/역할[:대비:/,오타정정:입력/역활]" {
 		t.Fatal(got)
 	}
-	withStemMisses(t, stemMiss{"아이구", "아이고", kindInterjection})
-	ix, err := newIndex(Options{Words: "testdata/words-typo-alone.tsv", Layers: layerCost})
+	ix, err := newIndex(Options{Words: "testdata/words-typo-alone.tsv", Misses: "testdata/misses-typo-alone.tsv", Layers: layerCost})
 	if err != nil {
 		t.Fatal(err)
 	}

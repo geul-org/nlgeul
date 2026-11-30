@@ -7,7 +7,8 @@ import (
 
 // held holds the closed grammar tables of the folder, one
 // tsv file a table. Only that folder is held: the word table
-// (words.tsv) is a file given when the program is run.
+// (words.tsv) and the misses table (misses.tsv, read by FileRows) are
+// files given when the program is run.
 //
 //go:embed *.tsv
 var held embed.FS

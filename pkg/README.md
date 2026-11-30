@@ -23,12 +23,12 @@
 
 ## 밖에서 쓰는 예
 
-모듈은 `github.com/geul-org/nlgeul`이다. 낱말 표는 한 번 읽고, 문장마다 스트림을 연다.
+모듈은 `github.com/geul-org/nlgeul`이다. 낱말 표와 오표기 표는 한 번 읽고, 문장마다 스트림을 연다. 라이브러리는 오표기 표를 스스로 찾지 않는다(`Options.Misses`가 비면 오표기를 읽지 않는다. 낱말 표와 같은 폴더에서 찾는 것은 명령 `nlgeul parse`의 기본값이다).
 
 ```go
 import "github.com/geul-org/nlgeul/pkg/parse"
 
-r, err := parse.New(parse.Options{Words: "words.tsv"}) // 낱말 표는 한 번 읽는다
+r, err := parse.New(parse.Options{Words: "words.tsv", Misses: "misses.tsv"}) // 낱말 표와 오표기 표는 한 번 읽는다
 if err != nil {
 	return err
 }

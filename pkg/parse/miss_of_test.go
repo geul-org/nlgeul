@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestMissOf — a line of one piece that is a stem or a closing is read and put in (Read, no why); a reading of two pieces is not put in (Read false, two pieces, why), nor one of another kind; a line the reader stops at is an error with nothing else; every line of the misses table held in the program is one piece and put in
+//ff:what TestMissOf — a line of one piece that is a stem or a closing is read and put in (Read, no why); a reading of two pieces is not put in (Read false, two pieces, why), nor one of another kind; a line the reader stops at is an error with nothing else; every line of the misses table of this repository (missesFile) is one piece and put in
 package parse
 
 import (
@@ -25,7 +25,7 @@ func TestMissOf(t *testing.T) {
 		t.Fatal(m)
 	}
 	errHas(t, err, "(ㄹ)게로 찍는다")
-	rows, err := data.Rows("misses", 2)
+	rows, err := data.FileRows(missesFile, 2)
 	if err != nil || len(rows) != 134 {
 		t.Fatal(len(rows), err)
 	}

@@ -8,7 +8,7 @@ import (
 )
 
 func TestReaderStreamEcho(t *testing.T) {
-	r, err := New(Options{Words: "testdata/words.tsv"})
+	r, err := New(Options{Words: "testdata/words.tsv", Misses: missesFile})
 	if err != nil {
 		t.Fatal(err)
 	}

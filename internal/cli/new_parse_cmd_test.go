@@ -1,5 +1,5 @@
 //ff:func feature=cli type=command control=sequence
-//ff:what TestNewParseCmd — nlgeul parse prints the words of a unit; the boxes by default; --cuts word ends; --marks word ends with the spacing rules (--spacing: all by default, none, or names); --trace the judgments; --stdin reads lines; a word table comes from --words or NLGEUL_WORDS; no sentence, a negative --head and a table that cannot be read are refused
+//ff:what TestNewParseCmd — nlgeul parse prints the words of a unit; the boxes by default; --cuts word ends; --marks word ends with the spacing rules (--spacing: all by default, none, or names); --trace the judgments; --stdin reads lines; a word table comes from --words or NLGEUL_WORDS; a closing written wrong is read only with a misses table (--misses, or NLGEUL_MISSES, or misses.tsv beside the word table); no sentence, a negative --head and a table that cannot be read (a word table or a misses table) are refused
 package cli
 
 import (
@@ -10,6 +10,7 @@ import (
 
 func TestNewParseCmd(t *testing.T) {
 	t.Setenv("NLGEUL_WORDS", "")
+	t.Setenv("NLGEUL_MISSES", "")
 	var out bytes.Buffer
 	run := func(in string, args ...string) error {
 		out.Reset()
@@ -64,6 +65,19 @@ func TestNewParseCmd(t *testing.T) {
 	}
 	if err := run("", "--words", "testdata/none.tsv", "마당에서"); err == nil {
 		t.Fatal("a missing word table accepted")
+	}
+	if err := run("", "--head", "0", "할께"); err != nil || strings.Contains(out.String(), "오타정정") {
+		t.Fatalf("no misses table beside testdata/words.tsv: %v %q", err, out.String())
+	}
+	if err := run("", "--head", "0", "--misses", "../../data/misses.tsv", "할께"); err != nil || !strings.Contains(out.String(), "(ㄹ)게[ko:맺음:ㄹ게,오타정정:ㄹ께]") {
+		t.Fatalf("%v %q", err, out.String())
+	}
+	t.Setenv("NLGEUL_MISSES", "../../data/misses.tsv")
+	if err := run("", "--head", "0", "할께"); err != nil || !strings.Contains(out.String(), "오타정정:ㄹ께") {
+		t.Fatalf("NLGEUL_MISSES: %v %q", err, out.String())
+	}
+	if err := run("", "--misses", "testdata/none.tsv", "마당에서"); err == nil || !strings.Contains(err.Error(), "오표기 표") {
+		t.Fatal("a missing misses table accepted", err)
 	}
 	if err := run(""); err == nil {
 		t.Fatal("no sentence accepted")

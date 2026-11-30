@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestStemMissesOf — of the lines given only the stems' come back, in their order, each as its written form, right form and kind (not a closing's, not one kept with why); none for no lines; of the misses table 116 lines are stems, stemMisses holds them, 꺼 is the dependent noun 거 of the nominal kind, 맞기 the verb 맡기, and no closing written wrong (께, 슴) is among them
+//ff:what TestStemMissesOf — of the lines given only the stems' come back, in their order, each as its written form, right form and kind (not a closing's, not one kept with why); none for no lines; of the misses table (missesFile) 116 lines are stems, an index made with it holds them (stemMisses), 꺼 is the dependent noun 거 of the nominal kind, 맞기 the verb 맡기, and no closing written wrong (께, 슴) is among them
 package parse
 
 import (
@@ -20,9 +20,17 @@ func TestStemMissesOf(t *testing.T) {
 	if got := stemMissesOf(nil); len(got) != 0 {
 		t.Fatal(got)
 	}
-	held := stemMissesOf(misses)
-	if len(held) != 116 || !slices.Equal(held, stemMisses) {
-		t.Fatal(len(held), len(stemMisses))
+	all, err := loadMisses(missesFile)
+	if err != nil {
+		t.Fatal(err)
+	}
+	ix, err := newIndex(Options{Misses: missesFile})
+	if err != nil {
+		t.Fatal(err)
+	}
+	held := stemMissesOf(all)
+	if len(held) != 116 || !slices.Equal(held, ix.stemMisses) {
+		t.Fatal(len(held), len(ix.stemMisses))
 	}
 	for _, want := range []stemMiss{{"꺼", "거", kindNominal}, {"맞기", "맡기", kindVerb}, {"해모글로빈", "헤모글로빈", kindNominal}} {
 		if !slices.Contains(held, want) {

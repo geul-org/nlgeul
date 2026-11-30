@@ -1,5 +1,5 @@
 //ff:func feature=parse type=helper control=sequence
-//ff:what TestWrittenForms — the words and the forms the misses table writes them wrong in, in order and each once, and not the forms written for other words; with the table of this layer, 것, 거 and 꺼 (boundForms)
+//ff:what TestWrittenForms — the words and the forms the misses table writes them wrong in, in order and each once, and not the forms written for other words; an index made with the misses table (missesFile) holds 것, 거 and 꺼 (boundForms), one made with none 것 and 거
 package parse
 
 import (
@@ -15,7 +15,12 @@ func TestWrittenForms(t *testing.T) {
 	if got := writtenForms([]string{"거"}, nil); !slices.Equal(got, []string{"거"}) {
 		t.Fatal(got)
 	}
-	if !slices.Equal(boundForms, []string{"거", "것", "꺼"}) {
-		t.Fatal(boundForms)
+	ix, err := newIndex(Options{Misses: missesFile})
+	if err != nil || !slices.Equal(ix.boundForms, []string{"거", "것", "꺼"}) {
+		t.Fatal(ix, err)
+	}
+	none, err := newIndex(Options{})
+	if err != nil || !slices.Equal(none.boundForms, []string{"거", "것"}) {
+		t.Fatal(none.boundForms, err)
 	}
 }

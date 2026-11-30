@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=2
-//ff:what TestReaderStreamTypo — end to end with the word table of testdata, which has the right form of a misspelt form the misses table gives (맞기 for 맡기): the misspelt stem is printed as the right form with 오타정정 and the written form, below the same tail written right, with the candidates it had before still there (the new word, the verb and the naming 기 with the particle); a bare 맞기 and 맞기가 have no such candidate; the right form is printed as before; with no word table, or with a word table that has no line of 맡기, there is none either
+//ff:what TestReaderStreamTypo — end to end with the word table of testdata, which has the right form of a misspelt form the misses table (missesFile) gives (맞기 for 맡기): the misspelt stem is printed as the right form with 오타정정 and the written form, below the same tail written right, with the candidates it had before still there (the new word, the verb and the naming 기 with the particle); a bare 맞기 and 맞기가 have no such candidate; the right form is printed as before; with no word table, or with a word table that has no line of 맡기, there is none either
 package parse
 
 import (
@@ -8,15 +8,15 @@ import (
 )
 
 func TestReaderStreamTypo(t *testing.T) {
-	typoed, err := New(Options{Words: "testdata/words-typo.tsv"})
+	typoed, err := New(Options{Words: "testdata/words-typo.tsv", Misses: missesFile})
 	if err != nil {
 		t.Fatal(err)
 	}
-	plain, err := New(Options{Words: "testdata/words.tsv"})
+	plain, err := New(Options{Words: "testdata/words.tsv", Misses: missesFile})
 	if err != nil {
 		t.Fatal(err)
 	}
-	bare, err := New(Options{})
+	bare, err := New(Options{Misses: missesFile})
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -7,6 +7,7 @@ Code in this repository is licensed under the MIT License (LICENSE).
 
 CC0 data and documents in this repository:
   - data/words.tsv (word table)
+  - data/misses.tsv (misses table: forms written wrong and their readings)
   - pkg/data/*.tsv (grammar tables: particles, endings, pieces, closed
     lists and the other tsv files; special-forms.tsv and
     special-groups.tsv are derived from Unicode data, see below)

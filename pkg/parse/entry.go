@@ -18,7 +18,7 @@ import "github.com/park-jun-woo/toulmin/go/pkg/toulmin"
 // consonant of the word before it (addMisfit: 는 after a consonant, 은
 // after a vowel): after is then where the other form of its pair is
 // right, and its graph rebuts it. wrote is, for an entry that reads a closing written
-// wrong (typoClosings), its written form with its lead (ㄹ께, 을께, 읍니다),
+// wrong (ix.typoClosings), its written form with its lead (ㄹ께, 을께, 읍니다),
 // and right the right closing as it is printed ((ㄹ)게, 습니다); both
 // are "" for any other entry. ended marks a particle read only right
 // after a closing (그려, the 야 after a closing that ends in a consonant). Such an entry has the name, the class and
