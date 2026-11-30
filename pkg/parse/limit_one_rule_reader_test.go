@@ -5,7 +5,7 @@ package parse
 import "testing"
 
 func TestLimitOneRuleReader(t *testing.T) {
-	noun, det, ha := "한[열쇠:체언]", "한[관형사:한]", "하[열쇠:동사]+(ㄴ)[꾸밈:ㄴ]"
+	noun, det, ha := "한[열쇠:체언]", "한[열쇠:관형사]", "하[열쇠:동사]+(ㄴ)[꾸밈:ㄴ]"
 	got, notes := oneCandidates(t, "살아 있는 한 웃는다", true, true)
 	bare, _ := oneCandidates(t, "살아 있는 한 웃는다", false, false)
 	if bare[0].String() != ha || got[0].String() != noun || len(got) != len(bare) {

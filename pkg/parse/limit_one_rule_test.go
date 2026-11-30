@@ -11,7 +11,7 @@ import (
 func TestLimitOneRule(t *testing.T) {
 	brs, _ := oneCandidates(t, "한", false, false)
 	noun := auxLinkedPick(t, brs, "한[열쇠:체언]")
-	det := auxLinkedPick(t, brs, "한[관형사:한]")
+	det := auxLinkedPick(t, brs, "한[열쇠:관형사]")
 	r := limitOneRule()
 	if r.name != ruleLimitOne || r.bonus != bonusOverCount || r.waits != nil || r.graph == nil {
 		t.Fatalf("%+v", r)

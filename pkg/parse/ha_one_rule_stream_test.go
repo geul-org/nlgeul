@@ -6,7 +6,7 @@ import "testing"
 
 func TestHaOneRuleStream(t *testing.T) {
 	r := haOneRule()
-	det, ha := "한[관형사:한]", "하[열쇠:동사]+(ㄴ)[꾸밈:ㄴ]"
+	det, ha := "한[열쇠:관형사]", "하[열쇠:동사]+(ㄴ)[꾸밈:ㄴ]"
 	line := func(v, why string) string {
 		return "  · " + ha + "\t" + ruleHaOne + "\t" + v + "\t" + why
 	}
