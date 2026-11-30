@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestCutterWorded — a span of code cut as words between two backticks that open and close: the opening backtick alone, the words between at their spaces, the closing backtick with what is written onto it; the depth is one more than what stands open before the span, a pair between the backticks is one deeper still, a sign that ends a word stays in its unit, and the cutter of the sentence is left as it was (its ways of standing open, its spans of code)
+//ff:what TestCutterWorded — a span of code cut as words between two backticks that open and close: the opening backtick alone, the words between at their spaces, the closing backtick with what is written onto it; the depth is one more than what stands open before the span, a pair between the backticks is one deeper still, a sign that ends a word stays in its unit, none when nothing but spaces stands between the backticks or the pair touches another backtick, and the cutter of the sentence is left as it was (its ways of standing open, its spans of code)
 package parse
 
 import (
@@ -44,6 +44,19 @@ func TestCutterWorded(t *testing.T) {
 		if !reflect.DeepEqual(cut.open, c.open) || cut.code[c.at] != j || !cut.inside[c.at] || cut.ticks != nil {
 			t.Errorf("%q: the cutter was moved: open %q", c.text, cut.open)
 		}
+	}
+	for _, text := range []string{"``", "```go", "` `"} {
+		empty := newCutter(ix, text, false)
+		if got := empty.worded(0, empty.code[0], len(empty.r)); got != nil {
+			t.Errorf("%q: nothing stands between the backticks, yet %+v", text, got)
+		}
+	}
+	fence := newCutter(ix, "곰 ``` 솜 ```", false)
+	if got := fence.worded(4, fence.code[4], len(fence.r)-2); got != nil || fence.code[4] != 8 {
+		t.Fatal("a pair that touches another backtick", got)
+	}
+	if got := newCutter(ix, "``곰` 솜", false).worded(1, 3, 4); got != nil {
+		t.Fatal("a backtick right before the opening one", got)
 	}
 	cut := newCutter(ix, "`곰 (솜) 봄`", false)
 	got := cut.worded(0, cut.code[0], len(cut.r))
