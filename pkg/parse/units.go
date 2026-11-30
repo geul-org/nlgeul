@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what units — the pieces after a number that end at j: a greater number, 여, a unit of the table, 째, in that order, the first of them right after a number (a run of digits or a number of one letter, numberLetter: ①; for all but a greater number also Hangul numerals or a Latin letter of the table, and before 목 a letter of orderLetters; before a unit of sinoUnits, 인, only Sino-Korean ones: sinoNumerals); a suffix of bareSuffixes is read after a unit with no number before it too (bareUnits); a piece is told that it numbers a part of a provision when its number begins with 제 or a joint to a following number stands right after it (jointAt: 31조의4); a piece right after the digits that end a run of Latin letters and digits cut before them (digitCut) is told that the number and it are a word when that run is a word of the word table (cutWord: the word stands first); a unit is read after an approximate number written in Hangul too, the second number a piece before the unit (approxTails: 칠팔년)
+//ff:what units — the pieces after a number that end at j: a greater number, 여, a unit of the table, 째, in that order, the first of them right after a number (a run of digits or a number of one letter, numberLetter: ①; for all but a greater number also Hangul numerals or a Latin letter of the table, and before 목 a letter of orderLetters; before a unit of sinoUnits, 인, only Sino-Korean ones: sinoNumerals); a suffix of bareSuffixes is read after a unit with no number before it too (bareUnits); a piece is told that it numbers a part of a provision when its number begins with 제 or a joint to a following number stands right after it (jointAt: 31조의4); a piece right after the digits that end a run of Latin letters and digits cut before them (digitCut) is told that the number and it are a word when that run is a word of the word table (cutWord: the word stands first); a unit is read after an approximate number written in Hangul too, the second number a piece before the unit (approxTails: 칠팔년); and letters no table lists that are guessed to be a unit by their shape (guessTails: BU of 1688BU)
 package parse
 
 import (
@@ -56,5 +56,5 @@ func (sc *scan) units(j, next int, open bool) []tail {
 		}
 		out = append(out, joined(sc.digitLefts(lefts, facts.Right), pc)...)
 	}
-	return out
+	return append(out, sc.guessTails(j, next, open)...)
 }

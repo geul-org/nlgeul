@@ -1,5 +1,5 @@
 //ff:func feature=parse type=rule control=sequence
-//ff:what TestAddNumbers — a number stands with verdict 1; each sign has its candidates (the full stop its shapes of a number first, then the shapes of a date of two numbers with a full stop after them, then its own, then the shapes of a date and a time of two numbers that ask no full stop, plainShapes); the front signs, the graph of 제 before a number, the range sign after a unit, the pieces after a number and the graph of a quotation mark after a digit read as a unit (measure) are there
+//ff:what TestAddNumbers — a number stands with verdict 1; each sign has its candidates (the full stop its shapes of a number first, then the shapes of a date of two numbers with a full stop after them, then its own, then the shapes of a date and a time of two numbers that ask no full stop, plainShapes); the front signs, the graph of 제 before a number, the range sign after a unit, the pieces after a number, the graph of letters guessed to be a unit (guess) and the graph of a quotation mark after a digit read as a unit (measure) are there
 package parse
 
 import "testing"
@@ -18,7 +18,7 @@ func TestAddNumbers(t *testing.T) {
 	if ix.order == nil || ix.order.name != orderHeadName || ix.measure == nil {
 		t.Fatal(ix.order)
 	}
-	if ix.graphs != graphs+1+19+len(stopShapes)+len(plainShapes)+len(nameSigns)+4+1+1+2+6+len(unitSuffixes)+len(unitRows)+1+1+1+1+1 || len(ix.after['리']) != 2 {
+	if ix.graphs != graphs+1+19+len(stopShapes)+len(plainShapes)+len(nameSigns)+4+1+1+2+6+len(unitSuffixes)+len(unitRows)+1+1+1+1+1+1 || ix.guess == nil || ix.guess.name != guessUnitName || len(ix.after['리']) != 2 {
 		t.Fatal(ix.graphs - graphs)
 	}
 }

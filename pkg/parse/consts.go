@@ -667,10 +667,11 @@ var pluralNames = []string{"접미:들"}
 // priorStem is the letters of 전(前), and priorKinds the kinds of the
 // last piece of the word before it after which a rule of a sentence
 // prefers it as the noun (priorNounRule): a naming form (먹기 전) and a
-// quantity, a unit or an approximation after a number (3년 전, 10년여 전).
+// quantity, a unit or an approximation after a number (3년 전, 10년여 전),
+// a unit guessed by its shape among them (the kind of guessUnitName).
 const priorStem = "전"
 
-var priorKinds = []string{"이름", "단위", "어림"}
+var priorKinds = []string{"이름", "단위", "어림", "추정"}
 
 // bareLast is the name of the last piece of a word that is its stem
 // alone, with no particle and no closing after it (발병 before 전:

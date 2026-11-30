@@ -288,6 +288,23 @@ const (
 	orderHeadName = "차례:제"
 )
 
+// guessUnitName names letters right after a run of digits that no table
+// lists and that are read as a unit by their shape alone (BU of 1688BU:
+// guessCut): the kind 추정, a guess, and in it what the letters are
+// guessed to be, a unit. The letters are not written into the name, as
+// a unit of the table's are (unitLabel). guessLimit is how many letters
+// such a unit may have (guessMax: the table's longest unit written in
+// Latin letters alone).
+// guessJoins are the signs written inside one number (the comma of
+// 1,688 and the point of 3.5): a run of digits tied by one of them onto
+// the digits before guessed letters is the same number (guessJoined).
+const (
+	guessUnitName = "추정:단위"
+	guessJoins    = ",."
+)
+
+var guessLimit = guessMax(unitWords)
+
 // sinoUnits are the units read after a run of digits or a Sino-Korean
 // numeral only, not after a native numeral (sino-units.tsv): 인 (人, the
 // standard dictionary's dependent noun that counts people after a
