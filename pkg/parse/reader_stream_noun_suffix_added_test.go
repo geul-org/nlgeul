@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestReaderStreamNounSuffixAdded — end to end with a small made-up word table, the suffixes added to the table of suffixes: right after a nominal of two syllables or more each is read as 접미:<form> and comes first, with particles and the copula after it (신고증을, 설정자가, 토지상에, 신고인이, 신고증이다, 설정자인); 증 after a number and its unit (제3호증의), 경 after a unit (10시경에), after a nominal (초순경) and right after a number, one a sign joins into a time too (15:00경에); 자 right after a number is a candidate (4자가: the unit 자 comes first); the suffix 대 of a range is read after a number and its unit (1990년대에) and right after a number, where the unit 대 of the same letters comes first and both stand (30대가, 제5대), and beside the particle 대로 after a unit (20명대로); 여 after a number is the suffix 접미:여 (these stand after a number with no word table too); where the stem and the suffix together are a word of the table (손해액) and after a nominal of one syllable (법증을) none is read, nor 증 right after a number (3증), nor any with no word table
+//ff:what TestReaderStreamNounSuffixAdded — end to end with a small made-up word table, the suffixes added to the table of suffixes: right after a nominal of two syllables or more each is read as 접미:<form> and comes first, with particles and the copula after it (신고증을, 설정자가, 토지상에, 신고인이, 신고증이다, 설정자인); 증 after a number and its unit (제3호증의), 경 after a unit (10시경에), after a nominal (초순경) and right after a number, one a sign joins into a time too (15:00경에); 자 right after a number is a candidate (4자가: the unit 자 comes first); the suffix 대 of a range is read after a number and its unit (1990년대에) and right after a number, where the unit 대 of the same letters comes first and both stand (30대가, 제5대), and beside the particle 대로 after a unit (20명대로); 여 after a number is the suffix 접미:여 (these stand after a number with no word table too); where the stem and the suffix together are a word of the table (손해액) the whole word stays first and the suffix reading is a candidate behind it; after a nominal of one syllable (법증을) none is read, nor 증 right after a number (3증), nor any with no word table
 package parse
 
 import (
@@ -43,7 +43,7 @@ func TestReaderStreamNounSuffixAdded(t *testing.T) {
 		{"설정자인 것", "", "설정[ko:열쇠:체언]+자[ko:접미:자]+이[ko:서술격:이]+(ㄴ)[ko:꾸밈:ㄴ]", true},
 		{"15:00경에 높다", "15:00[:수:시각]+경[ko:접미:경]+에[ko:부사격:에]", "", true},
 		{"4자가 높다", "", "4[:수:십진]+자[ko:접미:자]+가[ko:주격:가]", true},
-		{"손해액을 높다", "손해액[ko:열쇠:체언]+을[ko:목적격:을]", "", false},
+		{"손해액을 높다", "손해액[ko:열쇠:체언]+을[ko:목적격:을]", "손해[ko:열쇠:체언]+액[ko:접미:액]+을[ko:목적격:을]", true},
 		{"법증을 높다", "", "", false},
 		{"3증 높다", "", "", false},
 	} {

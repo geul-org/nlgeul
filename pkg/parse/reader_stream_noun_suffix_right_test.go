@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestReaderStreamNounSuffixRight — end to end with the small table of testdata: 권 right after a nominal of two syllables or more is read as the suffix 접미:권 and comes first (환매권, 편성권을, 환매권이다), and after a number and its unit (10위권); the unit 권 that counts books stays (2권); where the stem and 권 together are a word of the table (소유권) or the stem is one syllable (법권) it is not read; with no word table it is never read
+//ff:what TestReaderStreamNounSuffixRight — end to end with the small table of testdata: 권 right after a nominal of two syllables or more is read as the suffix 접미:권 and comes first (환매권, 편성권을, 환매권이다), and after a number and its unit (10위권); the unit 권 that counts books stays (2권); where the stem and 권 together are a word of the table (소유권) the whole word stays first and the suffix reading is a candidate behind it; where the stem is one syllable (법권) it is not read; with no word table it is never read
 package parse
 
 import (
@@ -25,7 +25,7 @@ func TestReaderStreamNounSuffixRight(t *testing.T) {
 		{"환매권이다", "환매[ko:열쇠:체언]+권[ko:접미:권]+이[ko:서술격:이]+다[ko:맺음:다]", true},
 		{"10위권 높다", "10[:수:십진]+위[ko:단위:위]+권[ko:접미:권]", true},
 		{"2권 높다", "2[:수:십진]+권[ko:단위:권]", false},
-		{"소유권이 높다", "소유권[ko:열쇠:체언]+이[ko:주격:이]", false},
+		{"소유권이 높다", "소유권[ko:열쇠:체언]+이[ko:주격:이]", true},
 		{"법권 높다", "", false},
 	}
 	for _, c := range cases {

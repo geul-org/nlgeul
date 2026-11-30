@@ -21,12 +21,12 @@ import "github.com/geul-org/nlgeul/pkg/data"
 // every suffix is read as after a nominal. 별 (別, each: 사업자별로, 필지별) is
 // read the same way after any nominal of the table, one syllable too
 // (시별); the noun 별 (a star) stays a candidate. 제 (制, a system: 연봉제, 교대제) is read the same way,
-// but not where a number follows it (요추제1, 갑제13: the prefix 제 of the number, orderJoint). 권 (權, a right: 환매권, 편성권) is read the same way. It is not
-// read either where the stem and the suffix are two words of the table
-// written together (twoWords: 기동+전사, not 기동전+사). They are read only with a word table (addWide),
-// the word before must be a nominal of it, and a suffix is not read
-// where the stem and the suffix together are a word of the table
-// (합격률): the graph suffixGateOf. 률 is read after a final consonant
+// but not where a number follows it (요추제1, 갑제13: the prefix 제 of the number, orderJoint). 권 (權, a right: 환매권, 편성권) is read the same way. Where
+// the stem and the suffix are two words of the table written together
+// (twoWords: 기동+전사 before 기동전+사) it stands behind them. They are read only with a word table (addWide),
+// the word before must be a nominal of it, and where the stem and the
+// suffix together are a word of the table (합격률) the suffix reading stands
+// behind that word: the graph suffixGateOf. 률 is read after a final consonant
 // other than ㄴ and 율 after a vowel or ㄴ (「한글 맞춤법」 제11항 붙임 1:
 // after a vowel or ㄴ 률 is written 율: 증가율, 출산율); 당 and 사 after anything.
 // They have no count: each costs what its syllables would cost as stem syllables.

@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestReaderStreamNounSuffixEach — end to end with the small table of testdata: 별 right after a nominal of the table is read as the suffix 접미:별 and comes first, after a stem of two syllables or more and of one syllable too (사업자별로, 필지별, 시별로), with the noun 별 of the table kept among the candidates (별[ko:열쇠:체언]); where the stem and 별 together are a word of the table (지역별) it is not read; with no word table it is never read
+//ff:what TestReaderStreamNounSuffixEach — end to end with the small table of testdata: 별 right after a nominal of the table is read as the suffix 접미:별 and comes first, after a stem of two syllables or more and of one syllable too (사업자별로, 필지별, 시별로), with the noun 별 of the table kept among the candidates (별[ko:열쇠:체언]); where the stem and 별 together are a word of the table (지역별) the whole word stays first and the suffix reading is a candidate behind it; with no word table it is never read
 package parse
 
 import (
@@ -23,8 +23,8 @@ func TestReaderStreamNounSuffixEach(t *testing.T) {
 		{"사업자별로 높다", "사업자[ko:열쇠:체언]+별[ko:접미:별]+로[ko:부사격:로]", true},
 		{"필지별 높다", "필지[ko:열쇠:체언]+별[ko:접미:별]", true},
 		{"시별로 높다", "시[ko:열쇠:체언]+별[ko:접미:별]+로[ko:부사격:로]", true},
-		{"지역별이다", "지역별[ko:열쇠:체언]+이[ko:서술격:이]+다[ko:맺음:다]", false},
-		{"지역별로 높다", "지역별[ko:열쇠:체언]+로[ko:부사격:로]", false},
+		{"지역별이다", "지역별[ko:열쇠:체언]+이[ko:서술격:이]+다[ko:맺음:다]", true},
+		{"지역별로 높다", "지역별[ko:열쇠:체언]+로[ko:부사격:로]", true},
 	}
 	for _, c := range cases {
 		first := "\n" + strings.Join(bestLines(with, c.sentence), "\n") + "\n"

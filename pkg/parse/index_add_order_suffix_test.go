@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestAddOrderSuffix — with a word table 째 has an entry named as the 째 after a number is, a particle in the place of a suffix whose word before must pass the graph of a suffix; end to end it is read right after a nominal of the table (팀째, 팀째+에, 팀째+(이)+다), not where the stem and 째 are a word of the table, not after a word the table does not hold, and not with no word table
+//ff:what TestAddOrderSuffix — with a word table 째 has an entry named as the 째 after a number is, a particle in the place of a suffix whose word before must pass the graph of a suffix; end to end it is read right after a nominal of the table (팀째, 팀째+에, 팀째+(이)+다), behind the whole word where the stem and 째 are a word of the table (달째), not after a word the table does not hold, and not with no word table
 package parse
 
 import (
@@ -38,10 +38,11 @@ func TestAddOrderSuffix(t *testing.T) {
 			t.Errorf("%s: no %q\n%s", in, want, got)
 		}
 	}
-	for _, in := range []string{"두 달째 높다", "뷁째 높다"} {
-		if got := streamText(r, in); strings.Contains(got, "+째[ko:차례:째]") {
-			t.Errorf("%s: 째 cut off a word of the table or a word it does not hold\n%s", in, got)
-		}
+	if got := streamText(r, "뷁째 높다"); strings.Contains(got, "+째[ko:차례:째]") {
+		t.Errorf("째 cut off a word the table does not hold\n%s", got)
+	}
+	if first := "\n" + strings.Join(bestLines(r, "두 달째 높다"), "\n") + "\n"; !strings.Contains(first, "\n달째[ko:열쇠:체언]\n") || !strings.Contains(streamText(r, "두 달째 높다"), "\n달[ko:열쇠:체언]+째[ko:차례:째]\n") {
+		t.Errorf("달째, a word of the table, stands first and 달+째 behind it: %v\n%s", first, streamText(r, "두 달째 높다"))
 	}
 	bare, err := New(Options{})
 	if err != nil {

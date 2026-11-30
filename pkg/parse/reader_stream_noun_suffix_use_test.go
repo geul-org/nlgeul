@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestReaderStreamNounSuffixUse — end to end with the small table of testdata: 용 right after a nominal of two syllables or more is read as the suffix 접미:용 and comes first, with particles and the copula after it (트랙터용, 사업용 부동산을, 파괴용으로, 공장용이다); right after a number (4용으로), after a number and its unit (4인용) and after a run of Latin letters and digits the table does not hold (OTS용) too; where the stem and 용 together are a word of the table (어린이용, 사용, 군용), and after a nominal of one syllable (법용) it is not read; where they are two words of it written together (초보자용: 초보 and 자용) it is not read right after the stem, but after the suffix 자 read on 초보 it is (초보[ko:열쇠:체언]+자[ko:접미:자]+용[ko:접미:용]); with no word table it is never read
+//ff:what TestReaderStreamNounSuffixUse — end to end with the small table of testdata: 용 right after a nominal of two syllables or more is read as the suffix 접미:용 and comes first, with particles and the copula after it (트랙터용, 사업용 부동산을, 파괴용으로, 공장용이다); right after a number (4용으로), after a number and its unit (4인용) and after a run of Latin letters and digits the table does not hold (OTS용) too; where the stem and 용 together are a word of the table (어린이용) the whole word stays first and the suffix reading is a candidate behind it; after a nominal of one syllable (법용, and 사용, 군용 whose stems are one syllable) it is not read; where they are two words of it written together (초보자용: 초보 and 자용) it is read behind them, and so is 용 after the suffix 자 read on 초보 (초보[ko:열쇠:체언]+자[ko:접미:자]+용[ko:접미:용]); with no word table it is never read
 package parse
 
 import (
@@ -27,7 +27,7 @@ func TestReaderStreamNounSuffixUse(t *testing.T) {
 		{"4용으로 높다", "4[:수:십진]+용[ko:접미:용]+으로[ko:부사격:으로]", true},
 		{"4인용 높다", "4[:수:십진]+인[ko:단위:인]+용[ko:접미:용]", true},
 		{"OTS용 높다", "OTS[:열:영숫자]+용[ko:접미:용]", true},
-		{"어린이용 높다", "어린이용[ko:열쇠:체언]", false},
+		{"어린이용 높다", "어린이용[ko:열쇠:체언]", true},
 		{"사용이 높다", "사용[ko:열쇠:체언]+이[ko:주격:이]", false},
 		{"군용이 높다", "군용[ko:열쇠:체언]+이[ko:주격:이]", false},
 		{"초보자용 높다", "", true},

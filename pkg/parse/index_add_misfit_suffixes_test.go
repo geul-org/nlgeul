@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestAddMisfitSuffixes — with a word table the suffixes 률 and 율 have one more entry each, read where the other of the two is right (률 after ㄴ or a vowel, 율 after a consonant other than ㄴ) and lowered there to (1-forceMisfit)/(1+forceMisfit), not where its own form fits nor after what is no Hangul syllable, past the graph of a suffix; a suffix that attaches anywhere (당, 용) has none; end to end 출산률 and 보장율 are read so beside the right 보장률, and a whole word of the table (합격률) is not cut
+//ff:what TestAddMisfitSuffixes — with a word table the suffixes 률 and 율 have one more entry each, read where the other of the two is right (률 after ㄴ or a vowel, 율 after a consonant other than ㄴ) and lowered there to (1-forceMisfit)/(1+forceMisfit), not where its own form fits nor after what is no Hangul syllable, past the graph of a suffix; a suffix that attaches anywhere (당, 용) has none; end to end 출산률 and 보장율 are read so beside the right 보장률, and a whole word of the table (합격률) stands first with the suffix reading behind it
 package parse
 
 import (
@@ -58,7 +58,7 @@ func TestAddMisfitSuffixes(t *testing.T) {
 			t.Errorf("%s: no %q\n%s", in, want, got)
 		}
 	}
-	if got := streamText(r, "합격률이 높다"); strings.Contains(got, "[ko:접미:률]") {
-		t.Errorf("a word of the table is cut\n%s", got)
+	if first := bestLines(r, "합격률이 높다"); len(first) == 0 || first[0] != "합격률[ko:열쇠:체언]+이[ko:주격:이]" || !strings.Contains(streamText(r, "합격률이 높다"), "\n합격[ko:열쇠:체언]+률[ko:접미:률]+이[ko:주격:이]\n") {
+		t.Errorf("a word of the table stands first and the suffix reading behind it: %v\n%s", first, streamText(r, "합격률이 높다"))
 	}
 }

@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestReaderStreamPrefix — end to end with a small made-up word table: a prefix of the table of prefixes written at the head of a unit onto a nominal or a predicate's stem of the word table is read as a part named 접두:<form> before the stem and comes first (개귀엽다, 왕짜증, 비업무적, 재조달한다), before a predicate's stem of one syllable too for a prefix that takes it (개좋아), and the noun of the same letters stays a candidate (개[ko:열쇠:체언]); 갑 and 을 written onto a number are the prefix of that number, with the unit and the suffix 증 after it (갑제9호증의, 을9호증), and written apart they are the noun; no prefix is read where the prefix and the word together are a word of the table (재검토), after another word of the unit (진짜개귀엽다), before a word no table lists (개뚜루다), before a nominal of one syllable (개꿀) or, for a prefix that takes none, a predicate's stem of one syllable (비좋다), before a particle (갑은), nor with no word table
+//ff:what TestReaderStreamPrefix — end to end with a small made-up word table: a prefix of the table of prefixes written at the head of a unit onto a nominal or a predicate's stem of the word table is read as a part named 접두:<form> before the stem and comes first (개귀엽다, 왕짜증, 비업무적, 재조달한다), before a predicate's stem of one syllable too for a prefix that takes it (개좋아), and the noun of the same letters stays a candidate (개[ko:열쇠:체언]); 갑 and 을 written onto a number are the prefix of that number, with the unit and the suffix 증 after it (갑제9호증의, 을9호증), and written apart they are the noun; where the prefix and the word together are a word of the table (재검토) the whole word stays first and the prefix reading is a candidate behind it; no prefix is read after another word of the unit (진짜개귀엽다), before a word no table lists (개뚜루다), before a nominal of one syllable (개꿀) or, for a prefix that takes none, a predicate's stem of one syllable (비좋다), before a particle (갑은), nor with no word table
 package parse
 
 import (
@@ -29,7 +29,7 @@ func TestReaderStreamPrefix(t *testing.T) {
 		{"을9호증", "을[ko:접두:을]+9[:수:십진]+호[ko:단위:호]+증[ko:접미:증]", true},
 		{"갑제9", "갑[ko:접두:갑]+제9[ko:차례:십진]", true},
 		{"갑 제9호증", "갑[ko:열쇠:체언]", false},
-		{"재검토를 높다", "재검토[ko:열쇠:체언]+를[ko:목적격:를]", false},
+		{"재검토를 높다", "재검토[ko:열쇠:체언]+를[ko:목적격:를]", true},
 		{"갑은 높다", "갑[ko:열쇠:체언]+은[ko:보조사:은]", false},
 		{"진짜개귀엽다", "", false},
 		{"개뚜루다", "", false},

@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=sequence
-//ff:what addOrderSuffix — with a word table, the suffix 째 read right after a nominal of the table with no number written onto it (석 단째: 단[ko:열쇠:체언]+째[ko:차례:째]): a particle in the place of a suffix in chains, named as the 째 after a number is (orderName), whose word before must pass the graph of a suffix (suffixGate: a nominal of the table that makes no word of the table with 째, so 번째, 달째 and 통째 stay the table's words)
+//ff:what addOrderSuffix — with a word table, the suffix 째 read right after a nominal of the table with no number written onto it (석 단째: 단[ko:열쇠:체언]+째[ko:차례:째]): a particle in the place of a suffix in chains, named as the 째 after a number is (orderName), whose word before must pass the graph of a suffix (suffixGate: a nominal of the table, lowered where it makes a word of the table with 째, so 번째, 달째 and 통째 stand first as the table's words)
 package parse
 
 import "github.com/geul-org/nlgeul/pkg/rule"
