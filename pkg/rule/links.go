@@ -13,17 +13,23 @@ package rule
 // range or topic particle (께서는). The emphatic 가 follows an
 // adverbial particle and nothing else, and nothing follows it. Nothing
 // follows a suffix that ends its word (LinkLast: 팀당), and it follows
-// no particle.
+// no particle. The particle of degree 만큼 (LinkDegree) is taken where a
+// comparing particle is and takes what one takes, and the suffix 씩 too
+// (주먹만큼씩); 씩 (LinkEach) is taken and takes as a suffix does. Other
+// comparing particles take no 씩 (보다씩, 처럼씩 are no chains), and no
+// other suffix follows 만큼.
 var linkable = map[int]int{
-	LinkSuffix: 1<<LinkSuffix | 1<<LinkCase | 1<<LinkAdn | 1<<LinkAdv | 1<<LinkComp | 1<<LinkWith | 1<<LinkRange | 1<<LinkTopic | 1<<LinkVoc | 1<<LinkYo | 1<<LinkDir | 1<<LinkHonor | 1<<LinkCopula,
+	LinkSuffix: 1<<LinkSuffix | 1<<LinkEach | 1<<LinkCase | 1<<LinkAdn | 1<<LinkAdv | 1<<LinkComp | 1<<LinkDegree | 1<<LinkWith | 1<<LinkRange | 1<<LinkTopic | 1<<LinkVoc | 1<<LinkYo | 1<<LinkDir | 1<<LinkHonor | 1<<LinkCopula,
+	LinkEach:   1<<LinkSuffix | 1<<LinkEach | 1<<LinkCase | 1<<LinkAdn | 1<<LinkAdv | 1<<LinkComp | 1<<LinkDegree | 1<<LinkWith | 1<<LinkRange | 1<<LinkTopic | 1<<LinkVoc | 1<<LinkYo | 1<<LinkDir | 1<<LinkHonor | 1<<LinkCopula,
 	LinkCase:   1 << LinkYo,
 	LinkAdn:    1 << LinkYo,
-	LinkAdv:    1<<LinkRange | 1<<LinkTopic | 1<<LinkAdn | 1<<LinkComp | 1<<LinkWith | 1<<LinkYo | 1<<LinkDir | 1<<LinkEmph,
-	LinkDir:    1<<LinkRange | 1<<LinkTopic | 1<<LinkAdn | 1<<LinkComp | 1<<LinkWith | 1<<LinkYo | 1<<LinkEmph,
+	LinkAdv:    1<<LinkRange | 1<<LinkTopic | 1<<LinkAdn | 1<<LinkComp | 1<<LinkDegree | 1<<LinkWith | 1<<LinkYo | 1<<LinkDir | 1<<LinkEmph,
+	LinkDir:    1<<LinkRange | 1<<LinkTopic | 1<<LinkAdn | 1<<LinkComp | 1<<LinkDegree | 1<<LinkWith | 1<<LinkYo | 1<<LinkEmph,
 	LinkHonor:  1<<LinkRange | 1<<LinkTopic | 1<<LinkYo,
 	LinkComp:   1<<LinkRange | 1<<LinkTopic | 1<<LinkAdn | 1<<LinkYo,
+	LinkDegree: 1<<LinkRange | 1<<LinkTopic | 1<<LinkAdn | 1<<LinkYo | 1<<LinkEach,
 	LinkWith:   1<<LinkRange | 1<<LinkTopic | 1<<LinkAdn | 1<<LinkYo,
-	LinkRange:  1<<LinkCase | 1<<LinkAdn | 1<<LinkAdv | 1<<LinkComp | 1<<LinkWith | 1<<LinkRange | 1<<LinkTopic | 1<<LinkYo | 1<<LinkDir | 1<<LinkCopula,
+	LinkRange:  1<<LinkCase | 1<<LinkAdn | 1<<LinkAdv | 1<<LinkComp | 1<<LinkDegree | 1<<LinkWith | 1<<LinkRange | 1<<LinkTopic | 1<<LinkYo | 1<<LinkDir | 1<<LinkCopula,
 	LinkTopic:  1 << LinkYo,
 }
 

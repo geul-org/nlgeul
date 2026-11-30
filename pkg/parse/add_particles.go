@@ -43,9 +43,10 @@ const emphName = "보조사:가(강조)"
 const quoteGoName = "부사격:고"
 
 // comparing, together, directional and shortTopics tell kinds of particle apart for
-// chains (linkOf): the particles of comparison, those of company (하고
+// chains (linkOf): the particles of comparison (만큼, of degree, has a
+// kind of its own), those of company (하고
 // too: 나하고, 나하고는), and the shortened forms that end in 는.
-var comparing = []string{"보다", "처럼", "같이", "만큼"}
+var comparing = []string{"보다", "처럼", "같이"}
 var together = []string{"과", "와", "이랑", "랑", "하고"}
 var directional = []string{"으로", "로", "으로부터", "로부터"}
 var shortTopics = []string{"엔", "에선", "에겐", "한텐", "까진", "보단"}

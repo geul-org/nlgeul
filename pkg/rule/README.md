@@ -48,7 +48,7 @@ toulmin 그래프의 규칙 함수(`func(Context, Specs) (float64, any)`) 가운
 | `PieceAfter` | except, counter | 앞 토큰의 끝이 붙는 조건과 안 맞는다(`Fits`) | `Bits`(after) |
 | `PieceRight` | except | 조각 바로 뒤에 선 것이 기준의 것이다(조사, 그 밖의 글자) | `Bits`(right) |
 | `PieceClash` | except, counter | 어/아/여로 시작하는 조각이 앞 음절의 모음과 어긋난다(`Harmony`) | 없음 |
-| `ChainLinks` | except | 조사 사슬에서 앞 조사의 갈래가 뒤 조사의 갈래를 받지 않는다(`Links`) | 없음 |
+| `ChainLinks` | except | 조사 사슬에서 앞 조사의 갈래가 뒤 조사의 갈래를 받지 않는다(`Links`. 정도의 부사격 `만큼`(`LinkDegree`)은 견줌의 부사격처럼 받고 접미 `씩`(`LinkEach`)도 받는다) | 없음 |
 | `SlotOrder` | except | 선어말 칸의 순서가 어긋난다(`SlotBefore`) | 없음 |
 | `StemTail` | except, counter | 줄기의 갈래가 뒤에 붙은 것과 맞지 않는다(기준이 받는 뒤가 아니다: 부사 뒤의 서술격 같은 약한 꼬리를 가릴 때도 쓴다) | `Bits`(tail) |
 | `StemKind` | except | 줄기가 표에서 기준 갈래 가운데 하나다(앞말이 표의 용언 줄기다, 표가 아는 낱말이다) | `Bits`(kinds), 뒤집으려면 `Not` |

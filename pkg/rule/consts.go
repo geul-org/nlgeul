@@ -112,11 +112,11 @@ const (
 // Kinds of particle by what may follow them in a chain (Links). They
 // are bit places, so that a set of kinds is a mask.
 const (
-	LinkSuffix = iota // 접미: 들, 씩, 쯤, 끼리, a name's 이
+	LinkSuffix = iota // 접미: 들, 쯤, 끼리, a name's 이 (씩은 LinkEach)
 	LinkCase          // 주격·보격·목적격: 이/가, 께서, 을/를
 	LinkAdn           // 관형격: 의
 	LinkAdv           // 부사격: 에, 에서, 에게, 으로 …
-	LinkComp          // 견줌의 부사격: 보다, 처럼, 같이, 만큼
+	LinkComp          // 견줌의 부사격: 보다, 처럼, 같이 (만큼은 LinkDegree)
 	LinkWith          // 함께·이음: 과/와, 이랑
 	LinkRange         // 범위·한정의 보조사: 까지, 부터, 만, 뿐, 조차, 마저, 마다, 밖에, 대로
 	LinkTopic         // 주제류 보조사: 은/는, 도, 이나, 이라도, 이든, 이야 …
@@ -127,6 +127,8 @@ const (
 	LinkEmph          // 부사격 조사 뒤의 강조 보조사 가 (에서가, 에가)
 	LinkCopula        // 서술격 이다의 줄기: 접미 뒤에 선다(꽃들이다)
 	LinkLast          // 조사가 뒤에 오지 않는 접미: 체언 뒤의 당 (팀당)
+	LinkDegree        // 정도의 부사격 만큼: 견줌의 부사격처럼 받고, 접미 씩도 받는다(주먹만큼씩)
+	LinkEach          // 접미 씩: 접미처럼 받고, 접미 뒤와 정도의 부사격 만큼 뒤에 선다(사람들씩, 주먹만큼씩)
 )
 
 // What stands right after a piece (Piece.Right).

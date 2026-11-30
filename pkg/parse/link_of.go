@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=selection
-//ff:what linkOf — the kind of a particle candidate for chains, from its case candidate, its form and its place in the particle table; a closing a fused form holds (아냐: 아니 and 야) is of the kind no particle follows
+//ff:what linkOf — the kind of a particle candidate for chains, from its case candidate, its form and its place in the particle table (the suffix 씩 and the particle of degree 만큼 have kinds of their own, so that 씩 follows 만큼: 주먹만큼씩); a closing a fused form holds (아냐: 아니 and 야) is of the kind no particle follows
 package parse
 
 import (
@@ -19,6 +19,8 @@ import (
 // (contracts: 아냐) closes its word: it is given the kind nothing follows.
 func linkOf(label, form string, slot int) int {
 	switch {
+	case label == "접미" && form == "씩":
+		return rule.LinkEach
 	case label == "접미":
 		return rule.LinkSuffix
 	case label == "맺음":
@@ -37,6 +39,8 @@ func linkOf(label, form string, slot int) int {
 		return rule.LinkTopic
 	case slices.Contains(directional, form):
 		return rule.LinkDir
+	case form == "만큼":
+		return rule.LinkDegree
 	case slices.Contains(comparing, form):
 		return rule.LinkComp
 	case slices.Contains(together, form):
