@@ -163,7 +163,7 @@ const (
 	PieceModifier              // it is a new word whose letters are a modifier and a known word it modifies written together (못와, 두손, 좀더, 할거): a rebuttal of the new word, which stands behind the two words read apart
 	PieceMain                  // it is a main verb's stem that begins its unit, and its word ends in the linking 어/아 right before an auxiliary verb's stem written onto it (가 in 가봐)
 	PieceQuoted                // it stands right after a quotation mark that closes (는 in 간다"는)
-	PieceCalled                // it ends the letters of its unit that are read, and a comma or an exclamation mark stands right after it (where one who is called is written: 영숙이, 영숙이!)
+	PieceCalled                // it ends the letters of its unit that are read, with no piece after it (where the suffix 이 of a name stands with nothing after it: 영숙이, 수길이 머리)
 	PieceLeads                 // it is the copula's stem read as dropped right after a syllable 이 that begins its unit (이+(이)+니: the syllable read as the nominal 이)
 	PieceClipped               // it is a stem read from a shortened form of speech that the standard does not take (놓 from 논 for 놓은)
 	PieceQuoteShut             // it stands right after a quotation mark that may close what is quoted, drawn as a closing mark or as an opening one written the wrong way round (고 in 간다"고, 좋겠다“고)

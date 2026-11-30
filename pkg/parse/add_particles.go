@@ -79,16 +79,18 @@ const (
 // nameSuffix is the suffix 이 written after a person's name that ends
 // in a consonant (the dictionary's suffix -이: 영숙이, 갑돌이). With a
 // particle after it, it is read wherever it stands (inner); with none it
-// looks the same as the subject particle 이, and is read only where one
-// who is called is written: at the end of its unit's letters, right
-// before a comma or an exclamation mark (called: 영숙이, 영숙이!). There
-// the word before it must pass the graph nameGate: no dependent noun,
-// and no word that stands as an adverb, a determiner, a predicate or an
-// interjection of the word table (a name is a nominal or a new word).
-// The subject and the complement candidates stay beside it.
+// looks the same as the subject particle 이, and is read at the end of its
+// unit's letters (called: 영숙이, 영숙이!, 수길이 머리; once only where a
+// comma or an exclamation mark followed, where one is called). There the
+// word before it must pass the graph nameGate: no dependent noun, and no
+// word that stands as an adverb, a determiner, a predicate or an
+// interjection of the word table (a name is a nominal or a new word). The
+// letters do not tell a name from another nominal, so any nominal of the
+// table or new word stands so. The subject and the complement candidates
+// stay beside it and come first: the suffix has no count.
 const (
 	nameSuffix = "접미:이"
-	nameGate   = "앞말:부르는 이름"
+	nameGate   = "앞말:이름"
 )
 
 var ownParticles = []entry{

@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestChains — 학교에서는 gives 는 alone and 에서+는; 결과가 gives 가 alone and not 과+가; 마당에서 gives 에서 and 서 but not 에+서; nothing at the start; a chain is as long as its particles follow one another (에게서+부터+는+요); 이건요 reads the fused form before 요; with a word table 선 is read after a nominal's place with its gate, and a particle after 심 takes the honorific noun form; a particle after a unit takes the unit with it; the emphatic 가 ends a chain only after a particle (집에서가), not after a number's unit, an honorific or a closing that names or asks
+//ff:what TestChains — 학교에서는 gives 는 alone and 에서+는; 결과가 gives 가 alone and not 과+가; 마당에서 gives 에서 and 서 but not 에+서; nothing at the start; a chain is as long as its particles follow one another (에게서+부터+는+요); 이건요 reads the fused form before 요; with a word table 선 is read after a nominal's place with its gate, and a particle after 심 takes the honorific noun form; a particle after a unit takes the unit with it; the suffix 이 of a name at the unit's end takes its own graph right on a stem and keeps a suffix's graph after the suffix (학교+별+이); the emphatic 가 ends a chain only after a particle (집에서가), not after a number's unit, an honorific or a closing that names or asks
 package parse
 
 import "testing"
@@ -48,6 +48,16 @@ func TestChains(t *testing.T) {
 	}
 	if !short || !noun {
 		t.Fatal(short, noun)
+	}
+	named := wordsScan("학교별이", layerCost)
+	var onStem, afterSuffix bool
+	for _, c := range named.chains(4, 0, -1) {
+		last := c.pieces[len(c.pieces)-1]
+		onStem = onStem || (len(c.pieces) == 1 && last.names == nameSuffix && c.gate != nil && c.gate.name == nameGate)
+		afterSuffix = afterSuffix || (len(c.pieces) == 2 && c.pieces[0].names == "접미:별" && last.names == nameSuffix && c.gate == named.ix.suffixGate)
+	}
+	if !onStem || !afterSuffix {
+		t.Fatal("the suffix 이 of a name at the unit's end: its own graph right on a stem, the suffix's graph after a suffix", onStem, afterSuffix)
 	}
 	var unit bool
 	for _, c := range scanOf("3개를").chains(3, 0, -1) {

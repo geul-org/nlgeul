@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestTailsAt — 먹어요 ends in the closing 어 with 요 as well as in the particle 요; 먹던요 gets no 요 after 던; a word that does not end in 요 has only its own tails; a full stop closes a tail or a bare stem, and each such tail is told stopped; 이게 is read as a fused form; with a word table 가세요 has the honorific under 세; 3개 has the unit, and 1월~ the range sign after it
+//ff:what TestTailsAt — 먹어요 ends in the closing 어 with 요 as well as in the particle 요; 먹던요 gets no 요 after 던; a word that does not end in 요 has only its own tails (곰이: 주격, 보격 and the suffix 이 of a name); a full stop closes a tail or a bare stem, and each such tail is told stopped; 이게 is read as a fused form; with a word table 가세요 has the honorific under 세; 3개 has the unit, and 1월~ the range sign after it
 package parse
 
 import "testing"
@@ -20,7 +20,7 @@ func TestTailsAt(t *testing.T) {
 			t.Fatal(x)
 		}
 	}
-	if got := scanOf("곰이").tailsAt(2); len(got) != 2 || got[0].pieces[0].names == got[1].pieces[0].names {
+	if got := scanOf("곰이").tailsAt(2); len(got) != 3 || got[0].pieces[0].names == got[1].pieces[0].names || got[1].pieces[0].names == got[2].pieces[0].names {
 		t.Fatal(got)
 	}
 	if got := scanOf("요").tailsAt(1); len(got) != 0 {

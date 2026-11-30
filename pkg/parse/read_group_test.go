@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=sequence
-//ff:what TestReadGroup — the two case candidates of 이 after a stem come back as one piece, and before another particle only the suffix 이 stands; an entry of another class, one that is not placed and one that is defeated are left out; a shortened closing is not read right before a particle, but is before 요
+//ff:what TestReadGroup — the two case candidates of 이 after a stem come back as one piece each, with the suffix 이 of a name that ends the unit's letters (called), and before another particle only the suffix 이 stands; an entry of another class, one that is not placed and one that is defeated are left out; a shortened closing is not read right before a particle, but is before 요
 package parse
 
 import (
@@ -11,7 +11,7 @@ import (
 func TestReadGroup(t *testing.T) {
 	sc := scanOf("곰이")
 	pieces, from, starts := sc.readGroup(classParticle, 2, -1, false)
-	if len(pieces) != 2 || pieces["·이·1·주격:이"].names != "주격:이" || pieces["·이·1·보격:이"].names != "보격:이" || pieces["·이·1·주격:이"].verdict != 1 || starts["·이·1·보격:이"] != 1 || from["·이·1·주격:이"].slot != rule.LinkCase {
+	if len(pieces) != 3 || pieces["·이·1·주격:이"].names != "주격:이" || pieces["·이·1·보격:이"].names != "보격:이" || pieces["·이·0·접미:이"].names != "접미:이" || pieces["·이·1·주격:이"].verdict != 1 || starts["·이·1·보격:이"] != 1 || from["·이·1·주격:이"].slot != rule.LinkCase || !from["·이·0·접미:이"].called {
 		t.Fatal("one piece for each name", pieces)
 	}
 	if inner, _, _ := sc.readGroup(classParticle, 2, rule.LinkCase, false); len(inner) != 1 || inner["·이·0·접미:이"].names != "접미:이" {

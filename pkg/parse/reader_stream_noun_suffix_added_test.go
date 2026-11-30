@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestReaderStreamNounSuffixAdded — end to end with a small made-up word table, the suffixes added to the table of suffixes: right after a nominal of two syllables or more each is read as 접미:<form> and comes first, with particles and the copula after it (신고증을, 설정자가, 토지상에, 신고인이, 신고증이다, 설정자인); 증 after a number and its unit (제3호증의), 경 after a unit (10시경에), after a nominal (초순경) and right after a number, one a sign joins into a time too (15:00경에); 자 right after a number is a candidate (4자가: the unit 자 comes first); the suffix 대 of a range is read after a number and its unit (1990년대에) and right after a number, where the unit 대 of the same letters comes first and both stand (30대가, 제5대), and beside the particle 대로 after a unit (20명대로); 여 after a number is the suffix 접미:여 (these stand after a number with no word table too); where the stem and the suffix together are a word of the table (손해액) the whole word stays first and the suffix reading is a candidate behind it; after a nominal of one syllable (법증을) none is read, nor 증 right after a number (3증), nor any with no word table
+//ff:what TestReaderStreamNounSuffixAdded — end to end with a small made-up word table, the suffixes added to the table of suffixes: right after a nominal of two syllables or more each is read as 접미:<form> and comes first, with particles and the copula after it (신고증을, 설정자가, 토지상에, 신고인이, 신고증이다, 설정자인); 증 after a number and its unit (제3호증의), 경 after a unit (10시경에), after a nominal (초순경) and right after a number, one a sign joins into a time too (15:00경에); 자 right after a number is a candidate (4자가: the unit 자 comes first); the suffix 대 of a range is read after a number and its unit (1990년대에) and right after a number, where the unit 대 of the same letters comes first and both stand (30대가, 제5대), and beside the particle 대로 after a unit (20명대로); 여 after a number is the suffix 접미:여 (these stand after a number with no word table too); where the stem and the suffix together are a word of the table (손해액) the whole word stays first and the suffix reading is a candidate behind it; after a nominal of one syllable (법증을) none is read, nor 증 right after a number (3증), nor any but the suffix 이 of a name with no word table
 package parse
 
 import (
@@ -55,7 +55,7 @@ func TestReaderStreamNounSuffixAdded(t *testing.T) {
 		if strings.Contains(all, "[ko:접미:") != c.suffix || (c.has != "" && !strings.Contains(all, c.has)) {
 			t.Errorf("%s: a suffix read %v, want %v (and %q)\n%s", c.sentence, !c.suffix, c.suffix, c.has, all)
 		}
-		if bare := streamText(without, c.sentence); strings.Contains(bare, "[ko:접미:") {
+		if bare := strings.ReplaceAll(streamText(without, c.sentence), "[ko:접미:이]", ""); strings.Contains(bare, "[ko:접미:") {
 			t.Errorf("%s: a suffix read with no word table:\n%s", c.sentence, bare)
 		}
 	}

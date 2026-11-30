@@ -75,8 +75,8 @@ package rule
 // Quoted tells that the piece stands right after a quotation mark that
 // closes (what is quoted ends there, and the piece is written onto the
 // mark: 는 in 간다"는). Called tells that the piece ends the letters of
-// its unit that are read and that a comma or an exclamation mark stands
-// right after it (where one who is called is written: 영숙이, 영숙이!).
+// its unit that are read, with no piece after it (where the suffix 이 of a
+// name stands with nothing after it: 영숙이, 영숙이!, 수길이 머리).
 // Leads tells that the piece is the copula's stem read as dropped right
 // after a syllable 이 that begins the unit (이+(이)+니: the syllable is
 // then the nominal 이, a person or a thing pointed at), where that

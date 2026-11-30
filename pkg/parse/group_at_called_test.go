@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestGroupAtCalled — the suffix 이 after a name stands at the end of its unit's letters only when the scan is told that a comma or an exclamation mark follows them (called), and then with no piece after it; inside the letters and before another particle the fact is not set, and the subject particle stands either way
+//ff:what TestGroupAtCalled — the suffix 이 after a name stands at the end of its unit's letters with no piece after it (called), whatever sign follows the letters or none; inside the letters it does not stand so, before another particle it stands as the suffix that a particle follows (inner), and the subject particle stands either way
 package parse
 
 import "testing"
@@ -13,12 +13,7 @@ func TestGroupAtCalled(t *testing.T) {
 		return out
 	}
 	sc := scanOf("영숙이")
-	plain, _, _ := sc.groupAt(classParticle, 3, -1, false, false, false)
-	sc.called = true
 	called, from, starts := sc.groupAt(classParticle, 3, -1, false, false, false)
-	if got := names(plain); got[nameSuffix] || !got["주격:이"] {
-		t.Fatal(plain)
-	}
 	if got := names(called); !got[nameSuffix] || !got["주격:이"] || !got["보격:이"] {
 		t.Fatal(called)
 	}
@@ -37,7 +32,6 @@ func TestGroupAtCalled(t *testing.T) {
 		}
 	}
 	sc = scanOf("영숙이가")
-	sc.called = true
 	inside, _, _ := sc.groupAt(classParticle, 3, -1, false, false, false)
 	if names(inside)[nameSuffix] {
 		t.Fatal(inside)

@@ -1,5 +1,5 @@
 //ff:func feature=parse type=rule control=sequence
-//ff:what namedGate — the graph that asks the word before the suffix 이 of a called name (영숙이, 영숙이!) to be one that may be a name: the claim, the exception that it is a dependent noun of the closed set, and the exception that it stands as a word of the word table that is no nominal (an adverb, a determiner, a predicate, an interjection)
+//ff:what namedGate — the graph that asks the word before the suffix 이 of a name with nothing after it (영숙이, 영숙이!, 수길이 머리) to be one that may be a name: the claim, the exception that it is a dependent noun of the closed set, and the exception that it stands as a word of the word table that is no nominal (an adverb, a determiner, a predicate, an interjection)
 package parse
 
 import (
