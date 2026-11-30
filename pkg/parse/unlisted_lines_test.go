@@ -10,10 +10,10 @@ import (
 func TestUnlistedLines(t *testing.T) {
 	r, _ := New(Options{Words: "testdata/words.tsv"})
 	bare, _ := New(Options{})
-	if got := streamText(r, "떨어졌다"); strings.Contains(got, "떨어졌+") || strings.Contains(got, " 졌+") || !strings.Contains(got, "\n떨어졌다\n") {
+	if got := streamText(r, "떨어졌다"); strings.Contains(got, "떨어졌+") || strings.Contains(got, " 졌+") || !strings.Contains(got, "\n떨어졌다[추정:체언]\n") {
 		t.Fatal("떨어졌다 with a word table\n" + got)
 	}
-	if got := streamText(bare, "떨어졌다"); !strings.Contains(got, "\n떨어졌+다[맺음:다]\n") || !strings.Contains(got, " 졌+다[맺음:다]\n") {
+	if got := streamText(bare, "떨어졌다"); !strings.Contains(got, "\n떨어졌[추정:용언]+다[맺음:다]\n") || !strings.Contains(got, " 졌[추정:용언]+다[맺음:다]\n") {
 		t.Fatal("떨어졌다 without a word table\n" + got)
 	}
 	segs := streamFirsts(r.Stream("곰졌다 곰졌도 곰졌"))
@@ -24,7 +24,7 @@ func TestUnlistedLines(t *testing.T) {
 		if sg.Ways.Int64() != 1 || len(sg.Nodes) != 1 || len(sg.Nodes[0].Contest.Branches) != 1 || len(sg.Nodes[0].Contest.Branches[0].Words) != 1 {
 			t.Fatalf("%s: a whole new word only, %+v", segmentLine(sg), sg.Nodes)
 		}
-		if b := sg.Nodes[0].Contest.Branches[0]; b.String() != sg.Nodes[0].Contest.Text || b.Words[0].Parts[0].Name != (Name{}) || !b.Words[0].Parts[0].Stem {
+		if b := sg.Nodes[0].Contest.Branches[0]; b.String() != sg.Nodes[0].Contest.Text+"[추정:체언]" || b.Words[0].Parts[0].Name != (Name{"추정", "체언"}) || !b.Words[0].Parts[0].Stem {
 			t.Fatalf("%s: a whole new word only, %+v", segmentLine(sg), b)
 		}
 	}
@@ -38,17 +38,17 @@ func TestUnlistedLines(t *testing.T) {
 			t.Errorf("%s: want %s and no %s\n%s", in, want[0], want[1], got)
 		}
 	}
-	if got := streamText(r, "사과는 싫다"); !strings.Contains(got, "사과[열쇠:체언]+는[보조사:는]") || !strings.Contains(got, "싫+다[맺음:다]") {
+	if got := streamText(r, "사과는 싫다"); !strings.Contains(got, "사과[열쇠:체언]+는[보조사:는]") || !strings.Contains(got, "싫[추정:용언]+다[맺음:다]") {
 		t.Fatal("a nominal before particles, a word no table has before a predicate tail\n" + got)
 	}
-	if got := streamText(bare, "거네"); !strings.Contains(got, "거+네[맺음:네]") {
+	if got := streamText(bare, "거네"); !strings.Contains(got, "거[추정:용언]+네[맺음:네]") {
 		t.Fatal("without a word table the new word stands\n" + got)
 	}
 
-	if got := streamText(r, "먹었을걸"); strings.Contains(got, " 으+(ㄹ)걸") || !strings.Contains(got, "먹[열쇠:동사]+었[선어말:었]+을걸[맺음:을걸]") {
+	if got := streamText(r, "먹었을걸"); strings.Contains(got, " 으[추정:용언]+(ㄹ)걸") || !strings.Contains(got, "먹[열쇠:동사]+었[선어말:었]+을걸[맺음:을걸]") {
 		t.Fatal("먹었을걸\n" + got)
 	}
-	if got := streamText(r, "사과을걸"); !strings.Contains(got, " 으+(ㄹ)걸") {
+	if got := streamText(r, "사과을걸"); !strings.Contains(got, " 으[추정:용언]+(ㄹ)걸") {
 		t.Fatal("사과을걸: where 을걸 does not read as markers the new word 으 stands\n" + got)
 	}
 	if got := streamText(r, "마당에서"); !strings.Contains(got, "\n마당[열쇠:체언]+에[부사격:에] 서[열쇠:체언]\n") {

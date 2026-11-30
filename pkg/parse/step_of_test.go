@@ -23,8 +23,8 @@ func TestStepOf(t *testing.T) {
 	case_ := tail{start: 3, pieces: []piece{{"를", "목적격:를", 1, -1, rule.TailCase, false, ""}}}
 	other := stemCandidate{kindCandidate{kindVerb, "열쇠:동사", 1}, "열", ""}
 	free := stemCandidate{kindCandidate{0, "", 0}, "곰", ""}
-	if e = sc.stepOf(2, 4, to, free); e.verdict != sc.unlisted(2, 4, "곰", to) || e.verdict == 0.8 || e.word.Parts[0].Name != (Name{}) || e.word.Parts[0].Text != "곰" {
-		t.Fatal("a stem that does not stand has no name and the new word's verdict", e)
+	if e = sc.stepOf(2, 4, to, free); e.verdict != sc.unlisted(2, 4, "곰", to) || e.verdict == 0.8 || e.word.Parts[0].Name != (Name{"추정", "용언"}) || e.word.Parts[0].Text != "곰" {
+		t.Fatal("a stem that does not stand has the guessed name and the new word's verdict", e)
 	}
 	wrote := stemCandidate{kindCandidate{kindNominal, "열쇠:체언", 1}, "역할", "역활"}
 	if e = sc.stepOf(0, 2, tail{start: 2}, wrote); e.word.Parts[0].Written != "역활" || e.word.Parts[0].Name != (Name{"열쇠", "체언"}) || e.adn || e.det {

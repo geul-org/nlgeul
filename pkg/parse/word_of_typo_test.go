@@ -27,7 +27,7 @@ func TestWordOfTypo(t *testing.T) {
 	if right.sig != "맡기[열쇠:동사]+(어)[맺음:어(합침)]" || right.word.Parts[0].Written != "" || right.verdict <= e.verdict {
 		t.Fatal(right.sig, right.verdict)
 	}
-	if e = sc.wordOf(0, 2, tail{start: 2, shown: "맡기", wrote: "맞기", kinds: kindVerb, pieces: []piece{{"이", "주격:이", 1, -1, rule.TailCase, false, ""}}}); e.word.Parts[0].Written != "" || e.word.Parts[0].Name != (Name{}) {
+	if e = sc.wordOf(0, 2, tail{start: 2, shown: "맡기", wrote: "맞기", kinds: kindVerb, pieces: []piece{{"이", "주격:이", 1, -1, rule.TailCase, false, ""}}}); e.word.Parts[0].Written != "" || e.word.Parts[0].Name != (Name{"추정", "체언"}) {
 		t.Fatal("a misspelt verb stem before a particle", e)
 	}
 }

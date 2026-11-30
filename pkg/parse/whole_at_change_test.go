@@ -20,7 +20,7 @@ func TestWholeAtChange(t *testing.T) {
 	if got := pop.wholeAt(nil, [][]*path{{{verdict: 1}}, nil, nil}, 0, 2, false); len(got) != 0 {
 		t.Fatal("K팝 with 팝 a noun of the table: the whole new word only, turned down", got)
 	}
-	if got := wordsScan("K팝", layerCost).wholeAt(nil, [][]*path{{{verdict: 1}}, nil, nil}, 0, 2, false); len(got) != 1 || got[0].sig != "K팝" || got[0].verdict <= 0 {
+	if got := wordsScan("K팝", layerCost).wholeAt(nil, [][]*path{{{verdict: 1}}, nil, nil}, 0, 2, false); len(got) != 1 || got[0].sig != "K팝[추정:체언]" || got[0].verdict <= 0 {
 		t.Fatal("K팝 with no 팝 in the table: the whole new word", got)
 	}
 

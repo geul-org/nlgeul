@@ -45,7 +45,7 @@ func TestAfterAdnDet(t *testing.T) {
 
 	r, _ := New(Options{Words: "testdata/words.tsv"})
 	got := netText(r, "어떤마시다 어떤아이고 먹을아이고")
-	if strings.Contains(got, "] 마시[열쇠:동사]+다") || strings.Contains(got, "어떤[관형사:어떤] 아이고[열쇠:감탄사]") || strings.Contains(got, "[꾸밈:을] 아이고[열쇠:감탄사]") || !strings.Contains(got, "\n먹+을[목적격:을] 아이고[열쇠:감탄사]\n") {
+	if strings.Contains(got, "] 마시[열쇠:동사]+다") || strings.Contains(got, "어떤[관형사:어떤] 아이고[열쇠:감탄사]") || strings.Contains(got, "[꾸밈:을] 아이고[열쇠:감탄사]") || !strings.Contains(got, "\n먹[추정:체언]+을[목적격:을] 아이고[열쇠:감탄사]\n") {
 		t.Fatal("a predicate or an interjection right after what modifies a nominal\n" + got)
 	}
 	got = netText(r, "어떤마시는 어떤사과를 사과아이고 먹을빨리")

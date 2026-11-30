@@ -12,7 +12,7 @@ func TestSpacingSign(t *testing.T) {
 	if !slices.Equal(off.BoxLines("솔·겸총무", false, 0), one.BoxLines("솔·겸총무", false, 0)) {
 		t.Fatal("article 45 alone changes it")
 	}
-	if len(branchLines(off, "솔·겸총무")) != 4 || len(branchLines(two, "솔·겸총무")) != 6 || !branchLines(two, "솔·겸총무")["솔·겸 총무[열쇠:체언]"] {
+	if len(branchLines(off, "솔·겸총무")) != 4 || len(branchLines(two, "솔·겸총무")) != 6 || !branchLines(two, "솔·겸총무")["솔·겸[추정:체언] 총무[열쇠:체언]"] {
 		t.Fatal(branchLines(two, "솔·겸총무"))
 	}
 }

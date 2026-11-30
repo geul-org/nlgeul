@@ -19,7 +19,7 @@ func TestNewParseCmdBox(t *testing.T) {
 		root.SetArgs(append([]string{"parse"}, args...))
 		return root.Execute()
 	}
-	if err := run("", "아버지가"); err != nil || !strings.HasPrefix(out.String(), "┌ [0-4] 아버지가 ─ 후보경합 ") || !strings.Contains(out.String(), "\n│ 아버지+가[주격:가]") || !strings.Contains(out.String(), "\n1등 길: 아버지가  (λ 합 ") {
+	if err := run("", "아버지가"); err != nil || !strings.HasPrefix(out.String(), "┌ [0-4] 아버지가 ─ 후보경합 ") || !strings.Contains(out.String(), "\n│ 아버지[추정:체언]+가[주격:가]") || !strings.Contains(out.String(), "\n1등 길: 아버지가  (λ 합 ") {
 		t.Fatalf("%v %q", err, out.String())
 	}
 	if err := run("", "--head", "2", "--words", "testdata/words.tsv", "고양이가마당에서"); err != nil || !strings.Contains(out.String(), "어절경합 [0-8]") || !strings.Contains(out.String(), "개 생략됨)") {

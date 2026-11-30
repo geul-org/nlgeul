@@ -6,11 +6,11 @@ import "testing"
 
 func TestSearch(t *testing.T) {
 	got := scanOf("다음으로써").search()
-	if len(got) < 2 || got[0].sig != "다음+으로써[부사격:으로써]" || got[1].sig != "다음+으로[부사격:으로] 써" {
+	if len(got) < 2 || got[0].sig != "다음[추정:체언]+으로써[부사격:으로써]" || got[1].sig != "다음[추정:체언]+으로[부사격:으로] 써[추정:체언]" {
 		t.Fatal(got[0].sig, got[1].sig)
 	}
 	for _, p := range wordsScan("곰이다", layerCost).search() {
-		if p.sig == "곰 이+다[맺음:다]" {
+		if p.sig == "곰[추정:체언] 이[추정:용언]+다[맺음:다]" {
 			t.Fatal("a marker read as a new word's stem after a boundary", p.sig)
 		}
 	}
@@ -21,7 +21,7 @@ func TestSearch(t *testing.T) {
 	var attach, bare bool
 	for _, p := range lone.search() {
 		attach = attach || (p.sig == "+로[부사격:로]" && p.last.word.Attach && p.verdict <= lone.ix.unknown)
-		bare = bare || p.sig == "로"
+		bare = bare || p.sig == "로[추정:체언]"
 	}
 	if !attach || !bare || lone.attach {
 		t.Fatal("로: the attached candidate next to the new word", attach, bare)

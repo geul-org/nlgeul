@@ -13,7 +13,7 @@ func TestRootGrown(t *testing.T) {
 		t.Fatal(got)
 	}
 	one := scanOf("고양이").rootGrown(root, 3, tail{start: 3})
-	if len(one) != 1 || one[0].prev != root || one[0].sig != "고양이" || one[0].last.end != 3 {
+	if len(one) != 1 || one[0].prev != root || one[0].sig != "고양이[추정:체언]" || one[0].last.end != 3 {
 		t.Fatal("a new word is one candidate", one)
 	}
 }

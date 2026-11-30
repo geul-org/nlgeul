@@ -29,7 +29,7 @@ func TestReaderStreamNamingCopula(t *testing.T) {
 		}
 	}
 	for _, in := range []string{"마당이다", "먹기이다"} {
-		if got := streamText(r, in); strings.Contains(got, "]+이[서술격:이]+다") && strings.Contains(got, "[이름:") {
+		if got := streamText(r, in); strings.Contains(strings.ReplaceAll(got, "[추정:체언]+이[서술격:이]", ""), "]+이[서술격:이]+다") && strings.Contains(got, "[이름:") {
 			t.Errorf("%s: the copula read after a naming closing\n%s", in, got)
 		}
 	}

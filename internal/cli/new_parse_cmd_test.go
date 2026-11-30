@@ -19,7 +19,7 @@ func TestNewParseCmd(t *testing.T) {
 		root.SetArgs(append([]string{"parse"}, args...))
 		return root.Execute()
 	}
-	if err := run("", "아버지가"); err != nil || !strings.Contains(out.String(), "\n│ 아버지+가[주격:가]") {
+	if err := run("", "아버지가"); err != nil || !strings.Contains(out.String(), "\n│ 아버지[추정:체언]+가[주격:가]") {
 		t.Fatalf("%v %q", err, out.String())
 	}
 	if err := run("", "--cuts", "아버지가"); err != nil || !strings.HasPrefix(out.String(), "아버지가\t4;") {

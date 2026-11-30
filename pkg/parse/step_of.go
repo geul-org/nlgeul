@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what stepOf — the word from b to end that tail t makes when its stem stands as the candidate given: the stem and the markers after it as the parts of a word, with its verdict (the least of its pieces' and the stem's; the new word's graph for a stem that does not stand), its preference (a family name read before a title is valued as a new word is, by its syllables: the word table's counts of its letters are those of other words), the kind of the stem (none for a candidate that stands behind the words of the word table, kindBehind, which is valued by behindPref, and stands no higher than the new word of its letters when the word table lacks them), and whether it ends in a modifying closing, is a determiner, or ends in the linking closing 어/아
+//ff:what stepOf — the word from b to end that tail t makes when its stem stands as the candidate given: the stem and the markers after it as the parts of a word, with its verdict (the least of its pieces' and the stem's; the new word's graph for a stem that does not stand, which is named by a guess: guessStemName), its preference (a family name read before a title is valued as a new word is, by its syllables: the word table's counts of its letters are those of other words), the kind of the stem (none for a candidate that stands behind the words of the word table, kindBehind, which is valued by behindPref, and stands no higher than the new word of its letters when the word table lacks them), and whether it ends in a modifying closing, is a determiner, or ends in the linking closing 어/아
 package parse
 
 import (
@@ -14,6 +14,7 @@ func (sc *scan) stepOf(b, end int, t tail, r stemCandidate) step {
 		e.word.Parts[0].Name, e.word.Parts[0].Written = partName(r.name, r.stem), r.wrote
 	} else {
 		e.verdict = sc.unlisted(b, end, r.stem, t)
+		e.word.Parts[0].Name = guessStemName(r.name, r.stem, tailClass(t.pieces))
 	}
 	known := r.v > 0 && nameOf(r.name).Kind != setSurname
 	e.pref = sc.ix.stemPref(r.stem, tailClass(t.pieces), r.kind, known, sc.stemTokens(b, t.start, r)) - sc.ix.structure(b, t.pieces)

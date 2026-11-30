@@ -1,5 +1,5 @@
 //ff:func feature=parse type=helper control=sequence
-//ff:what jsonPartOf — a part as it is written in JSON: the name as it is printed (null when the part has none, a stem no table knows or a sign), known unless the part is a new word (Known), restored when it leaves no trace in the letters
+//ff:what jsonPartOf — a part as it is written in JSON: the name as it is printed (null when the part has none, a sign sent up as its letters), known unless the part is a new word (Known), restored when it leaves no trace in the letters
 package parse
 
 func jsonPartOf(p Part) JSONPart {

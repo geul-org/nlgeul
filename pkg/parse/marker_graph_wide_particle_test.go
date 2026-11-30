@@ -26,7 +26,7 @@ func TestMarkerGraphWideParticle(t *testing.T) {
 	}
 	r := streamReader(t, "words-joined.tsv")
 	const glued = "여기[열쇠:체언]+선[부사격:선(에서는)] 계약[열쇠:체언]"
-	if lines := branchLines(r, "여기선계약"); lines[glued] || !lines["여기[열쇠:체언] 선계약"] {
+	if lines := branchLines(r, "여기선계약"); lines[glued] || !lines["여기[열쇠:체언] 선계약[추정:체언]"] {
 		t.Fatal("선 before a word written onto it", lines)
 	}
 	if !branchLines(r, "여기선 계약")["여기[열쇠:체언]+선[부사격:선(에서는)]"] {

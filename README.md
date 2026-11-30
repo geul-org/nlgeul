@@ -214,7 +214,7 @@ printf '학교에 갔다.\n사과를 먹었다.\n' | ./nlgeul parse --stdin
  "segments":[
   {"region":[0,3],"text":"쪼간만","rank":1,"lambda":-17.39,"ways":3,
    "words":[{"span":[0,3],"text":"쪼간만","glued":false,
-     "candidates":[{"parts":[{"text":"쪼간","name":null,"known":false,"restored":false,"hidden":"","stem":true},
+     "candidates":[{"parts":[{"text":"쪼간","name":"추정:체언","known":false,"restored":false,"hidden":"","stem":true},
                              {"text":"만","name":"보조사:만","known":true,"restored":false,"hidden":"","stem":false}],
                     "verdict":0.41,"pref":-11.55,"lambda":-17.39},
                    ...]}]}],
@@ -231,7 +231,7 @@ printf '학교에 갔다.\n사과를 먹었다.\n' | ./nlgeul parse --stdin
 | `segments[].words[]` | 갈래의 어절(마디) 차례. 아는 후보가 없는 구간은 빈 배열 |
 | `words[].span`, `text` | 어절의 자리 `[시작, 끝)`와 글자 |
 | `words[].glued` | 앞 어절과 사이에 빈칸이 없었는가(문장 첫 어절은 거짓) |
-| `candidates[].parts[]` | 후보의 조각 차례(줄기, 표지들). `text` 글자, `name` 이름표(`종류:꼴`, 틀린 표기면 `,오타정정:맞은꼴`이 붙음, 이름 없는 줄기·기호는 `null`), `known` 낱말 표·닫힌 표·문법 표가 아는 조각이면 참(새 낱말 줄기만 거짓. 이름 없는 기호는 참), `restored` 글자에 흔적 없이 되살린 조각, `hidden` 글자에 안 보여 풀어 쓴 부분(`ㄴ`, `이`; 없으면 `""`), `stem` 줄기인가 |
+| `candidates[].parts[]` | 후보의 조각 차례(줄기, 표지들). `text` 글자, `name` 이름표(`종류:꼴`, 틀린 표기면 `,오타정정:맞은꼴`이 붙음, 이름 없는 기호는 `null`. 새 낱말 줄기는 추정한 이름 `추정:체언`·`추정:용언`·`추정:부사`), `known` 낱말 표·닫힌 표·문법 표가 아는 조각이면 참(새 낱말 줄기만 거짓. 이름 없는 기호는 참), `restored` 글자에 흔적 없이 되살린 조각, `hidden` 글자에 안 보여 풀어 쓴 부분(`ㄴ`, `이`; 없으면 `""`), `stem` 줄기인가 |
 | `candidates[].verdict`, `pref`, `lambda` | 성립, 선호, λ(= 선호 + 15·log10 성립. 성립이 0 이하면 `null`) |
 | `best_lambda` | 구간마다 1등 갈래의 `lambda`를 더한 1등 길의 λ 합 |
 

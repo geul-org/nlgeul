@@ -14,7 +14,7 @@ func TestRunParse(t *testing.T) {
 	r, _ := parse.New(parse.Options{})
 	var out bytes.Buffer
 	runParse(&out, r, []string{"아버지가"}, false, false, false, 0)
-	if !strings.Contains(out.String(), "\n│ 아버지+가[주격:가]") || strings.HasSuffix(out.String(), "\n\n") {
+	if !strings.Contains(out.String(), "\n│ 아버지[추정:체언]+가[주격:가]") || strings.HasSuffix(out.String(), "\n\n") {
 		t.Fatalf("%q", out.String())
 	}
 	out.Reset()

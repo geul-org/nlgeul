@@ -11,7 +11,7 @@ func TestOpenMarkerRuleStream(t *testing.T) {
 			t.Errorf("%s: with no rule %s", sentence, got)
 		}
 		got, notes := ruledFirst(t, "words-open-marker.tsv", sentence, "을", openMarkerRule())
-		if got != "을" {
+		if got != "을[추정:체언]" {
 			t.Errorf("%s: with the rule %s", sentence, got)
 		}
 		auxLinkedHas(t, notes, "  · "+particle+"\t"+ruleOpenMarker+"\t1.00\t통과")

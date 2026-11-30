@@ -15,7 +15,7 @@ func TestReaderStreamEmph(t *testing.T) {
 	for in, want := range map[string]string{
 		"고양이에를": "\n고양이[열쇠:체언]+에[부사격:에]+를[보조사:를]\n",
 		"고양이로를": "\n고양이[열쇠:체언]+로[부사격:로]+를[보조사:를]\n",
-		"책일랑":   "\n책+일랑[보조사:일랑]\n",
+		"책일랑":   "\n책[추정:체언]+일랑[보조사:일랑]\n",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %q\n%s", in, want, got)

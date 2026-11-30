@@ -31,7 +31,7 @@ func TestAttachedClosing(t *testing.T) {
 	}
 	r, _ := New(Options{Words: "testdata/words.tsv"})
 	got := streamText(r, "되었 으니")
-	if at, word := strings.Index(got, "+으[이음:으]+니[맺음:니]"), strings.Index(got, "\n으니\n"); at < 0 || word < 0 || word > at {
+	if at, word := strings.Index(got, "+으[이음:으]+니[맺음:니]"), strings.Index(got, "\n으니[추정:체언]\n"); at < 0 || word < 0 || word > at {
 		t.Fatal("으니 written apart\n" + got)
 	}
 }

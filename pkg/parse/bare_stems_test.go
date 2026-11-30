@@ -36,7 +36,7 @@ func TestBareStems(t *testing.T) {
 	}
 	r, _ := New(Options{Words: "testdata/words.tsv"})
 	text := streamText(r, "밥 먹")
-	if word, stem := strings.Index(text, "\n먹\n"), strings.Index(text, "\n먹[열쇠:동사]\n"); word < 0 || stem < word {
+	if word, stem := strings.Index(text, "\n먹[추정:체언]\n"), strings.Index(text, "\n먹[열쇠:동사]\n"); word < 0 || stem < word {
 		t.Fatal("the new word, then the stem with no closing\n" + text)
 	}
 	text = streamText(r, "물")

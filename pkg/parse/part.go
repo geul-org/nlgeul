@@ -8,7 +8,9 @@ package parse
 // written wrong; Written is then the stem as it is written (else ""). A
 // marker written wrong (a closing) is the right marker, and Written is
 // then the marker as it is written (ㄹ께). Hidden is "ㄴ" for (ㄴ)다 and "이"
-// for a dropped (이). A stem no table knows has no names. Depth is the
+// for a dropped (이). A stem no table knows is named by a guess (guessStemName: 추정:체언,
+// 추정:용언, 추정:부사), or has no name when its letters are all signs or
+// a run of consonant letters alone. Depth is the
 // depth of a sign of a pair (열기:2 and 닫기:2 are 2: one pair stands
 // open outside it; a closing sign with no opening one, 닫기:0, is 0) and
 // the level of a heading (제목:2 is 2); 0 for any other part.

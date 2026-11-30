@@ -37,7 +37,7 @@ func TestReaderStreamStructure(t *testing.T) {
 	}
 	subject := []Eojeol{{Parts: []Part{{Text: "고양이", Name: Name{"열쇠", "체언"}, Stem: true}, {Text: "가", Name: Name{"주격", "가"}}}, End: 4}}
 	complement := []Eojeol{{Parts: []Part{{Text: "고양이", Name: Name{"열쇠", "체언"}, Stem: true}, {Text: "가", Name: Name{"보격", "가"}}}, End: 4}}
-	if n := len(a[1].Branches); !reflect.DeepEqual(a[1].Branches[0].Words, subject) || !reflect.DeepEqual(a[1].Branches[1].Words, complement) || n < 6 || lastOneWord(a[1].Branches) != "고양이가" {
+	if n := len(a[1].Branches); !reflect.DeepEqual(a[1].Branches[0].Words, subject) || !reflect.DeepEqual(a[1].Branches[1].Words, complement) || n < 6 || lastOneWord(a[1].Branches) != "고양이가[추정:체언]" {
 		t.Fatalf("고양이가: %+v", a[1].Branches)
 	}
 	drinks := []Eojeol{{Parts: []Part{{Text: "마시", Name: Name{"열쇠", "동사"}, Stem: true}, {Text: "다", Hidden: "ㄴ", Name: Name{"맺음", "ㄴ다"}}}, End: 3}}
@@ -107,7 +107,7 @@ func TestReaderStreamStructure(t *testing.T) {
 		t.Fatal(err)
 	}
 	e := streamContests(bare, "고양이가마당에서물을마신다")
-	right := "고양이+가[주격:가] 마당+에서[주격:에서] 물+을[목적격:을] 마신+다[맺음:다]"
+	right := "고양이[추정:체언]+가[주격:가] 마당[추정:체언]+에서[주격:에서] 물[추정:체언]+을[목적격:을] 마신[추정:용언]+다[맺음:다]"
 	if len(e) != 1 || e[0].Text != "고양이가마당에서물을마신다" || e[0].Unit != 0 || !e[0].Plural() || len(e[0].Branches) < 4 || !hasBranch(e[0].Branches, right) {
 		t.Fatalf("a unit whose candidates agree on no cut is one stretch: %+v", e)
 	}

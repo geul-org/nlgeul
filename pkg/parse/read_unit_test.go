@@ -15,7 +15,7 @@ func TestReadUnit(t *testing.T) {
 		return append(notes, contestLines(contests)...)
 	}
 	plain := lines(ix, unit{text: "아버지가"}, false)
-	if len(plain) < 2 || !strings.HasPrefix(plain[0], "아버지+가[주격:가]\t") {
+	if len(plain) < 2 || !strings.HasPrefix(plain[0], "아버지[추정:체언]+가[주격:가]\t") {
 		t.Fatal(plain)
 	}
 	traced := lines(ix, unit{text: "아버지가."}, true)
@@ -45,8 +45,8 @@ func TestReadUnit(t *testing.T) {
 		t.Fatal("an opening sign alone", got)
 	}
 	if got := lines(ix, unit{text: long}, false); len(got) <= 16 || !slices.ContainsFunc(got, func(l string) bool {
-		return strings.HasPrefix(l, "아버지+가[주격:가] 방에+들[접미:들] 어가신+다[맺음:다]\t")
-	}) || !slices.ContainsFunc(got, func(l string) bool { return strings.HasPrefix(l, long+"\t") }) {
+		return strings.HasPrefix(l, "아버지[추정:체언]+가[주격:가] 방에[추정:체언]+들[접미:들] 어가신[추정:용언]+다[맺음:다]\t")
+	}) || !slices.ContainsFunc(got, func(l string) bool { return strings.HasPrefix(l, long+"[추정:체언]\t") }) {
 		t.Fatal("every candidate the search keeps", got)
 	}
 }

@@ -20,7 +20,7 @@ func TestReadOntoGloss(t *testing.T) {
 		u.gloss = c.gloss
 		got, _ := readOnto(r.ix, u, false)
 		all := "\n" + strings.Join(contestLines(got), "\n") + "\n"
-		if strings.Contains(all, "관하[열쇠:동사]+치[맺음:지]") != c.marker || !strings.Contains(all, "\n관치\t") || !strings.Contains(all, "\n관[열쇠:체언] 치[열쇠:체언]\t") {
+		if strings.Contains(all, "관하[열쇠:동사]+치[맺음:지]") != c.marker || !strings.Contains(all, "\n관치[추정:체언]\t") || !strings.Contains(all, "\n관[열쇠:체언] 치[열쇠:체언]\t") {
 			t.Errorf("gloss %d: marker %v\n%s", c.gloss, c.marker, all)
 		}
 	}

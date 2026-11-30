@@ -154,7 +154,7 @@ func TestAfterClosings(t *testing.T) {
 	if got := streamText(bare, "먹기는 먹기에는"); strings.Contains(got, "[이름:기]") {
 		t.Fatal("기 without a word table\n" + got)
 	}
-	if got := streamText(bare, "먹는지를"); !strings.Contains(got, "먹+는지[맺음:는지]+를[목적격:를]") {
+	if got := streamText(bare, "먹는지를"); !strings.Contains(got, "먹[추정:용언]+는지[맺음:는지]+를[목적격:를]") {
 		t.Fatal("는지 and 를 without a word table\n" + got)
 	}
 }

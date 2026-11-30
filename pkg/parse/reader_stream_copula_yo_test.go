@@ -15,7 +15,7 @@ func TestReaderStreamCopulaYo(t *testing.T) {
 	for in, want := range map[string]string{
 		"학교이요": "\n학교[열쇠:체언]+이[서술격:이]+요[맺음:요]\n",
 		"문제이요": "\n문제[열쇠:체언]+이[서술격:이]+요[맺음:요]\n",
-		"아니요":  "\n아니+요[맺음:요]\n",
+		"아니요":  "\n아니[추정:용언]+요[맺음:요]\n",
 	} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %q\n%s", in, want, got)

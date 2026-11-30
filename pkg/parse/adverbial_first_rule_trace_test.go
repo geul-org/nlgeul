@@ -14,8 +14,8 @@ func TestAdverbialFirstRuleTrace(t *testing.T) {
 		text string
 		want []string
 	}{
-		{"학교에서", []string{"  · 학교[열쇠:체언]+에서[부사격:에서]" + name, "  · 학교에+서[부사격:서]" + name}},
-		{"학교에서는", []string{"  · 학교[열쇠:체언]+에서[부사격:에서]+는[보조사:는]" + name, "  · 학교에+서[부사격:서]+는[보조사:는]" + name}},
+		{"학교에서", []string{"  · 학교[열쇠:체언]+에서[부사격:에서]" + name, "  · 학교에[추정:체언]+서[부사격:서]" + name}},
+		{"학교에서는", []string{"  · 학교[열쇠:체언]+에서[부사격:에서]+는[보조사:는]" + name, "  · 학교에[추정:체언]+서[부사격:서]+는[보조사:는]" + name}},
 		{"여기서", []string{"  · 여기[열쇠:체언]+서[부사격:서]" + name}},
 	}
 	r := streamReader(t, "words-adverbial.tsv")

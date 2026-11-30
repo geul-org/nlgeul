@@ -12,7 +12,7 @@ import (
 func TestWordOf(t *testing.T) {
 	sc := scanOf("곰이것")
 	e := sc.wordOf(0, 2, tail{start: 1, pieces: []piece{{"이", "주격:이", 1, -1.2, 0, false, ""}}})
-	if e.sig != "곰+이[주격:이]" || wordLabels(e.word) != "새 낱말 + 주격:이" || e.verdict != sc.ix.unknown || e.end != 2 {
+	if e.sig != "곰[추정:체언]+이[주격:이]" || wordLabels(e.word) != "새 낱말 + 주격:이" || e.verdict != sc.ix.unknown || e.end != 2 {
 		t.Fatal(e)
 	}
 	if e = sc.wordOf(2, 3, tail{start: 3}); e.sig != "것[의존명사:것]" || e.verdict != 1 {
@@ -23,7 +23,7 @@ func TestWordOf(t *testing.T) {
 	if e.sig != "고양이[열쇠:체언]+가[주격:가]" || e.verdict <= ws.ix.unknown || math.Abs(e.pref-(math.Log10(1000/ws.ix.lexTotal)-1.2-costPiece)) > 1e-9 {
 		t.Fatal(e)
 	}
-	if e = ws.wordOf(4, 6, tail{start: 6, pieces: []piece{{"다", "맺음:다", 1, -4, rule.TailPred, false, ""}}}); e.verdict > 0 || e.word.Parts[0].Name != (Name{}) {
+	if e = ws.wordOf(4, 6, tail{start: 6, pieces: []piece{{"다", "맺음:다", 1, -4, rule.TailPred, false, ""}}}); e.verdict > 0 || e.word.Parts[0].Name != (Name{"추정", "용언"}) {
 		t.Fatal("a noun of the table before a closing stands neither as known nor as a new word", e)
 	}
 	rare := wordsScan("of", layerCost)
@@ -41,8 +41,8 @@ func TestWordOf(t *testing.T) {
 		}
 	}
 	sc = scanOf("마신다")
-	e = sc.wordOf(0, 3, tail{start: 2, base: '시', pieces: []piece{{"(ㄴ)다", "맺음:ㄴ다", 1, -4, 0, false, ""}}})
-	if e.sig != "마시+(ㄴ)다[맺음:ㄴ다]" || e.end != 3 {
+	e = sc.wordOf(0, 3, tail{start: 2, base: '시', pieces: []piece{{"(ㄴ)다", "맺음:ㄴ다", 1, -4, rule.TailPred, false, ""}}})
+	if e.sig != "마시[추정:용언]+(ㄴ)다[맺음:ㄴ다]" || e.end != 3 {
 		t.Fatal(e)
 	}
 	if e = scanOf("봐").wordOf(0, 1, tail{start: 1, base: '보', pieces: []piece{{"(아)", "맺음:어(합침)", 1, 0, rule.TailPred, false, ""}}}); e.sig != "보[보조 용언:보]+(아)[맺음:어(합침)]" || e.verdict != 1 {
@@ -80,7 +80,7 @@ func TestWordOf(t *testing.T) {
 		t.Fatal("a known verb that is no auxiliary, after a boundary", e)
 	}
 	adj := []piece{{"다", "맺음:다", 1, -1, rule.TailAdj, false, ""}}
-	if e = wordsScan("열어있다", layerCost).wordOf(2, 4, tail{start: 3, pieces: adj}); e.verdict > 0 || e.word.Parts[0].Name != (Name{}) {
+	if e = wordsScan("열어있다", layerCost).wordOf(2, 4, tail{start: 3, pieces: adj}); e.verdict > 0 || e.word.Parts[0].Name != (Name{"추정", "용언"}) {
 		t.Fatal("an auxiliary verb's letters that stand as no known word before an adjective's closing, nor as a new word (a stem in ㅆ)", e)
 	}
 	if e = scanOf("열어있다").wordOf(2, 4, tail{start: 3, pieces: adj}); e.verdict != 1 {

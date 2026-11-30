@@ -21,7 +21,7 @@ func TestAdverbialFirstRuleParticle(t *testing.T) {
 			t.Fatal("new candidate", br.String())
 		}
 		want := old.Pref
-		if br.String() == adv || br.String() == "학교에+서[부사격:서]+는[보조사:는]" {
+		if br.String() == adv || br.String() == "학교에[추정:체언]+서[부사격:서]+는[보조사:는]" {
 			want += bonusSameLetters
 		}
 		if !almost(br.Pref, want) {

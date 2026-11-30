@@ -23,14 +23,14 @@ func TestReaderStreamGuess(t *testing.T) {
 		{"3.5zz", []string{"\n3.5[수:십진]+zz[추정:단위]\t성립 0.41"}, nil},
 		{"7zz째", []string{"\n7[수:십진]+zz[추정:단위]+째[차례:째]\t"}, nil},
 		{"7zz당", []string{"\n7[수:십진]+zz[추정:단위]+당[접미:당]\t"}, nil},
-		{"64GB", []string{"\n64[수:십진]+GB[단위:기가바이트]\t성립 1.00"}, []string{"추정"}},
-		{"3~5zz", nil, []string{"추정"}},
-		{"120/73zz", nil, []string{"추정"}},
-		{"F-35zz", nil, []string{"추정"}},
-		{"7zz-3", nil, []string{"추정"}},
-		{"0xFF", nil, []string{"추정"}},
-		{"7zzzzz", nil, []string{"추정"}},
-		{"zz7", nil, []string{"추정"}},
+		{"64GB", []string{"\n64[수:십진]+GB[단위:기가바이트]\t성립 1.00"}, []string{"추정:단위"}},
+		{"3~5zz", nil, []string{"추정:단위"}},
+		{"120/73zz", nil, []string{"추정:단위"}},
+		{"F-35zz", nil, []string{"추정:단위"}},
+		{"7zz-3", nil, []string{"추정:단위"}},
+		{"0xFF", nil, []string{"추정:단위"}},
+		{"7zzzzz", nil, []string{"추정:단위"}},
+		{"zz7", nil, []string{"추정:단위"}},
 	}
 	for _, r := range []*Reader{bare, words} {
 		for _, c := range cases {
@@ -49,7 +49,7 @@ func TestReaderStreamGuess(t *testing.T) {
 		text := scoredText(words, c.sentence)
 		lacks := []string(nil)
 		if c.has == nil {
-			lacks = []string{"추정"}
+			lacks = []string{"추정:단위"}
 		}
 		checkLines(t, c.sentence, text, c.has, lacks)
 	}

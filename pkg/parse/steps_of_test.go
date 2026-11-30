@@ -34,7 +34,7 @@ func TestStepsOf(t *testing.T) {
 		t.Fatal("an atom of two names", atom)
 	}
 	lone := wordsScan("사십", layerCost).stepsOf(0, 2, tail{start: 2})
-	if len(lone) != 2 || lone[0].sig != "사십[수:한글십진]" || lone[0].kind != 0 || lone[1].sig != "사십" || lone[0].verdict > lone[1].verdict {
+	if len(lone) != 2 || lone[0].sig != "사십[수:한글십진]" || lone[0].kind != 0 || lone[1].sig != "사십[추정:체언]" || lone[0].verdict > lone[1].verdict {
 		t.Fatal("a number behind the word table's words, of letters the table lacks, before their new word", lone)
 	}
 	glued := &scan{ix: streamReader(t, "words-sentence.tsv").ix, s: []rune("밥학생이되었다")}
@@ -46,7 +46,7 @@ func TestStepsOf(t *testing.T) {
 	if now := glued.stepsOf(3, 4, tail{start: 4}); len(now) != 1 || now[0].sig != "이[관형사:이]" {
 		t.Fatal("no number where the new word of its letters does not stand (the letters read as markers there)", now)
 	}
-	if one := scanOf("고양이").stepsOf(0, 3, tail{start: 3}); len(one) != 1 || one[0].word.Parts[0].Name != (Name{}) {
+	if one := scanOf("고양이").stepsOf(0, 3, tail{start: 3}); len(one) != 1 || one[0].word.Parts[0].Name != (Name{"추정", "체언"}) {
 		t.Fatal("a new word is one candidate", one)
 	}
 }

@@ -7,7 +7,7 @@ import "testing"
 func TestSpacingTitleStrict(t *testing.T) {
 	r := spacingReader(t, "words-spacing.tsv", "48")
 	lines := branchLines(r, "갑돌씨앗이")
-	if !lines["갑돌 씨[열쇠:체언] 앗+이[주격:이]"] || lines["갑돌 씨앗+이[주격:이]"] {
+	if !lines["갑돌[추정:체언] 씨[열쇠:체언] 앗[추정:체언]+이[주격:이]"] || lines["갑돌[추정:체언] 씨앗[추정:체언]+이[주격:이]"] {
 		t.Fatal(lines)
 	}
 	for line := range lines {

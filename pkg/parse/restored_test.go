@@ -97,7 +97,7 @@ func TestRestored(t *testing.T) {
 		opt        Options
 		push, gone string
 	}{
-		{Options{}, "push하+(여)[맺음:어(합침)]", ""},
+		{Options{}, "push하[추정:용언]+(여)[맺음:어(합침)]", ""},
 		{Options{Words: "testdata/words.tsv"}, "\n하[열쇠:동사]+(여)[맺음:어(합침)]\n", "push하"},
 	} {
 		r, _ := New(c.opt)
@@ -115,26 +115,26 @@ func TestRestored(t *testing.T) {
 		dead     bool
 	}{
 		{"하지는", "(아)", true}, {"말하지는", "(아)", true}, {"하서", "(아)", true},
-		{"해", "하+(여)[맺음:어(합침)]", false}, {"해서", "하+(여)서[맺음:어서(합침)]", false}, {"했다", "하+(였)[선어말:ㅆ]+다[맺음:다]", false},
-		{"가서", "가+(아)서[맺음:어서(합침)]", false}, {"가", "가+(아)[맺음:어(합침)]", false},
+		{"해", "하[추정:용언]+(여)[맺음:어(합침)]", false}, {"해서", "하[추정:용언]+(여)서[맺음:어서(합침)]", false}, {"했다", "하[추정:용언]+(였)[선어말:ㅆ]+다[맺음:다]", false},
+		{"가서", "가[추정:용언]+(아)서[맺음:어서(합침)]", false}, {"가", "가[추정:용언]+(아)[맺음:어(합침)]", false},
 	} {
 		got, withTable := streamText(plain, c.in), streamText(lexed, c.in)
 		wantTable := c.want
 		if !c.dead {
-			wantTable = strings.Replace(c.want, "+(", "[열쇠:동사]+(", 1)
+			wantTable = strings.Replace(c.want, "[추정:용언]+(", "[열쇠:동사]+(", 1)
 		}
 		if strings.Contains(got, c.want) == c.dead || strings.Contains(withTable, wantTable) == c.dead {
 			t.Errorf("%s: 하 holds no 어/아 that leaves no trace, 해 and any other stem keep theirs (dead: %v)\n%s\n%s", c.in, c.dead, got, withTable)
 		}
 	}
 	bare, _ := New(Options{})
-	if got := streamText(bare, "api과"); !strings.Contains(got, "api[열:영숫자] 고+(아)[맺음:어(합침)]") {
+	if got := streamText(bare, "api과"); !strings.Contains(got, "api[열:영숫자] 고[추정:용언]+(아)[맺음:어(합침)]") {
 		t.Fatal("a stem of one syllable after the boundary where the script changes\n" + got)
 	}
-	if got := streamText(bare, "따라"); !strings.Contains(got, "따르+(아)[맺음:어(합침)]") {
+	if got := streamText(bare, "따라"); !strings.Contains(got, "따르[추정:용언]+(아)[맺음:어(합침)]") {
 		t.Fatal("without a word table 따르+(아) stands\n" + got)
 	}
-	if got := streamText(bare, "싸 써"); strings.Contains(got, "쓰+(아)") || !strings.Contains(got, "쓰+(어)[맺음:어(합침)]") {
+	if got := streamText(bare, "싸 써"); strings.Contains(got, "쓰+(아)") || !strings.Contains(got, "쓰[추정:용언]+(어)[맺음:어(합침)]") {
 		t.Fatal("without a word table too a stem of one syllable takes 어 only\n" + got)
 	}
 }

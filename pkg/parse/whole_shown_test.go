@@ -11,7 +11,7 @@ func TestWholeShown(t *testing.T) {
 		t.Fatal("held back", got)
 	}
 	got := sc.whole(nil, best, 2, true)
-	if len(got) != 1 || got[0].sig != "구름" {
+	if len(got) != 1 || got[0].sig != "구름[추정:체언]" {
 		t.Fatal("shown", got)
 	}
 }

@@ -17,7 +17,7 @@ func TestSpacingAlready(t *testing.T) {
 	const line = "고양이[열쇠:체언] 세[열쇠:관형사] 마리[열쇠:체언]"
 	unit := spacingReader(t, "words-spacing.tsv", "43")
 	was, now := branchLines(off, "고양이세마리"), branchLines(unit, "고양이세마리")
-	if !was[line] || !now[line] || !now["고양이세 마리[열쇠:체언]"] || !now["고양이세 마리[단위:마리]"] || len(now) != len(was)+2 {
+	if !was[line] || !now[line] || !now["고양이세[추정:체언] 마리[열쇠:체언]"] || !now["고양이세[추정:체언] 마리[단위:마리]"] || len(now) != len(was)+2 {
 		t.Fatal(len(was), len(now))
 	}
 }

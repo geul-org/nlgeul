@@ -10,7 +10,7 @@ import (
 func TestWholeAtCut(t *testing.T) {
 	r := streamReader(t, "words.tsv")
 	lines := "\n" + strings.Join(streamLines(r, "~/a/b/결과는 좋다"), "\n") + "\n"
-	for _, want := range []string{"\n~/a/b/결과는[열:경로]\n", "\n~/a/b/[열:경로] 결과[열쇠:체언]+는[보조사:는]\n", "\n~/a/b/결과는\n", "\n~/a/b/결과+는[보조사:는]\n"} {
+	for _, want := range []string{"\n~/a/b/결과는[열:경로]\n", "\n~/a/b/[열:경로] 결과[열쇠:체언]+는[보조사:는]\n", "\n~/a/b/결과는[추정:체언]\n", "\n~/a/b/결과[추정:체언]+는[보조사:는]\n"} {
 		if !strings.Contains(lines, want) {
 			t.Errorf("%q is not in%s", want, lines)
 		}

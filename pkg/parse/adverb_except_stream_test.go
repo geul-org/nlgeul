@@ -31,7 +31,7 @@ func TestAdverbExceptStream(t *testing.T) {
 			t.Errorf("%s: %q read\n%s", in, not, got)
 		}
 	}
-	if got := streamText(r, "빨리이다"); !strings.Contains(got, "\n빨리이다\n") {
+	if got := streamText(r, "빨리이다"); !strings.Contains(got, "\n빨리이다[추정:체언]\n") {
 		t.Fatal("the new word of the same letters stays\n" + got)
 	}
 }

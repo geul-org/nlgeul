@@ -15,7 +15,7 @@ func TestWholeAt(t *testing.T) {
 	}
 	open := wordsScan("K팝", layerCost)
 	open.starts = map[int]bool{0: true}
-	if got := open.wholeAt(nil, [][]*path{{{verdict: 1}}, nil, nil}, 0, 2, false); len(got) != 1 || got[0].sig != "K팝" || got[0].verdict <= 0 {
+	if got := open.wholeAt(nil, [][]*path{{{verdict: 1}}, nil, nil}, 0, 2, false); len(got) != 1 || got[0].sig != "K팝[추정:체언]" || got[0].verdict <= 0 {
 		t.Fatal("K팝 from a place a word may begin at: the whole new word", got)
 	}
 }

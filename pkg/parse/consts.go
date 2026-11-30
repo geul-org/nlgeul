@@ -50,6 +50,25 @@ const (
 	keyKind = "열쇠"
 )
 
+// guessNounName and guessPredName name a stem no table lists (a new
+// word) by what its letters and its place alone tell: the kind 추정, a
+// guess, as guessUnitName is, and in it what the stem is guessed to
+// stand as. A stem with a predicate's tail after it (predTails) is
+// guessed a predicate's (verb or adjective: the tail does not tell
+// which); a stem with particles, the copula or nothing after it is
+// guessed a nominal. The letters are not written into the name.
+// guessAdvName names such a stem guessed an adverb: one that stands with
+// nothing after it and whose letters are a run of Hangul syllables
+// written twice (twiceRun: 휘뚱휘뚱), the shape of a word that mimics
+// a sound or a look; it is a candidate beside the nominal's, behind it.
+// guessKind is the kind of the three, and of guessUnitName.
+const (
+	guessNounName = "추정:체언"
+	guessPredName = "추정:용언"
+	guessAdvName  = "추정:부사"
+	guessKind     = "추정"
+)
+
 // typoSign and typoName mark a part written in a wrong form: the sign
 // that joins the mark to the part's candidates, and the mark's name
 // (corrected). 열쇠:동사 written 맞기 is 열쇠:동사,오타정정:맞기.

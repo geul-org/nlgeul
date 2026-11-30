@@ -47,7 +47,7 @@ func TestAddWords(t *testing.T) {
 	}
 	bare, _ := New(Options{})
 	for _, s := range []string{"네가", "니가"} {
-		if got := streamText(bare, s); strings.Contains(got, s[:len(s)-len("가")]+"[") {
+		if got := streamText(bare, s); strings.Contains(strings.ReplaceAll(got, s[:len(s)-len("가")]+"[추정:", ""), s[:len(s)-len("가")]+"[") {
 			t.Fatal(s + " without a word table\n" + got)
 		}
 	}

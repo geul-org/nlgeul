@@ -13,7 +13,7 @@ func TestReaderStreamQuotedUnshut(t *testing.T) {
 		in, text, cand string
 	}{
 		{"책이라고 했다", "책이라고", "책[열쇠:체언]+이라고[부사격:이라고]"},
-		{"좋다라고 했다", "좋다라고", "좋다+라고[부사격:라고]"},
+		{"좋다라고 했다", "좋다라고", "좋다[추정:체언]+라고[부사격:라고]"},
 	} {
 		got, notes := quotedBranches(t, c.in, c.text, true)
 		plain, _ := quotedBranches(t, c.in, c.text, false)

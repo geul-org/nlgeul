@@ -111,10 +111,10 @@ func TestCopulas(t *testing.T) {
 	if got := streamText(r, "고래네"); strings.Contains(got, "(이)[서술격:이(빠짐)]+네") {
 		t.Fatal("고래, a word no table has, before 네\n" + got)
 	}
-	if got := streamText(r, "뚜루라는"); !strings.Contains(got, "뚜루+(이)[서술격:이(빠짐)]+라는[꾸밈:라는]") {
+	if got := streamText(r, "뚜루라는"); !strings.Contains(got, "뚜루[추정:체언]+(이)[서술격:이(빠짐)]+라는[꾸밈:라는]") {
 		t.Fatal("뚜루, a word no table has, before the quoting 라는\n" + got)
 	}
-	if got := streamText(r, "고래다"); !strings.Contains(got, "고래+(이)[서술격:이(빠짐)]+다[맺음:다]") {
+	if got := streamText(r, "고래다"); !strings.Contains(got, "고래[추정:체언]+(이)[서술격:이(빠짐)]+다[맺음:다]") {
 		t.Fatal("고래 before 다, as before\n" + got)
 	}
 	bare, _ := New(Options{})

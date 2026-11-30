@@ -9,14 +9,14 @@ import (
 
 func TestSpacingTitle(t *testing.T) {
 	r := spacingReader(t, "words-spacing.tsv", "48")
-	if !branchLines(r, "갑돌씨가")["갑돌 씨[열쇠:체언]+가[주격:가]"] {
+	if !branchLines(r, "갑돌씨가")["갑돌[추정:체언] 씨[열쇠:체언]+가[주격:가]"] {
 		t.Fatal("no candidate", branchLines(r, "갑돌씨가"))
 	}
 	st := r.Stream("갑돌씨가")
 	first, _ := st.Next()
 	ways := streamWays(st, first)
 	stem, nodes := nodesAt(ways, Span{0, 2}), nodesAt(ways, Span{2, 4})
-	if len(stem) == 0 || stem[0].Contest.Branches[0].String() != "갑돌" || stem[0].Contest.Branches[0].Verdict > 2/(1+forceNew)-1+1e-9 {
+	if len(stem) == 0 || stem[0].Contest.Branches[0].String() != "갑돌[추정:체언]" || stem[0].Contest.Branches[0].Verdict > 2/(1+forceNew)-1+1e-9 {
 		t.Fatal("no new word 갑돌", stem)
 	}
 	if len(nodes) == 0 {
