@@ -95,6 +95,7 @@ const (
 	whyFusedIn       = "뒤의 조각이 이 글자의 모음에 합쳐진 어/아나 ㅆ이다"
 	whySides         = "양쪽이 맞는 글자 열이 아니다"
 	whyBoth          = "양쪽이 모두 그 글자 열이다"
+	whyNumberLetter  = "수 바로 뒤의 점이고 로마자가 바로 이어진다"
 	whyAlone         = "점이 하나뿐이다"
 	whyRepeated      = "점이 이어진다"
 	whyExtension     = "확장자 목록에 없다"

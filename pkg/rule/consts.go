@@ -199,6 +199,7 @@ const (
 	MarkJoins                  // it is one hyphen cut out as a unit of its own between two amounts written with no space: a word of the unit table right after a digit stands right before it and a digit right after it (2021년-2030년)
 	MarkFrameOpen              // it is the first letter of its word (the letters between two spaces) and the same sign is the last, with letters between them and no other of the sign among those (│50퍼센트│: a cell's two walls)
 	MarkFrameShut              // it is the last letter of such a word: the same sign is the first, with letters between them and no other of the sign among those
+	MarkNumLetter              // a number read as such (no candidate joins it to the run after the sign) ends right before it and a Latin letter stands right after it (7.Summary: a list's number written onto its item with no space)
 )
 
 // The facts a list is asked for (List.Of).
