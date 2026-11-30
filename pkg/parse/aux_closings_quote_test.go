@@ -9,8 +9,8 @@ import (
 
 func TestAuxClosingsQuote(t *testing.T) {
 	r, _ := New(Options{Words: "testdata/words.tsv"})
-	r.ix.lex["좋"] = word{kinds: kindAdj, count: 50, by: [6]int{0, 0, 50}}
-	r.ix.lex["떠나"] = word{kinds: kindVerb, count: 50, by: [6]int{0, 50}}
+	r.ix.lex["좋"] = word{kinds: kindAdj, count: 50, by: [8]int{0, 0, 50}}
+	r.ix.lex["떠나"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
 	for in, want := range map[string]string{
 		"좋다고만":  "좋[열쇠:형용사]+다고[맺음:다고]+만[보조사:만]",
 		"가자고는":  "가[열쇠:동사]+자고[맺음:자고]+는[보조사:는]",
@@ -22,7 +22,7 @@ func TestAuxClosingsQuote(t *testing.T) {
 			t.Errorf("%s: want %s first\n%v", in, want, got)
 		}
 	}
-	r.ix.lex["학생"] = word{kinds: kindNominal, count: 50, by: [6]int{50}}
+	r.ix.lex["학생"] = word{kinds: kindNominal, count: 50, by: [8]int{50}}
 	if got := flatNodes(r, "학생이라고는", true); len(got) != 1 || !strings.HasSuffix(got[0], "} 학생[열쇠:체언]+이라고[부사격:이라고]+는[보조사:는]") {
 		t.Fatal(got)
 	}

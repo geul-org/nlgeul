@@ -26,9 +26,9 @@ func TestSoundedRestores(t *testing.T) {
 		t.Fatal("no word table", got)
 	}
 	r, _ := New(Options{Words: "testdata/words.tsv"})
-	r.ix.lex["던지"] = word{kinds: kindVerb, count: 50, by: [6]int{0, 50}}
-	r.ix.lex["지"] = word{kinds: kindVerb, count: 50, by: [6]int{0, 50}}
-	r.ix.lex["저"] = word{kinds: kindNominal, count: 50, by: [6]int{50}}
+	r.ix.lex["던지"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
+	r.ix.lex["지"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
+	r.ix.lex["저"] = word{kinds: kindNominal, count: 50, by: [8]int{50}}
 	if got := streamText(r, "던저"); !strings.Contains(got, "던지[열쇠:동사]+(어)[맺음:어(합침)]") {
 		t.Fatal("던저\n" + got)
 	}

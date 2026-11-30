@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestParseWord — a line gives its key, kind, irregular type and count; a verb and an adjective are told apart; an unlisted part of speech stands alone; a line of five columns gives its right form (an empty fifth column or four columns give ""); a line with other than four or five columns, no key or a bad count is refused
+//ff:what TestParseWord — a line gives its key, kind, irregular type and count; a verb and an adjective are told apart; an interjection, a preposition and a conjunction each have their own kind, and an unlisted part of speech is folded as the interjections are; a line of five columns gives its right form (an empty fifth column or four columns give ""); a line with other than four or five columns, no key or a bad count is refused
 package parse
 
 import "testing"
@@ -11,8 +11,13 @@ func TestParseWord(t *testing.T) {
 	if _, kind, irr, _, _, _ := parseWord("덥\t형용사\tㅂ\t7"); kind != kindAdj || irr != irrB {
 		t.Fatal(kind, irr)
 	}
-	if _, kind, _, _, _, err := parseWord("of\t전치사\t\t3"); err != nil || kind != kindAlone {
+	if _, kind, _, _, _, err := parseWord("of\t전치사\t\t3"); err != nil || kind != kindPreposition {
 		t.Fatal(kind, err)
+	}
+	for part, want := range map[string]int{"감탄사": kindInterjection, "접속사": kindConjunction, "의존명사": kindInterjection} {
+		if _, kind, _, _, _, err := parseWord("흠\t" + part + "\t\t3"); err != nil || kind != want {
+			t.Fatal(part, kind, err)
+		}
 	}
 	if key, kind, irr, count, right, err := parseWord("맞기\t동사\t규칙\t0\t맡기"); err != nil || key != "맞기" || kind != kindVerb || irr != 0 || count != 0 || right != "맡기" {
 		t.Fatal(key, kind, irr, count, right, err)

@@ -69,7 +69,7 @@ func TestStemCandidates(t *testing.T) {
 		t.Fatal(stem, wrote)
 	}
 	aux := wordsScan("해줘", layerCost)
-	aux.ix.lex["주"] = word{kinds: kindVerb, count: 10000, by: [6]int{0, 10000}}
+	aux.ix.lex["주"] = word{kinds: kindVerb, count: 10000, by: [8]int{0, 10000}}
 	jwo := tail{start: 2, base: '주', pieces: []piece{{text: "(어)", names: "맺음:어(합침)", verdict: 1, tail: rule.TailPred}}}
 	stem, apart, low, _ := stemIn(aux, 1, jwo, false)
 	aux.connEnds[1] = true

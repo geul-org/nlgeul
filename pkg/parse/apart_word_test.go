@@ -5,7 +5,7 @@ package parse
 import "testing"
 
 func TestApartWord(t *testing.T) {
-	noun := word{kinds: kindNominal, count: 500, by: [6]int{500}}
+	noun := word{kinds: kindNominal, count: 500, by: [8]int{500}}
 
 	title := wordsScan("A씨가", layerCost)
 	title.ix.lex["씨"] = noun
@@ -24,7 +24,7 @@ func TestApartWord(t *testing.T) {
 	}
 
 	verb := wordsScan("OO내는", layerCost)
-	verb.ix.lex["내"] = word{kinds: kindNominal | kindVerb, count: 500, by: [6]int{250, 250}}
+	verb.ix.lex["내"] = word{kinds: kindNominal | kindVerb, count: 500, by: [8]int{250, 250}}
 	if verb.apartWord(2, 4) {
 		t.Fatal("내는: 내 reads as a verb too")
 	}

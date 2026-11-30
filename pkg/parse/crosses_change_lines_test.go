@@ -9,11 +9,11 @@ import (
 
 func TestCrossesChangeLines(t *testing.T) {
 	r, _ := New(Options{Words: "testdata/words.tsv"})
-	noun := word{kinds: kindNominal, count: 500, by: [6]int{500}}
+	noun := word{kinds: kindNominal, count: 500, by: [8]int{500}}
 	for _, w := range []string{"씨", "군", "님", "양", "양의", "팝", "북", "잡", "몽", "교수", "셔츠", "분"} {
 		r.ix.lex[w] = noun
 	}
-	r.ix.lex["내"] = word{kinds: kindNominal | kindVerb, count: 500, by: [6]int{250, 250}}
+	r.ix.lex["내"] = word{kinds: kindNominal | kindVerb, count: 500, by: [8]int{250, 250}}
 	for _, c := range []struct {
 		in   string
 		want []string

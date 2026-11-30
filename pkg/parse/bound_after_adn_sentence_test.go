@@ -10,17 +10,17 @@ import (
 func TestBoundAfterAdnSentence(t *testing.T) {
 	r := streamReader(t, "words.tsv")
 	enough := 10000
-	verb := word{kinds: kindVerb, count: enough, by: [6]int{0, enough}}
-	adj := word{kinds: kindAdj, count: enough, by: [6]int{0, 0, enough}}
+	verb := word{kinds: kindVerb, count: enough, by: [8]int{0, enough}}
+	adj := word{kinds: kindAdj, count: enough, by: [8]int{0, 0, enough}}
 	for _, w := range []string{"읽", "보", "오"} {
 		r.ix.lex[w] = verb
 	}
 	for _, w := range []string{"크", "좋"} {
 		r.ix.lex[w] = adj
 	}
-	r.ix.lex["걸"] = word{kinds: kindVerb, count: 5000, by: [6]int{0, 5000}, irr: irrL}
-	r.ix.lex["건지"] = word{kinds: kindNominal, count: 70, by: [6]int{70}}
-	r.ix.lex["거기"] = word{kinds: kindNominal, count: 9000, by: [6]int{9000}}
+	r.ix.lex["걸"] = word{kinds: kindVerb, count: 5000, by: [8]int{0, 5000}, irr: irrL}
+	r.ix.lex["건지"] = word{kinds: kindNominal, count: 70, by: [8]int{70}}
+	r.ix.lex["거기"] = word{kinds: kindNominal, count: 9000, by: [8]int{9000}}
 	r.ix.lexTotal *= 100
 	for _, c := range []struct{ in, want, bound string }{
 		{"먹는게 좋다.", "먹[열쇠:동사]+는[꾸밈:는] │ 거[의존명사:거]+(이)[주격:이]", "거[의존명사:거]+(이)[주격:이]"},

@@ -26,7 +26,7 @@ func TestReaderStreamNamedLinked(t *testing.T) {
 	if got := streamText(r, "먹으면들"); strings.Contains(got, "면[맺음:으면]+들") || strings.Contains(got, "면[맺음:면]+들") {
 		t.Fatal("들 after a closing that is not of its row\n" + got)
 	}
-	r.ix.lex["마셔나"] = word{kinds: kindVerb, count: 50, by: [6]int{0, 50}}
+	r.ix.lex["마셔나"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
 	if got := streamText(r, "마셔나"); strings.Contains(got, "[맺음:어(합침)]+나[보조사:나]") {
 		t.Fatal("나 where the letters are a word of the word table\n" + got)
 	}

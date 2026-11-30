@@ -9,7 +9,7 @@ import (
 
 func TestModifierWrittenName(t *testing.T) {
 	r := streamReader(t, "words.tsv")
-	r.ix.lex["송별"] = word{kinds: kindNominal, count: 400, by: [6]int{400}}
+	r.ix.lex["송별"] = word{kinds: kindNominal, count: 400, by: [8]int{400}}
 	lowered, plain := 2/(1+forceNew+forceModifier)-1, 2/(1+forceNew)-1
 	for _, c := range []struct {
 		in, first, whole string

@@ -25,12 +25,12 @@ func TestRestored(t *testing.T) {
 		t.Fatal("모르 is 르 irregular in the table: no 모르+아; without a word table nothing tells it")
 	}
 	reo := wordsScan("이러", layerCost)
-	reo.ix.lex["이르"] = word{kinds: kindVerb, count: 50, by: [6]int{0, 50}, irr: irrReo}
+	reo.ix.lex["이르"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}, irr: irrReo}
 	if reo.restored(0, tail{start: 2, base: '르'}) {
 		t.Fatal("a stem the table gives as 러 irregular")
 	}
 	reu := wordsScan("몰라", layerCost)
-	reu.ix.lex["몰르"] = word{kinds: kindVerb, count: 9, by: [6]int{0, 9}, irr: irrReu}
+	reu.ix.lex["몰르"] = word{kinds: kindVerb, count: 9, by: [8]int{0, 9}, irr: irrReu}
 	if reu.restored(0, tail{start: 2, base: '르'}) || reu.restored(0, tail{start: 2, base: '르', shown: "모르", wrote: "몰르"}) {
 		t.Fatal("몰르 as a 르 irregular stem of the table keeps its ㅡ, read as itself or as the letters of a wrong form")
 	}
@@ -74,17 +74,17 @@ func TestRestored(t *testing.T) {
 	}
 
 	r, _ := New(Options{Words: "testdata/words.tsv"})
-	r.ix.lex["따르"] = word{kinds: kindVerb, count: 50, by: [6]int{0, 50}}
-	r.ix.lex["치르"] = word{kinds: kindVerb, count: 50, by: [6]int{0, 50}}
-	r.ix.lex["쓰"] = word{kinds: kindVerb, count: 50, by: [6]int{0, 50}}
-	r.ix.lex["바쁘"] = word{kinds: kindAdj, count: 50, by: [6]int{0, 0, 50}}
+	r.ix.lex["따르"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
+	r.ix.lex["치르"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
+	r.ix.lex["쓰"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
+	r.ix.lex["바쁘"] = word{kinds: kindAdj, count: 50, by: [8]int{0, 0, 50}}
 	for in, want := range map[string]string{"따라": "따르[열쇠:동사]+(아)", "치러": "치르[열쇠:동사]+(어)", "써": "쓰[열쇠:동사]+(어)", "바빠": "바쁘[열쇠:형용사]+(아)"} {
 		if got := streamText(r, in); !strings.Contains(got, want) {
 			t.Errorf("%s: no %s\n%s", in, want, got)
 		}
 	}
 	lexed2, _ := New(Options{Words: "testdata/words.tsv"})
-	lexed2.ix.lex["몰르"] = word{kinds: kindVerb, count: 9, by: [6]int{0, 9}, irr: irrReu}
+	lexed2.ix.lex["몰르"] = word{kinds: kindVerb, count: 9, by: [8]int{0, 9}, irr: irrReu}
 	if got := streamText(lexed2, "몰라"); !strings.Contains(got, "모르[열쇠:동사]+(아)[맺음:어(합침)]") || strings.Contains(got, "몰르[") {
 		t.Errorf("몰라 with 몰르 as a 르 irregular row of the table: 모르+(아) stands, 몰르+(아) does not\n%s", got)
 	}

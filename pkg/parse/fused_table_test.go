@@ -23,8 +23,8 @@ func TestAskClosingsQuestion(t *testing.T) {
 		}
 	}
 	r, _ := New(Options{Words: "testdata/words.tsv"})
-	r.ix.lex["옳"] = word{kinds: kindAdj, count: 50, by: [6]int{0, 0, 50}}
-	r.ix.lex["버티"] = word{kinds: kindVerb, count: 50, by: [6]int{0, 50}}
+	r.ix.lex["옳"] = word{kinds: kindAdj, count: 50, by: [8]int{0, 0, 50}}
+	r.ix.lex["버티"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
 	for in, want := range map[string]string{
 		"옳으냐에":  "옳[열쇠:형용사]+으[이음:으]+냐[맺음:냐]+에[부사격:에]",
 		"버티느냐가": "버티[열쇠:동사]+느냐[맺음:느냐]+가[주격:가]",

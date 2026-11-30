@@ -19,7 +19,7 @@ func parseWord(line string) (string, int, int, int, string, error) {
 	}
 	kind, ok := partKinds[cols[1]]
 	if !ok {
-		kind = kindAlone
+		kind = kindInterjection
 	}
 	right := ""
 	if len(cols) == 5 {

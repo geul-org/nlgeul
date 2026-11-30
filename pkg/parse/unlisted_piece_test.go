@@ -30,7 +30,7 @@ func TestUnlistedPiece(t *testing.T) {
 
 	ga := []piece{{text: "가", names: "주격:가", verdict: 1, tail: rule.TailCase}}
 	title := wordsScan("A씨가", layerCost)
-	title.ix.lex["씨"] = word{kinds: kindNominal, count: 500, by: [6]int{500}}
+	title.ix.lex["씨"] = word{kinds: kindNominal, count: 500, by: [8]int{500}}
 	if p := title.unlistedPiece(0, 3, "A씨", tail{start: 2, pieces: ga}); !p.Apart || p.Tail != rule.TailCase || p.Change || !title.crossesChange(0, 3, tail{start: 2, pieces: ga}) {
 		t.Fatalf("A씨 before 가: written apart, and the place it crosses is not told: %+v", p)
 	}

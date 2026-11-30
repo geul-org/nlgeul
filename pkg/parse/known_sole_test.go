@@ -10,7 +10,7 @@ import (
 )
 
 func TestKnownSole(t *testing.T) {
-	fits := map[int]int{kindNominal: rule.TailCase, kindVerb: rule.TailPred, kindAdj: rule.TailAdj, kindAdverb: rule.TailAux, kindDeterminer: rule.TailBare, kindAlone: rule.TailBare}
+	fits := map[int]int{kindNominal: rule.TailCase, kindVerb: rule.TailPred, kindAdj: rule.TailAdj, kindAdverb: rule.TailAux, kindDeterminer: rule.TailBare, kindInterjection: rule.TailBare, kindPreposition: rule.TailBare, kindConjunction: rule.TailBare}
 	same := func(ix *index, stem string, tail int) bool {
 		n, v := knownIn(ix, stem, tail, false)
 		m, w := knownIn(ix, stem, tail, true)

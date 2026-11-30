@@ -44,7 +44,7 @@ func TestAfterClosingsNamed(t *testing.T) {
 	if got = over.afterClosings(2, 0, na, &entry{name: "보조사:나"}); len(got) == 0 || got[0].pieces[len(got[0].pieces)-1] != na {
 		t.Fatal("나 after a linking closing fused into the stem", got)
 	}
-	over.ix.lex["마셔나"] = word{kinds: kindVerb, count: 50, by: [6]int{0, 50}}
+	over.ix.lex["마셔나"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
 	if got = over.afterClosings(2, 0, na, &entry{name: "보조사:나"}); len(got) != 0 {
 		t.Fatal("a particle where the letters are a word of the word table", got)
 	}

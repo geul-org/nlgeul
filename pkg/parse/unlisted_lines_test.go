@@ -29,7 +29,7 @@ func TestUnlistedLines(t *testing.T) {
 		}
 	}
 
-	r.ix.lex["뭐"] = word{kinds: kindNominal, count: 50, by: [6]int{50}}
+	r.ix.lex["뭐"] = word{kinds: kindNominal, count: 50, by: [8]int{50}}
 	for in, want := range map[string][2]string{
 		"거네": {"거[의존명사:거]+(이)[서술격:이(빠짐)]+네[맺음:네]", "거+네["},
 		"뭐냐": {"뭐[열쇠:체언]+(이)[서술격:이(빠짐)]+냐[맺음:냐]", "뭐+냐["},

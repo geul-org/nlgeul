@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestReaderStreamKnownRun — end to end with the small table of testdata: a word of the table written in Latin letters keeps the table's reading first (foo[열쇠:체언], of[열쇠:홀로]) and has the reading as a run of letters behind it (foo[열:영숫자], of[열:영숫자]), with a particle and with the copula's dropped stem as well (foo[열:영숫자]+(이)[서술격:이(빠짐)]+다[맺음:다]); a word of Hangul has no such reading
+//ff:what TestReaderStreamKnownRun — end to end with the small table of testdata: a word of the table written in Latin letters keeps the table's reading first (foo[열쇠:체언], of[열쇠:전치사]) and has the reading as a run of letters behind it (foo[열:영숫자], of[열:영숫자]), with a particle and with the copula's dropped stem as well (foo[열:영숫자]+(이)[서술격:이(빠짐)]+다[맺음:다]); a word of Hangul has no such reading
 package parse
 
 import (

@@ -9,9 +9,9 @@ import (
 
 func TestStreamClosingDo(t *testing.T) {
 	r, _ := New(Options{Words: "testdata/words.tsv"})
-	r.ix.lex["가"] = word{kinds: kindVerb, count: 50, by: [6]int{0, 50}}
-	r.ix.lex["좋"] = word{kinds: kindAdj, count: 50, by: [6]int{0, 0, 50}}
-	r.ix.lex["먹"] = word{kinds: kindVerb, count: 50, by: [6]int{0, 50}}
+	r.ix.lex["가"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
+	r.ix.lex["좋"] = word{kinds: kindAdj, count: 50, by: [8]int{0, 0, 50}}
+	r.ix.lex["먹"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
 	for in, want := range map[string]string{
 		"가는데도": "가[열쇠:동사]+는데[맺음:는데]+도[보조사:도]",
 		"좋은데도": "좋[열쇠:형용사]+은데[맺음:은데]+도[보조사:도]",

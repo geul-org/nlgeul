@@ -6,7 +6,7 @@ import "testing"
 
 func TestApartParticleRuleVocative(t *testing.T) {
 	r := apartParticleRule()
-	alone, particle := "아[열쇠:홀로]", "+아[호격:아]"
+	alone, particle := "아[열쇠:감탄사]", "+아[호격:아]"
 	for _, c := range []struct {
 		sentence, ruled, note string
 	}{

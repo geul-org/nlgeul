@@ -9,11 +9,11 @@ import (
 
 func TestMoreClosingsQuote(t *testing.T) {
 	r, _ := New(Options{Words: "testdata/words.tsv"})
-	r.ix.lex["오"] = word{kinds: kindVerb, count: 50, by: [6]int{0, 50}}
-	r.ix.lex["좋"] = word{kinds: kindAdj, count: 50, by: [6]int{0, 0, 50}}
-	r.ix.lex["말하"] = word{kinds: kindVerb, count: 50, by: [6]int{0, 50}}
-	r.ix.lex["누구"] = word{kinds: kindNominal, count: 50, by: [6]int{50}}
-	r.ix.lex["기자"] = word{kinds: kindNominal, count: 50, by: [6]int{50}}
+	r.ix.lex["오"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
+	r.ix.lex["좋"] = word{kinds: kindAdj, count: 50, by: [8]int{0, 0, 50}}
+	r.ix.lex["말하"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
+	r.ix.lex["누구"] = word{kinds: kindNominal, count: 50, by: [8]int{50}}
+	r.ix.lex["기자"] = word{kinds: kindNominal, count: 50, by: [8]int{50}}
 	for _, form := range []string{"냐는", "느냐는", "자는", "냐며", "느냐며", "냐면", "느냐면", "냐면서", "느냐면서", "냐니까", "느냐니까", "자면", "자니", "자니까", "다니까", "ㄴ다니까", "는다니까", "라니까", "다더라", "ㄴ다더라", "는다더라"} {
 		if !r.ix.closingSet[form] {
 			t.Errorf("%s is no closing", form)

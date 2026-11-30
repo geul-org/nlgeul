@@ -9,7 +9,7 @@ import (
 
 func TestClosingChains(t *testing.T) {
 	r, _ := New(Options{Words: "testdata/words.tsv"})
-	r.ix.lex["좋"] = word{kinds: kindAdj, count: 50, by: [6]int{0, 0, 50}}
+	r.ix.lex["좋"] = word{kinds: kindAdj, count: 50, by: [8]int{0, 0, 50}}
 	names := map[string]bool{}
 	for _, es := range r.ix.byKey {
 		for _, e := range es {

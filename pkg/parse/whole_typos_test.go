@@ -37,7 +37,7 @@ func TestWholeTypos(t *testing.T) {
 	alone.adnEnds[0], alone.detEnds[0] = true, true
 	kept := []*path{{verdict: 1}, {verdict: 1, last: step{adn: true}}, {verdict: 1, last: step{det: true}}}
 	got = alone.wholeTypos(nil, [][]*path{kept, nil, nil, nil}, 0, 3)
-	if len(got) != 1 || got[0].prev != kept[0] || got[0].last.sig != "아이고[열쇠:홀로,오타정정:아이구]" {
+	if len(got) != 1 || got[0].prev != kept[0] || got[0].last.sig != "아이고[열쇠:감탄사,오타정정:아이구]" {
 		t.Fatal("a right form that only stands alone grows only the candidates that end in no modifying closing and no determiner", got)
 	}
 }

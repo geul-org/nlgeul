@@ -6,7 +6,7 @@ import "testing"
 
 func TestReadsAs(t *testing.T) {
 	sc := wordsScan("손으로", layerCost)
-	sc.ix.lex["손"] = word{kinds: kindNominal, count: 500, by: [6]int{500}}
+	sc.ix.lex["손"] = word{kinds: kindNominal, count: 500, by: [8]int{500}}
 	nominal := func(r stemCandidate) bool { return r.kind&kindNominal != 0 }
 	verbal := func(r stemCandidate) bool { return r.kind&(kindVerb|kindAdj) != 0 }
 	if !sc.readsAs(0, 3, nominal) {
@@ -19,7 +19,7 @@ func TestReadsAs(t *testing.T) {
 		t.Fatal("손으로 as 거")
 	}
 	come := wordsScan("와", layerCost)
-	come.ix.lex["오"] = word{kinds: kindVerb, count: 10000, by: [6]int{0, 10000}}
+	come.ix.lex["오"] = word{kinds: kindVerb, count: 10000, by: [8]int{0, 10000}}
 	if !come.readsAs(0, 1, verbal) {
 		t.Fatal("와 as 오+아")
 	}

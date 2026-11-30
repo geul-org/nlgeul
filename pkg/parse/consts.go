@@ -80,13 +80,22 @@ const (
 // Kinds of stem, by what may follow them (kindTails). The parts of
 // speech of a word table are folded into these.
 const (
-	kindNominal    = 1 << iota // 체언: 명사, 대명사, 수사, 식별자
-	kindVerb                   // 동사 줄기 (보조 용언 포함)
-	kindAdj                    // 형용사 줄기
-	kindAdverb                 // 부사
-	kindDeterminer             // 관형사
-	kindAlone                  // 홀로 서는 말: 감탄사와 그 밖
+	kindNominal      = 1 << iota // 체언: 명사, 대명사, 수사, 식별자
+	kindVerb                     // 동사 줄기 (보조 용언 포함)
+	kindAdj                      // 형용사 줄기
+	kindAdverb                   // 부사
+	kindDeterminer               // 관형사
+	kindInterjection             // 감탄사
+	kindPreposition              // 전치사 (라틴 글자 낱말)
+	kindConjunction              // 접속사 (라틴 글자 낱말)
 )
+
+// kindAlone is the kinds of the words that only stand alone or take the
+// particle 요: the interjections, and the prepositions and conjunctions
+// a word table gives (Latin words). Each has its own graph and name
+// (열쇠:감탄사, 열쇠:전치사, 열쇠:접속사), and what is said of one is said
+// of all three.
+const kindAlone = kindInterjection | kindPreposition | kindConjunction
 
 // kindAny is every kind: a stem with one of them is a word some table
 // knows.

@@ -19,7 +19,7 @@ func TestAdnHeadAfterRule(t *testing.T) {
 	}{
 		{rule.Near{Stem: "채", Kind: "열쇠:부사"}, true},
 		{rule.Near{Stem: "가", Kind: "열쇠:동사", Last: "맺음:ㄴ다", Marks: "맺음:ㄴ다", Pred: true}, true},
-		{rule.Near{Stem: "아", Kind: "열쇠:홀로"}, true},
+		{rule.Near{Stem: "아", Kind: "열쇠:감탄사"}, true},
 		{rule.Near{Stem: "남", Kind: "열쇠:동사", Last: "맺음:아", Marks: "맺음:아", Pred: true}, false},
 		{rule.Near{Stem: "가", Kind: "열쇠:동사", Last: "맺음:고", Marks: "맺음:고", Pred: true}, false},
 		{rule.Near{Stem: "채", Kind: "의존명사:채"}, false},

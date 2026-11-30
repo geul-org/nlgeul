@@ -11,7 +11,7 @@ import (
 func TestAddKindsSole(t *testing.T) {
 	ix := &index{lexTotal: 1e8}
 	ix.addKinds()
-	fits := map[int]int{kindNominal: rule.TailCase, kindVerb: rule.TailPred, kindAdj: rule.TailAdj, kindAdverb: rule.TailAux, kindDeterminer: rule.TailBare, kindAlone: rule.TailBare}
+	fits := map[int]int{kindNominal: rule.TailCase, kindVerb: rule.TailPred, kindAdj: rule.TailAdj, kindAdverb: rule.TailAux, kindDeterminer: rule.TailBare, kindInterjection: rule.TailBare, kindPreposition: rule.TailBare, kindConjunction: rule.TailBare}
 	judge := func(kind int, form string, count int, sole bool) float64 {
 		v, _ := verdictOf(ix.kinds[kind], rule.Piece{Form: form, Tail: fits[kind], Count: count, Sole: sole}, "", false)
 		return v

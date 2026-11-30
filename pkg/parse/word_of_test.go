@@ -27,7 +27,7 @@ func TestWordOf(t *testing.T) {
 		t.Fatal("a noun of the table before a closing stands neither as known nor as a new word", e)
 	}
 	rare := wordsScan("of", layerCost)
-	if e = rare.wordOf(0, 2, tail{start: 2}); e.verdict <= rare.ix.unknown || e.verdict >= 1 || e.sig != "of[열쇠:홀로]" {
+	if e = rare.wordOf(0, 2, tail{start: 2}); e.verdict <= rare.ix.unknown || e.verdict >= 1 || e.sig != "of[열쇠:전치사]" {
 		t.Fatal("a rarely seen known word stands by its graph, above a new word", e)
 	}
 	at := scanOf("task.py에")

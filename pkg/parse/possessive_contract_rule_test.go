@@ -24,7 +24,7 @@ func TestPossessiveContractRule(t *testing.T) {
 		{rule.Near{Stem: "제", Kind: "열쇠:체언", Text: "제"}, false},
 		{rule.Near{Stem: "나", Kind: "열쇠:체언", Last: "관형격:의", Marks: "관형격:의", Text: "나의"}, false},
 		{rule.Near{Stem: "네", Kind: "열쇠:체언", Text: "네"}, false},
-		{rule.Near{Stem: "네", Kind: "열쇠:홀로", Text: "네"}, false},
+		{rule.Near{Stem: "네", Kind: "열쇠:감탄사", Text: "네"}, false},
 		{rule.Near{Stem: "네", Kind: "열쇠:체언", Last: "주격:가", Marks: "주격:가", Text: "네가"}, false},
 		{rule.Near{Stem: "내", Kind: "열쇠:체언", Text: "내"}, false},
 		{rule.Near{Stem: "내", Kind: "열쇠:체언", Last: "주격:가", Marks: "주격:가", Text: "내가"}, false},

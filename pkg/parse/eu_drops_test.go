@@ -37,8 +37,8 @@ func TestEuDrops(t *testing.T) {
 		t.Fatal("no word table", got)
 	}
 	r, _ := New(Options{Words: "testdata/words.tsv"})
-	r.ix.lex["따르"] = word{kinds: kindVerb, count: 50, by: [6]int{0, 50}}
-	r.ix.lex["나오"] = word{kinds: kindVerb, count: 50, by: [6]int{0, 50}}
+	r.ix.lex["따르"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
+	r.ix.lex["나오"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
 	text := streamText(r, "따라나왔다")
 	if !strings.Contains(text, "\n따르[열쇠:동사]+(아)[맺음:어(합침)] 나오[열쇠:동사]+(았)[선어말:ㅆ]+다[맺음:다]\n") {
 		t.Fatal("따라나왔다\n" + text)

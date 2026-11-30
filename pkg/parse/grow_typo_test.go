@@ -37,7 +37,7 @@ func TestGrowTypo(t *testing.T) {
 	}
 	e = alone.stepsOf(0, 3, candidates[0])[0]
 	got = alone.growTypo(nil, kept, candidates[0], e, 0, 3)
-	if len(got) != 1 || got[0].prev != kept[0] || got[0].last.sig != "아이고[열쇠:홀로,오타정정:아이구]" {
+	if len(got) != 1 || got[0].prev != kept[0] || got[0].last.sig != "아이고[열쇠:감탄사,오타정정:아이구]" {
 		t.Fatal("a right form that only stands alone grows only the candidates that end in no modifying closing and no determiner", got)
 	}
 }

@@ -18,7 +18,7 @@ func TestWholeDet(t *testing.T) {
 	alone := wordsScan("먹을아이고", layerCost)
 	alone.adnEnds[2], alone.detEnds[2] = true, true
 	got := alone.whole(nil, [][]*path{nil, nil, kept, nil, nil, nil}, 5, false)
-	if len(got) != 1 || got[0].prev != kept[0] || got[0].last.sig != "아이고[열쇠:홀로]" {
+	if len(got) != 1 || got[0].prev != kept[0] || got[0].last.sig != "아이고[열쇠:감탄사]" {
 		t.Fatal("아이고 right after what modifies a nominal", got)
 	}
 	noun := wordsScan("먹을사과", layerCost)

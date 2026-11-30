@@ -9,10 +9,10 @@ import (
 
 func TestModifierWrittenSentence(t *testing.T) {
 	r := streamReader(t, "words.tsv")
-	r.ix.lex["손"] = word{kinds: kindNominal, count: 5000, by: [6]int{5000}}
-	r.ix.lex["좀"] = word{kinds: kindAdverb, count: 9000, by: [6]int{0, 0, 0, 9000}}
-	r.ix.lex["더"] = word{kinds: kindAdverb, count: 9000, by: [6]int{0, 0, 0, 9000}}
-	r.ix.lex["못"] = word{kinds: kindAdverb, count: 9000, by: [6]int{0, 0, 0, 9000}}
+	r.ix.lex["손"] = word{kinds: kindNominal, count: 5000, by: [8]int{5000}}
+	r.ix.lex["좀"] = word{kinds: kindAdverb, count: 9000, by: [8]int{0, 0, 0, 9000}}
+	r.ix.lex["더"] = word{kinds: kindAdverb, count: 9000, by: [8]int{0, 0, 0, 9000}}
+	r.ix.lex["못"] = word{kinds: kindAdverb, count: 9000, by: [8]int{0, 0, 0, 9000}}
 	r.ix.lexTotal *= 100
 	for _, c := range []struct{ in, want, behind string }{
 		{"오늘은 못가.", "못[열쇠:부사] │ 가[열쇠:동사]+(아)[맺음:어(합침)]", "못가"},

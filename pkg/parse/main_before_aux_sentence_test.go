@@ -11,7 +11,7 @@ import (
 func TestMainBeforeAuxSentence(t *testing.T) {
 	r := streamReader(t, "words.tsv")
 	enough := 10000
-	verb := word{kinds: kindVerb, count: enough, by: [6]int{0, enough}}
+	verb := word{kinds: kindVerb, count: enough, by: [8]int{0, enough}}
 	for _, w := range []string{"빼", "꾸"} {
 		r.ix.lex[w] = verb
 	}

@@ -1,8 +1,12 @@
 //ff:func feature=parse type=rule control=sequence
-//ff:what interjectionAloneRule — the rule of a sentence "a word the word table gives both as a nominal and as an interjection is the interjection where it stands alone": the candidate that reads such letters as the word of the table that stands alone (열쇠:홀로: the interjections, and a few Latin words given as a conjunction or a preposition) with no particle after it is preferred (bonusOverCount), unless the letters are a closed-set word (네, a pronoun of the closed set, which is a nominal whatever the table says: possessiveRule speaks of it), but not right after a modifier (a word ending in a modifying closing or in the adnominal case particle, or a determiner of the closed set), nor when it is written onto the word before it (unless what stands right before it is an opening sign), nor when a word a modifier may stand before or an opening sign is written onto it (a sign that closes and a predicate do not count)
+//ff:what interjectionAloneRule — the rule of a sentence "a word the word table gives both as a nominal and as an interjection is the interjection where it stands alone": the candidate that reads such letters as the word of the table that stands alone (열쇠:감탄사, and 열쇠:전치사 and 열쇠:접속사 of a few Latin words: aloneNames) with no particle after it is preferred (bonusOverCount), unless the letters are a closed-set word (네, a pronoun of the closed set, which is a nominal whatever the table says: possessiveRule speaks of it), but not right after a modifier (a word ending in a modifying closing or in the adnominal case particle, or a determiner of the closed set), nor when it is written onto the word before it (unless what stands right before it is an opening sign), nor when a word a modifier may stand before or an opening sign is written onto it (a sign that closes and a predicate do not count)
 package parse
 
-import "github.com/geul-org/nlgeul/pkg/rule"
+import (
+	"slices"
+
+	"github.com/geul-org/nlgeul/pkg/rule"
+)
 
 // Some words are given both as nouns and as interjections (허, 흠, 흥,
 // 어). The word table counts the uses of the noun with its particles,
@@ -20,8 +24,7 @@ import "github.com/geul-org/nlgeul/pkg/rule"
 // opening bracket written onto the word (아하(A-Ha)) opens a gloss of a
 // name, so it holds the word back as the words written onto it do.
 func interjectionAloneRule(lex map[string]word, closed map[string]int) sentenceRule {
-	alone := keyKind + ":" + kindLabel[kindAlone]
-	g, claim := sentenceClaim(ruleInterjectionAlone, rule.Listed, listed("감탄사", rule.ListSelfKind, []string{alone}))
+	g, claim := sentenceClaim(ruleInterjectionAlone, rule.Listed, listed("감탄사", rule.ListSelfKind, aloneNames))
 	except(g, rule.KindListed, whyModifierBefore, listed("관형어", rule.ListPrevLast, []string{closingLabel(rule.KindAdn), adnCase})).Attacks(claim)
 	except(g, rule.Listed, whyDet, listed("관형사", rule.ListPrevKind, []string{determinerLabel})).Attacks(claim)
 	glued := except(g, rule.AroundIs, whyGluedWord, &rule.Bits{Of: "around", Mask: rule.AroundGlued})
@@ -33,7 +36,7 @@ func interjectionAloneRule(lex map[string]word, closed map[string]int) sentenceR
 	sign.Attacks(onto)
 	except(g, rule.Listed, whyOpenAfter, listed("여는 기호", rule.ListNextKind, []string{openName})).Attacks(sign)
 	is := func(n rule.Near) bool {
-		return n.Kind == alone && n.Marks == "" && lex[n.Stem].kinds&kindNominal != 0 && closed[n.Stem] == 0
+		return slices.Contains(aloneNames, n.Kind) && n.Marks == "" && lex[n.Stem].kinds&kindNominal != 0 && closed[n.Stem] == 0
 	}
 	return sentenceRule{name: ruleInterjectionAlone, graph: g, bonus: bonusOverCount, about: is}
 }

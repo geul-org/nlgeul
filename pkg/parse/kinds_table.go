@@ -7,23 +7,30 @@ import (
 
 // kindOrder is the order kinds are named in; kindLabel their names in
 // a graph's name (열쇠:체언).
-var kindOrder = []int{kindNominal, kindVerb, kindAdj, kindAdverb, kindDeterminer, kindAlone}
-var kindLabel = map[int]string{kindNominal: "체언", kindVerb: "동사", kindAdj: "형용사", kindAdverb: "부사", kindDeterminer: "관형사", kindAlone: "홀로"}
+var kindOrder = []int{kindNominal, kindVerb, kindAdj, kindAdverb, kindDeterminer, kindInterjection, kindPreposition, kindConjunction}
+var kindLabel = map[int]string{kindNominal: "체언", kindVerb: "동사", kindAdj: "형용사", kindAdverb: "부사", kindDeterminer: "관형사", kindInterjection: "감탄사", kindPreposition: "전치사", kindConjunction: "접속사"}
+
+// aloneNames are the names of the kinds of kindAlone (열쇠:감탄사,
+// 열쇠:전치사, 열쇠:접속사), in the order of kindOrder.
+var aloneNames = []string{keyKind + ":" + kindLabel[kindInterjection], keyKind + ":" + kindLabel[kindPreposition], keyKind + ":" + kindLabel[kindConjunction]}
 
 // kindTails says what may follow a stem of each kind: a nominal stands
 // alone or takes particles or the copula; a verb stem takes slots and any closing,
 // an adjective stem slots and the closings that are not the verbs'
 // own, and neither stands alone; an adverb stands alone or takes
 // auxiliary particles, and, as a weaker reading (adverbLoose), the
-// copula; a determiner stands alone; the
-// other words (interjections) stand alone or take the particle 요.
+// copula; a determiner stands alone; an
+// interjection, a preposition and a conjunction stand alone or take the
+// particle 요.
 var kindTails = map[int]int{
-	kindNominal:    rule.TailBare | rule.TailAux | rule.TailPolite | rule.TailCase | rule.TailCopula,
-	kindVerb:       rule.TailPred | rule.TailVerb | rule.TailExist,
-	kindAdj:        rule.TailPred | rule.TailAdj,
-	kindAdverb:     rule.TailBare | rule.TailAux | rule.TailPolite,
-	kindDeterminer: rule.TailBare,
-	kindAlone:      rule.TailBare | rule.TailPolite,
+	kindNominal:      rule.TailBare | rule.TailAux | rule.TailPolite | rule.TailCase | rule.TailCopula,
+	kindVerb:         rule.TailPred | rule.TailVerb | rule.TailExist,
+	kindAdj:          rule.TailPred | rule.TailAdj,
+	kindAdverb:       rule.TailBare | rule.TailAux | rule.TailPolite,
+	kindDeterminer:   rule.TailBare,
+	kindInterjection: rule.TailBare | rule.TailPolite,
+	kindPreposition:  rule.TailBare | rule.TailPolite,
+	kindConjunction:  rule.TailBare | rule.TailPolite,
 }
 
 // adverbLoose is what follows an adverb in a reading weaker than the
@@ -36,11 +43,12 @@ var kindTails = map[int]int{
 const adverbLoose = rule.TailCopula
 
 // partKinds folds a word table's parts of speech into kinds; a part of
-// speech not listed here stands alone.
+// speech not listed here is folded as the interjections are.
 var partKinds = map[string]int{
 	"명사": kindNominal, "대명사": kindNominal, "수사": kindNominal, "식별자": kindNominal,
 	"동사": kindVerb, "보조용언": kindVerb, "형용사": kindAdj,
 	"부사": kindAdverb, "관형사": kindDeterminer,
+	"감탄사": kindInterjection, "전치사": kindPreposition, "접속사": kindConjunction,
 }
 
 // auxSet is the name of the closed set of auxiliary verbs in the

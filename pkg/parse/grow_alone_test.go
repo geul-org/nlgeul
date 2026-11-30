@@ -10,7 +10,7 @@ func TestGrowAlone(t *testing.T) {
 	alone.adnEnds[2], alone.detEnds[2] = true, true
 	e := alone.stepsOf(2, 5, tail{start: 5})[0]
 	got := alone.growAlone(nil, kept, e, 2, 5)
-	if len(got) != 1 || got[0].prev != kept[0] || got[0].last.sig != "아이고[열쇠:홀로]" {
+	if len(got) != 1 || got[0].prev != kept[0] || got[0].last.sig != "아이고[열쇠:감탄사]" {
 		t.Fatal("아이고 right after what modifies a nominal", got)
 	}
 	noun := wordsScan("먹을사과", layerCost)

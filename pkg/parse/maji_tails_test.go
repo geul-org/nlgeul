@@ -38,8 +38,8 @@ func TestMajiTails(t *testing.T) {
 		t.Fatal("the closing does not stand", got)
 	}
 	r, _ := New(Options{Words: "testdata/words.tsv"})
-	r.ix.lex["말"] = word{kinds: kindVerb, count: 50, by: [6]int{0, 50}}
-	r.ix.lex["아니하"] = word{kinds: kindVerb, count: 50, by: [6]int{0, 50}}
+	r.ix.lex["말"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
+	r.ix.lex["아니하"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
 	text := streamText(r, "마지아니하였다")
 	if !strings.Contains(text, "\n말[열쇠:동사]+지[맺음:지] 아니하[열쇠:동사]+였[선어말:였]+다[맺음:다]\n") {
 		t.Fatal("마지아니하였다\n" + text)

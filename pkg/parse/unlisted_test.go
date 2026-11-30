@@ -69,7 +69,7 @@ func TestUnlisted(t *testing.T) {
 
 	ga := []piece{{text: "가", names: "주격:가", verdict: 1, tail: rule.TailCase}}
 	title := wordsScan("A씨가", layerCost)
-	title.ix.lex["씨"] = word{kinds: kindNominal, count: 500, by: [6]int{500}}
+	title.ix.lex["씨"] = word{kinds: kindNominal, count: 500, by: [8]int{500}}
 	if v := title.unlisted(0, 3, "A씨", tail{start: 2, pieces: ga}); v > 0 {
 		t.Fatal("A씨 before 가: 씨, a title the spacing articles write apart, right after the atom A, over the place between the atom A and the noun 씨", v)
 	}
@@ -77,7 +77,7 @@ func TestUnlisted(t *testing.T) {
 		t.Fatal("without a word table 씨 is no known word, and A씨 stands", v)
 	}
 	pop := wordsScan("K팝", layerCost)
-	pop.ix.lex["팝"] = word{kinds: kindNominal, count: 500, by: [6]int{500}}
+	pop.ix.lex["팝"] = word{kinds: kindNominal, count: 500, by: [8]int{500}}
 	if v := pop.unlisted(0, 2, "K팝", tail{start: 2}); v > 0 {
 		t.Fatal("K팝: over the place between the atom K and the noun 팝, though 팝 is no word written apart", v)
 	}

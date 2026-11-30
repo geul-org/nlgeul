@@ -13,7 +13,7 @@ func TestNewIndexTypo(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if bare.graphs != 1074 || bare.edges != 2729 || words.graphs != 1264 || words.edges != 3515 {
+	if bare.graphs != 1074 || bare.edges != 2729 || words.graphs != 1266 || words.edges != 3537 {
 		t.Fatal(bare.graphs, bare.edges, words.graphs, words.edges)
 	}
 	if bare.closingSet["께"] || bare.closingSet["ㄹ께"] || bare.closingSet["읍니다"] || bare.closingSet["ㄹ게"] != true {

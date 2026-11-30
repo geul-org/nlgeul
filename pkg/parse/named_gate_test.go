@@ -18,7 +18,7 @@ func TestNamedGate(t *testing.T) {
 			t.Errorf("kinds %d are turned down: %v", kinds, v)
 		}
 	}
-	for _, kinds := range []int{kindAdverb, kindDeterminer, kindVerb, kindAdj, kindAlone, kindNominal | kindAdverb} {
+	for _, kinds := range []int{kindAdverb, kindDeterminer, kindVerb, kindAdj, kindInterjection, kindPreposition, kindConjunction, kindNominal | kindAdverb} {
 		if v := verdict(e.g, rule.Piece{Form: "가장", HasStem: true, Next: -1, Stem: kinds}); v > 0 {
 			t.Errorf("kinds %d are let through: %v", kinds, v)
 		}

@@ -9,11 +9,11 @@ import (
 
 func TestMoreClosingsOld(t *testing.T) {
 	r, _ := New(Options{Words: "testdata/words.tsv"})
-	r.ix.lex["보"] = word{kinds: kindVerb, count: 50, by: [6]int{0, 50}}
-	r.ix.lex["어기"] = word{kinds: kindVerb, count: 50, by: [6]int{0, 50}}
-	r.ix.lex["어렵"] = word{kinds: kindAdj, count: 50, by: [6]int{0, 0, 50}}
-	r.ix.lex["지내"] = word{kinds: kindVerb, count: 50, by: [6]int{0, 50}}
-	r.ix.lex["뜻"] = word{kinds: kindNominal, count: 50, by: [6]int{50}}
+	r.ix.lex["보"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
+	r.ix.lex["어기"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
+	r.ix.lex["어렵"] = word{kinds: kindAdj, count: 50, by: [8]int{0, 0, 50}}
+	r.ix.lex["지내"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
+	r.ix.lex["뜻"] = word{kinds: kindNominal, count: 50, by: [8]int{50}}
 	for _, form := range []string{"ㄴ즉", "은즉", "리오", "으리오", "노라니", "노라니까", "지마는", "느니", "려는가", "으려는가", "라지", "으라지"} {
 		if !r.ix.closingSet[form] {
 			t.Errorf("%s is no closing", form)

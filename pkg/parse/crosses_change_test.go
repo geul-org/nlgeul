@@ -10,7 +10,7 @@ import (
 
 func TestCrossesChange(t *testing.T) {
 	ga := []piece{{text: "가", names: "주격:가", verdict: 1, tail: rule.TailCase}}
-	noun := word{kinds: kindNominal, count: 500, by: [6]int{500}}
+	noun := word{kinds: kindNominal, count: 500, by: [8]int{500}}
 
 	sc := wordsScan("A씨가", layerCost)
 	sc.ix.lex["씨"] = noun

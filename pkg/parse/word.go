@@ -5,6 +5,6 @@ package parse
 type word struct {
 	kinds int
 	count int
-	by    [6]int
+	by    [8]int
 	irr   int
 }

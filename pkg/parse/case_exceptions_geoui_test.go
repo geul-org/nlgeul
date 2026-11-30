@@ -14,8 +14,8 @@ func TestCaseExceptionsGeoui(t *testing.T) {
 		t.Fatal(rows)
 	}
 	r := streamReader(t, "words.tsv")
-	r.ix.lex["거의"] = word{kinds: kindAdverb, count: 9000, by: [6]int{0, 0, 0, 9000}}
-	r.ix.lex["과거"] = word{kinds: kindNominal, count: 9000, by: [6]int{9000}}
+	r.ix.lex["거의"] = word{kinds: kindAdverb, count: 9000, by: [8]int{0, 0, 0, 9000}}
+	r.ix.lex["과거"] = word{kinds: kindNominal, count: 9000, by: [8]int{9000}}
 	for _, s := range []string{"거의", "먹는 거의 모든 것", "과거의 일"} {
 		var words []string
 		for _, b := range bestNodes(r, s) {

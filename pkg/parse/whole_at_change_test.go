@@ -16,7 +16,7 @@ func TestWholeAtChange(t *testing.T) {
 	}
 
 	pop := wordsScan("K팝", layerCost)
-	pop.ix.lex["팝"] = word{kinds: kindNominal, count: 500, by: [6]int{500}}
+	pop.ix.lex["팝"] = word{kinds: kindNominal, count: 500, by: [8]int{500}}
 	if got := pop.wholeAt(nil, [][]*path{{{verdict: 1}}, nil, nil}, 0, 2, false); len(got) != 0 {
 		t.Fatal("K팝 with 팝 a noun of the table: the whole new word only, turned down", got)
 	}
@@ -25,7 +25,7 @@ func TestWholeAtChange(t *testing.T) {
 	}
 
 	title := wordsScan("A씨", layerCost)
-	title.ix.lex["씨"] = word{kinds: kindNominal, count: 500, by: [6]int{500}}
+	title.ix.lex["씨"] = word{kinds: kindNominal, count: 500, by: [8]int{500}}
 	if got := title.wholeAt(nil, [][]*path{{{verdict: 1}}, nil, nil}, 0, 2, false); len(got) != 0 {
 		t.Fatal("A씨, written apart", got)
 	}

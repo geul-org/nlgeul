@@ -33,7 +33,7 @@ func TestRestoresAt(t *testing.T) {
 		t.Fatal("a lone ㄴ under 마 is no 말", got)
 	}
 	r, _ := New(Options{Words: "testdata/words.tsv"})
-	r.ix.lex["말"] = word{kinds: kindVerb, count: 50, by: [6]int{0, 50}}
+	r.ix.lex["말"] = word{kinds: kindVerb, count: 50, by: [8]int{0, 50}}
 	if got := streamText(r, "하지 마"); !strings.Contains(got, "말[열쇠:동사]+(아)[맺음:어(합침)]") {
 		t.Fatal("하지 마\n" + got)
 	}

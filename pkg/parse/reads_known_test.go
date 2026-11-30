@@ -6,7 +6,7 @@ import "testing"
 
 func TestReadsKnown(t *testing.T) {
 	title := wordsScan("A씨가", layerCost)
-	title.ix.lex["씨"] = word{kinds: kindNominal, count: 500, by: [6]int{500}}
+	title.ix.lex["씨"] = word{kinds: kindNominal, count: 500, by: [8]int{500}}
 	if !title.readsKnown(1, 3) {
 		t.Fatal("씨가: the noun 씨 before 가")
 	}

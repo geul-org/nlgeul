@@ -6,7 +6,7 @@ import "testing"
 
 func TestAfterAdnKind(t *testing.T) {
 	sc := wordsScan("먹을지금", layerCost)
-	sc.ix.lex["지금"] = word{kinds: kindNominal | kindAlone, count: 10, by: [6]int{5, 0, 0, 0, 0, 5}}
+	sc.ix.lex["지금"] = word{kinds: kindNominal | kindInterjection, count: 10, by: [8]int{5, 0, 0, 0, 0, 5}}
 	sc.adnEnds[2] = true
 	at := tail{start: 4}
 	if sc.afterAdn(2, at, false, 0) {
@@ -15,7 +15,7 @@ func TestAfterAdnKind(t *testing.T) {
 	if sc.afterAdn(2, at, false, kindNominal) {
 		t.Fatal("as a noun")
 	}
-	if !sc.afterAdn(2, at, false, kindAlone) {
+	if !sc.afterAdn(2, at, false, kindInterjection) {
 		t.Fatal("as the kind that only stands alone it is turned down")
 	}
 }

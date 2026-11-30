@@ -10,7 +10,7 @@ func TestDeterminer(t *testing.T) {
 			t.Errorf("%s is a determiner", name)
 		}
 	}
-	for _, name := range []string{"", "열쇠:체언", "열쇠:홀로", "대명사:그", "의존명사:것", "꾸밈:는"} {
+	for _, name := range []string{"", "열쇠:체언", "열쇠:감탄사", "대명사:그", "의존명사:것", "꾸밈:는"} {
 		if determiner(nameOf(name)) {
 			t.Errorf("%q is no determiner", name)
 		}
