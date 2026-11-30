@@ -26,7 +26,7 @@ func TestPriorNounRuleGraph(t *testing.T) {
 		{"after -기", before("먹", "열쇠:동사", "이름:기"), true},
 		{"after -음", before("죽", "열쇠:동사", "이름:음"), true},
 		{"after a unit", before("3", "수", "단위:년"), true},
-		{"after an approximation", before("10", "수", "어림:여"), true},
+		{"after an approximation", before("10", "수", "접미:여"), true},
 		{"after a noun", before("사람", "열쇠:체언", ""), false},
 		{"after a noun of an action", before("발병", "열쇠:체언", ""), true},
 		{"after a noun of an action with 의", before("발병", "열쇠:체언", "관형격:의"), false},

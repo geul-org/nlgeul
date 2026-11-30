@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestReaderStreamNounSuffixAdded — end to end with a small made-up word table, the suffixes added to the table of suffixes: right after a nominal of two syllables or more each is read as 접미:<form> and comes first, with particles and the copula after it (신고증을, 설정자가, 토지상에, 신고인이, 신고증이다, 설정자인); 증 after a number and its unit (제3호증의), 경 after a unit (10시경에), after a nominal (초순경) and right after a number, one a sign joins into a time too (15:00경에); 자 right after a number is a candidate (4자가: the unit 자 comes first); where the stem and the suffix together are a word of the table (손해액) and after a nominal of one syllable (법증을) none is read, nor 증 right after a number (3증), nor any with no word table
+//ff:what TestReaderStreamNounSuffixAdded — end to end with a small made-up word table, the suffixes added to the table of suffixes: right after a nominal of two syllables or more each is read as 접미:<form> and comes first, with particles and the copula after it (신고증을, 설정자가, 토지상에, 신고인이, 신고증이다, 설정자인); 증 after a number and its unit (제3호증의), 경 after a unit (10시경에), after a nominal (초순경) and right after a number, one a sign joins into a time too (15:00경에); 자 right after a number is a candidate (4자가: the unit 자 comes first); the suffix 대 of a range is read after a number and its unit (1990년대에) and right after a number, where the unit 대 of the same letters comes first and both stand (30대가, 제5대), and beside the particle 대로 after a unit (20명대로); 여 after a number is the suffix 접미:여 (these stand after a number with no word table too); where the stem and the suffix together are a word of the table (손해액) and after a nominal of one syllable (법증을) none is read, nor 증 right after a number (3증), nor any with no word table
 package parse
 
 import (
@@ -15,6 +15,18 @@ func TestReaderStreamNounSuffixAdded(t *testing.T) {
 	without, err := New(Options{})
 	if err != nil {
 		t.Fatal(err)
+	}
+	for _, c := range []struct{ sentence, first, has string }{
+		{"1990년대에 높다", "1990[수:십진]+년[단위:년]+대[접미:대]+에[부사격:에]", ""},
+		{"30대가 높다", "30[수:십진]+대[단위:대]+가[주격:가]", "30[수:십진]+대[접미:대]+가[주격:가]"},
+		{"20명대로 높다", "20[수:십진]+명[단위:명]+대로[부사격:대로]", "20[수:십진]+명[단위:명]+대[접미:대]+로[부사격:로]"},
+		{"제5대 높다", "제5[차례:십진]+대[단위:대]", "제5[차례:십진]+대[접미:대]"},
+		{"10여 높다", "10[수:십진]+여[접미:여]", ""},
+	} {
+		first := "\n" + strings.Join(bestLines(with, c.sentence), "\n") + "\n"
+		if all := streamText(with, c.sentence); !strings.Contains(first, "\n"+c.first+"\n") || !strings.Contains(all, c.has) || !strings.Contains(streamText(without, c.sentence), c.first) {
+			t.Errorf("%s: %q is not first (with a word table and with none), or %q is no candidate\n%s", c.sentence, c.first, c.has, all)
+		}
 	}
 	for _, c := range []struct {
 		sentence, first, has string

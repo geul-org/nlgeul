@@ -39,7 +39,7 @@ func TestSuffixRowOf(t *testing.T) {
 	if !slices.Contains(longSuffixes, "용") || !slices.Contains(longSuffixes, "제") || !slices.Contains(longSuffixes, "권") || slices.Contains(longSuffixes, "별") {
 		t.Fatal("the table held in the program: two syllables or more", longSuffixes)
 	}
-	if !slices.Equal(unitSuffixes, []string{"짜리", "가량", "당"}) || !slices.Equal(bareSuffixes, []string{"당"}) {
+	if !slices.Equal(unitSuffixes, []string{"짜리", "가량", "대", "당"}) || !slices.Equal(bareSuffixes, []string{"당"}) {
 		t.Fatal("the table held in the program: after a unit", unitSuffixes, bareSuffixes)
 	}
 	for _, c := range []struct {

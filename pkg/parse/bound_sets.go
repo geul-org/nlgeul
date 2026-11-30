@@ -59,4 +59,4 @@ var unheldBound = boundLists[useUnheld]
 // heldLasts are the kinds of the last piece of a word that ends a
 // nominal without being one: a suffix (피고들), the 여 of a rough number
 // (5분여) and a closing sign (선조(宣祖)) (nounUnheldRule).
-var heldLasts = []string{"접미", "어림", shutName}
+var heldLasts = []string{"접미", shutName}

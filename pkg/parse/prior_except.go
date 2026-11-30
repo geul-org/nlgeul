@@ -21,7 +21,7 @@ import (
 // compound (전국민), where the determiner's rule is left as it is.
 func priorExcept(g *toulmin.Graph, claim *toulmin.Rule, actions []string) {
 	notPrior := except(g, rule.Listed, whyNotPriorStem, listed("전", rule.ListSelfStem, []string{priorStem}), not)
-	prior := except(g, rule.KindListed, whyPriorBefore, listed("이름꼴·수량", rule.ListPrevLast, priorKinds))
+	prior := except(g, rule.KindOrNameListed, whyPriorBefore, listed("이름꼴·수량", rule.ListPrevLast, priorKinds))
 	prior.Attacks(claim)
 	notPrior.Attacks(prior)
 	action := except(g, rule.Listed, whyActionBefore, listed("동작성 명사", rule.ListPrevStem, actions))

@@ -26,7 +26,7 @@ func TestNounUnheldRuleGraph(t *testing.T) {
 		{"after a determiner", before(rule.Near{Stem: "그", Kind: "관형사:그"}), false},
 		{"after a nominal", before(rule.Near{Stem: "인구", Kind: "열쇠:체언", Nominal: true}), false},
 		{"after a suffix", before(rule.Near{Stem: "사람", Kind: "열쇠:체언", Last: "접미:들", Marks: "접미:들"}), false},
-		{"after a rough number", before(rule.Near{Stem: "5", Kind: "수", Last: "어림:여", Marks: "단위:분+어림:여"}), false},
+		{"after a rough number", before(rule.Near{Stem: "5", Kind: "수", Last: "접미:여", Marks: "단위:분+접미:여"}), false},
 		{"after a closing sign", before(rule.Near{Stem: ")", Kind: "닫기:1"}), false},
 		{"at the head", rule.Around{Self: si}, false},
 		{"after an opening sign", before(rule.Near{Stem: "“", Kind: "열기:1"}), false},

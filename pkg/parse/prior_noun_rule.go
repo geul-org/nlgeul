@@ -15,7 +15,7 @@ import "github.com/geul-org/nlgeul/pkg/rule"
 // 전), where 전 the determiner follows a name (○○○ 전 장관).
 func priorNounRule(lex map[string]word) sentenceRule {
 	g, claim := sentenceClaim(rulePriorNoun, rule.Listed, listed("전", rule.ListSelfStem, []string{priorStem}))
-	noPrior := except(g, rule.KindListed, whyNoPrior, listed("이름꼴·수량", rule.ListPrevLast, priorKinds), not)
+	noPrior := except(g, rule.KindOrNameListed, whyNoPrior, listed("이름꼴·수량", rule.ListPrevLast, priorKinds), not)
 	noPrior.Attacks(claim)
 	action := except(g, rule.Listed, whyActionBefore, listed("동작성 명사", rule.ListPrevStem, actionNouns(lex)))
 	action.Attacks(noPrior)

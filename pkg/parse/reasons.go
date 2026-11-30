@@ -272,7 +272,7 @@ const (
 	whyNoModifier   = "앞 어절이 꾸밈 맺음이나 관형격 조사로 끝나지 않는다"
 	whyAfterNominal = "바로 앞 어절이 체언으로 끝난다"
 	whyHeaded       = "문장 첫머리이거나 여는 기호 바로 뒤다"
-	whyHeldBefore   = "앞 어절이 접미·어림·닫는 기호로 끝난다"
+	whyHeldBefore   = "앞 어절이 접미·닫는 기호로 끝난다"
 	whyShutBefore   = "앞 어절이 닫는 기호다"
 	ruleDegreeUnit  = "문장:수 바로 뒤 어절 끝 도는 단위 먼저"
 )

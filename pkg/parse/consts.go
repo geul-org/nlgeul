@@ -38,7 +38,7 @@ const (
 
 // afterOthers is how many pieces besides the unit words are counted
 // among the entries a piece after a number is taken as one of: 여 and
-// 째. The three unitSuffixes are not counted; nothing records why (the
+// 째. The unitSuffixes are not counted; nothing records why (the
 // count was set before they were added and left as it was).
 const afterOthers = 2
 
@@ -698,9 +698,11 @@ var pluralNames = []string{"접미:들"}
 // prefers it as the noun (priorNounRule): a naming form (먹기 전) and a
 // quantity, a unit or an approximation after a number (3년 전, 10년여 전),
 // a unit guessed by its shape among them (the kind of guessUnitName).
+// The approximation is the one suffix 여 (overName), told by its whole
+// name: the other suffixes are no quantity (rule.KindOrNameListed).
 const priorStem = "전"
 
-var priorKinds = []string{"이름", "단위", "어림", "추정"}
+var priorKinds = []string{"이름", "단위", overName, "추정"}
 
 // bareLast is the name of the last piece of a word that is its stem
 // alone, with no particle and no closing after it (발병 before 전:

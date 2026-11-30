@@ -23,7 +23,7 @@ func nounUnheldRule(words []string) sentenceRule {
 	except(g, rule.KindListed, whyModifierBefore, listed("관형어", rule.ListPrevLast, []string{closingLabel(rule.KindAdn), adnCase})).Attacks(claim)
 	except(g, rule.Listed, whyDet, listed("관형사", rule.ListPrevKind, []string{determinerLabel})).Attacks(claim)
 	except(g, rule.AroundIs, whyAfterNominal, &rule.Bits{Of: "around", Mask: rule.AroundAfterNominal}).Attacks(claim)
-	except(g, rule.KindListed, whyHeldBefore, listed("접미·어림·닫는 기호", rule.ListPrevLast, heldLasts)).Attacks(claim)
+	except(g, rule.KindListed, whyHeldBefore, listed("접미·닫는 기호", rule.ListPrevLast, heldLasts)).Attacks(claim)
 	except(g, rule.Listed, whyShutBefore, listed("닫는 기호", rule.ListPrevKind, []string{shutName})).Attacks(claim)
 	except(g, rule.Headed, whyHeaded, listed("여는 기호", rule.ListPrevKind, []string{openName})).Attacks(claim)
 	return sentenceRule{name: ruleNounUnheld, graph: g, bonus: bonusSameLetters, about: func(n rule.Near) bool {

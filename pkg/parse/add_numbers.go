@@ -4,6 +4,7 @@ package parse
 
 import (
 	"math"
+	"slices"
 
 	"github.com/geul-org/nlgeul/pkg/rule"
 	"github.com/park-jun-woo/toulmin/go/pkg/toulmin"
@@ -65,10 +66,17 @@ func (ix *index) addNumbers() {
 	ix.addAfter(orderName, "째", placeOrder)
 	ix.addAfter(overName, overForm, placeOrder)
 	for _, s := range unitSuffixes {
-		ix.addAfter("접미:"+s, s, placeOrder)
+		if !slices.Contains(unitWords, s) {
+			ix.addAfter("접미:"+s, s, placeOrder)
+		}
 	}
 	for _, row := range unitRows {
 		ix.addAfter(unitLabel+row.Cells[1], row.Cells[0], placeUnit)
+	}
+	for _, s := range unitSuffixes {
+		if slices.Contains(unitWords, s) {
+			ix.addAfter("접미:"+s, s, placeOrder)
+		}
 	}
 	lone := toulmin.NewGraph(loneUnitGraph)
 	unit := lone.Rule(rule.PieceRead).With(&rule.Claim{Name: loneUnitGraph, Concludes: "열쇠"})

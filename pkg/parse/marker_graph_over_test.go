@@ -1,5 +1,5 @@
 //ff:func feature=parse type=rule control=sequence
-//ff:what TestMarkerGraphOver — the graph of 여 read after a nominal (어림:여) rebuts its claim with the force of a new word (no number stands on the word): it has one edge more than the graph of the same entry under another name, and its piece stands lower than 1 and above 0
+//ff:what TestMarkerGraphOver — the graph of 여 read after a nominal (접미:여) rebuts its claim with the force of a new word (no number stands on the word): it has one edge more than the graph of the same entry under another name, and its piece stands lower than 1 and above 0
 package parse
 
 import (

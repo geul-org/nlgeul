@@ -43,7 +43,7 @@ func TestReaderStreamGuess(t *testing.T) {
 	}{
 		{"1688zz를", []string{"\n1688[수:십진]+zz[추정:단위]+를[목적격:를]\t성립 0.41"}},
 		{"7zz이다", []string{"\n7[수:십진]+zz[추정:단위]+이[서술격:이]+다[맺음:다]\t"}},
-		{"7zz여", []string{"\n7[수:십진]+zz[추정:단위]+여[어림:여]\t"}},
+		{"7zz여", []string{"\n7[수:십진]+zz[추정:단위]+여[접미:여]\t"}},
 		{"7foo", nil},
 	} {
 		text := scoredText(words, c.sentence)

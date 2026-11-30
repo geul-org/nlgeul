@@ -22,11 +22,11 @@ func TestNumeralTails(t *testing.T) {
 		t.Fatal(got)
 	}
 	got = wordsScan("세대", layerCost).units(2, 0, true)
-	if len(got) != 1 || got[0].pieces[0].verdict <= 0 || got[0].pieces[0].verdict >= 0.1 {
+	if len(got) != 2 || got[0].pieces[0].names != "단위:대" || got[1].pieces[0].names != "접미:대" || got[0].pieces[0].verdict <= 0 || got[0].pieces[0].verdict >= 0.1 || got[1].pieces[0].verdict != got[0].pieces[0].verdict {
 		t.Fatal(got)
 	}
 	got = wordsScan("삼대", layerCost).units(2, 0, true)
-	if len(got) != 1 || got[0].pieces[0].verdict != 1 {
+	if len(got) != 2 || got[0].pieces[0].names != "단위:대" || got[1].pieces[0].names != "접미:대" || got[0].pieces[0].verdict != 1 || got[1].pieces[0].verdict != 1 {
 		t.Fatal(got)
 	}
 }
