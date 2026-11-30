@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestReaderStreamBetweenSigns — the signs between words of a unit: the ellipsis … closes the word before it (올랐다+…[:기호:줄임표], 창고+……[:기호:줄임표]) and alone is …[:기호:줄임표]; a slash and a tilde (∼ too) between Hangul syllables are words of their own in a way of the stretch (압박골절 /[:기호:빗금] 가로돌기골절+로, 여름 ~[:기호:물결표] 가을; the stream sends the whole letters as a new word first), and so are the dashes ― — (―[:기호:줄표]) and the middle dot variants ‧ ․ • (가운뎃점, after the whole letters as well); a range after a number and its unit, a bound pair of known words, names, paths, addresses, the middle dot and box lines are read as before, and a slash at a word's edge is a 빗금 of its own (/[:기호:빗금])
+//ff:what TestReaderStreamBetweenSigns — the signs between words of a unit: the ellipsis … after a word is a word of its own (올랐다 …[:기호:줄임표], 창고 ……[:기호:줄임표]), as it is alone; a slash and a tilde (∼ too) between Hangul syllables are words of their own in a way of the stretch (압박골절 /[:기호:빗금] 가로돌기골절+로, 여름 ~[:기호:물결표] 가을; the stream sends the whole letters as a new word first), and so are the dashes ― — (―[:기호:줄표]) and the middle dot variants ‧ ․ • (가운뎃점, after the whole letters as well); a range after a number and its unit, a bound pair of known words, names, paths, addresses, the middle dot and box lines are read as before, and a slash at a word's edge is a 빗금 of its own (/[:기호:빗금])
 package parse
 
 import (
@@ -15,8 +15,8 @@ func TestReaderStreamBetweenSigns(t *testing.T) {
 	for _, c := range []struct {
 		in, unit, first, has, not string
 	}{
-		{"값이 올랐다…그래서 샀다.", "올랐다…그래서", "", "\n올랐다[ko:추정:체언]+…[:기호:줄임표] 그래서[ko:접속 부사:그래서]\n", ""},
-		{"창고……건평이 넓다.", "창고……건평이", "", "\n창고[ko:추정:체언]+……[:기호:줄임표] 건평[ko:추정:체언]+이[ko:주격:이]\n", ""},
+		{"값이 올랐다…그래서 샀다.", "올랐다…그래서", "", "\n올랐다[ko:추정:체언] …[:기호:줄임표] 그래서[ko:접속 부사:그래서]\n", ""},
+		{"창고……건평이 넓다.", "창고……건평이", "", "\n창고[ko:추정:체언] ……[:기호:줄임표] 건평[ko:추정:체언]+이[ko:주격:이]\n", ""},
 		{"그는 떠났다… 아무도 몰랐다.", "", "", "\n…[:기호:줄임표]\n", ""},
 		{"압박골절/가로돌기골절로 본다.", "압박골절/가로돌기골절로", "압박골절/가로돌기골절[ko:추정:체언]+로[ko:부사격:로]", "\n압박골절[ko:추정:체언] /[:기호:빗금] 가로돌기골절[ko:추정:체언]+로[ko:부사격:로]\n", ""},
 		{"여름~가을 사이에 핀다.", "여름~가을", "여름~가을[ko:추정:체언]", "\n여름[ko:추정:체언] ~[:기호:물결표] 가을[ko:추정:체언]\n", ""},

@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=sequence
-//ff:what TestStopAt — a full stop after a word closes it; dots in a row are read once, at their end, as 줄임표; the ellipsis … (one or more in a row) closes the word before it as 줄임표 too; a comma closes the word before it like a dot; a dot inside a name, a dot or a comma at the unit's start, commas in a row, or no dot is no stop
+//ff:what TestStopAt — a full stop after a word closes it; dots in a row are read once, at their end, as 줄임표; the ellipsis … (one or more in a row) closes the word before it as 줄임표 too; a comma closes the word before it like a dot, and commas in a row are read one by one; a dot inside a name, a dot or a comma at the unit's start, or no dot is no stop
 package parse
 
 import "testing"
@@ -41,8 +41,12 @@ func TestStopAt(t *testing.T) {
 	if p, _ := scanOf(",가").stopAt(1); len(p) > 0 {
 		t.Fatal("a comma at the unit's start")
 	}
-	if p, _ := scanOf("가,,나").stopAt(3); len(p) > 0 {
-		t.Fatal("commas in a row")
+	commas := scanOf("가,,나")
+	if p, start := commas.stopAt(2); len(p) != 1 || start != 1 || p[0].text != "," || p[0].names != "기호:쉼표" {
+		t.Fatal("the first of commas in a row", p, start)
+	}
+	if p, start := commas.stopAt(3); len(p) != 1 || start != 2 || p[0].text != "," {
+		t.Fatal("the second of commas in a row", p, start)
 	}
 	if p, _ := sc.stopAt(1); len(p) > 0 {
 		t.Fatal("no dot")

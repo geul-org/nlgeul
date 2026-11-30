@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=sequence
-//ff:what TestExtend — a tail grows every candidate kept before its stem, from each place before it; a tail that attaches to one stem only grows no other; a tail that asks for a predicate's stem grows only after one; a tail read only after a modifying closing grows only the candidates whose last word ends in one, and where such a word ends is kept
+//ff:what TestExtend — a tail grows every candidate kept before its stem, from each place before it; a tail closed by a mark (stopped) grows none; a tail that attaches to one stem only grows no other; a tail that asks for a predicate's stem grows only after one; a tail read only after a modifying closing grows only the candidates whose last word ends in one, and where such a word ends is kept
 package parse
 
 import "testing"
@@ -17,6 +17,9 @@ func TestExtend(t *testing.T) {
 	}
 	if got := inner.extend(nil, [][]*path{{{verdict: 1}}, nil, nil, nil}, tail{start: 1, pieces: []piece{{text: "x", verdict: 1}}}, 3); len(got) != 0 {
 		t.Fatal("a stem ending inside an atom", got)
+	}
+	if got := sc.extend(nil, best, tail{start: 2, stopped: true, pieces: []piece{{text: ".", names: stopName, verdict: 1}}}, 2); len(got) != 0 {
+		t.Fatal("a tail closed by a mark grows no word", got)
 	}
 	if got := sc.extend(nil, best, tail{start: 2, only: "아니", pieces: []piece{{text: "x", verdict: 1}}}, 2); len(got) != 0 {
 		t.Fatal("a tail of 아니 after another stem", got)

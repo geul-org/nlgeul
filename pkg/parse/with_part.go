@@ -1,5 +1,5 @@
 //ff:func feature=parse type=helper control=sequence
-//ff:what withPart — a copy of a candidate whose word k has the part given in place of its first part, the parts after it kept (the marks that close a sign read as a word of its own: ?+…); the candidate itself is not changed
+//ff:what withPart — a copy of a candidate whose word k has the part given in place of its first part, the parts after it kept; the candidate itself is not changed
 package parse
 
 func withPart(br Branch, k int, p Part) Branch {

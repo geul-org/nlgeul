@@ -20,7 +20,11 @@ import "github.com/geul-org/nlgeul/pkg/rule"
 // wrong way to write another word as the right form (the tail otherwise
 // reads the stem as it stands). clipped tells that the stem is read
 // from a shortened form of speech that the standard does not take
-// (clippedKinds: 놓 from 논), which its kind's graph is told.
+// (clippedKinds: 놓 from 논), which its kind's graph is told. stopped
+// tells that a mark that closes the words before it (stopAt) ends the
+// tail: the readers that ask how letters read see such a tail, but no
+// word grows with it (extend), as the mark is a word of its own
+// (stopWords).
 type tail struct {
 	start     int
 	pieces    []piece
@@ -41,4 +45,5 @@ type tail struct {
 	kinds     int
 	boundTypo bool
 	clipped   bool
+	stopped   bool
 }

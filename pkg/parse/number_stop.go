@@ -5,7 +5,7 @@ package parse
 import "github.com/geul-org/nlgeul/pkg/rule"
 
 // The piece costs nothing in preference, like the full stop that closes
-// a word (stopAt). numEnds holds the end of a run read as a number, so a
+// the words before it (stopAt, a word of its own). numEnds holds the end of a run read as a number, so a
 // dot after another dot, or after a word, is no such stop.
 func (sc *scan) numberStop(j int) []tail {
 	if j < 2 || sc.s[j-1] != '.' {

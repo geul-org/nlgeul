@@ -34,10 +34,17 @@ const bareSignName = "기호:역빗금"
 // (->, =>, <=, >=).
 const arrowSigns = "-="
 
-// stopSigns are the signs that close the word before them inside a
-// unit, as a piece of that word (stopAt): the full stop, the comma (and
-// its full-width form ，) and the ellipsis (…, the same sign as ...).
+// stopSigns are the signs that close the words before them inside a
+// unit (stopAt): the full stop, the comma (and its full-width form ，)
+// and the ellipsis (…, the same sign as ...). Such a mark is a word of
+// its own, as it is at a unit's edge (stopWords: 가,나 is 가, , and 나).
 const stopSigns = ".,…，"
+
+// oneSigns are the marks that are read one by one where they stand in a
+// row, at a unit's edge (sameRuns) and inside it (stopAt): the comma and
+// the semicolon (,, is two commas, ;; two semicolons). A run of them has
+// no name of its own, as a run of dots (줄임표) or of question marks has.
+const oneSigns = ",;"
 
 // apartSigns are the signs that, between letters of a unit, are also read
 // as a word of their own (a candidate added beside the one that keeps
@@ -57,9 +64,9 @@ const (
 // askSigns are the marks that end a sentence that asks or exclaims: the
 // question mark and the exclamation mark. Between letters of a unit each
 // is also read as a word of its own (apartSigns), named as it is at a
-// unit's edge (?[:기호:물음표], ![:기호:느낌표]); a mark that closes the word
-// before it (stopSigns) right after one closes that word of a sign
-// (stopWords: 교차?…다음 is 교차, ?+… and 다음).
+// unit's edge (?[:기호:물음표], ![:기호:느낌표]); a mark that closes the words
+// before it (stopSigns) right after one is a word of its own too
+// (stopWords: 교차?…다음 is 교차, ?, … and 다음).
 const askSigns = "?!"
 
 // bareApart are the signs with no name that are also read as a word of
