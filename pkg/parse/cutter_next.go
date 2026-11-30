@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=selection
-//ff:what next — the unit that begins at place i of a sentence and where it ends: a span of code with what is written onto it; a sign that cuts the sentence (cutSigns) alone; a sign of a pair, alone when it only opens, with what is written onto it when it may close; else the letters up to the next space, cut sign, sign of a pair or span of code; the ways the signs may stand open are moved past a sign of a pair; how many Han characters a round bracket right after the unit holds alone is told (glossAt), or how many stand right before the bracket the unit stands alone in (soundAt: 江山[강산]), and whether a unit of letters stands alone in a round bracket written right onto a word (bracketedAt); the facts of the unit's place in its line are told too (lineFacts)
+//ff:what next — the unit that begins at place i of a sentence and where it ends: a span of code with what is written onto it, and with the units the same letters make when its backticks are read as a pair that opens and closes (others: worded); a sign that cuts the sentence (cutSigns) alone; a sign of a pair, alone when it only opens, with what is written onto it when it may close; else the letters up to the next space, cut sign, sign of a pair or span of code; the ways the signs may stand open are moved past a sign of a pair; how many Han characters a round bracket right after the unit holds alone is told (glossAt), or how many stand right before the bracket the unit stands alone in (soundAt: 江山[강산]), and whether a unit of letters stands alone in a round bracket written right onto a word (bracketedAt); the facts of the unit's place in its line are told too (lineFacts)
 package parse
 
 import "unicode"
@@ -15,6 +15,7 @@ func (c *cutter) next(i int) (unit, int) {
 	case coded:
 		c.at = j + 1
 		u.head, u.name, end = j+1-i, codeName, c.ontoEnd(j+1)
+		u.others = c.worded(i, j, end)
 	case cut:
 		u.notes = cutNotes
 	case len(candidates) > 0:

@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestCutterNext — the unit at a place by what stands there: plain letters up to the next sign of a pair, an opening sign alone (the ways of standing open move past it), a span of code with what is written onto it, a closing sign with the particle written onto it (the ways move back), a sign read as nothing but a letter in its word, a sign that is also its letter, a sign that cuts the sentence (a plus between letters) alone; the first unit of an input line, a space right after a unit and the facts of its place in its line (a space on both sides of it) are told, and whether a unit of letters stands alone in a round bracket written onto a word (III of 크로뮴(III), not after a space)
+//ff:what TestCutterNext — the unit at a place by what stands there: plain letters up to the next sign of a pair, an opening sign alone (the ways of standing open move past it), a span of code with what is written onto it and with the units it makes read as words between two backticks that open and close (others; the ways of standing open are not moved past it), a closing sign with the particle written onto it (the ways move back), a sign read as nothing but a letter in its word, a sign that is also its letter, a sign that cuts the sentence (a plus between letters) alone; the first unit of an input line, a space right after a unit and the facts of its place in its line (a space on both sides of it) are told, and whether a unit of letters stands alone in a round bracket written onto a word (III of 크로뮴(III), not after a space)
 package parse
 
 import (
@@ -22,7 +22,7 @@ func TestCutterNext(t *testing.T) {
 	}{
 		{0, unit{text: "곰", first: true}, 1, []string{""}},
 		{1, unit{text: "(", head: 1, name: pairName, candidates: []pairing{{openName, 1, 1}}}, 2, []string{"("}},
-		{2, unit{text: "`a`를", head: 3, name: codeName}, 6, []string{"("}},
+		{2, unit{text: "`a`를", head: 3, name: codeName, others: []unit{{text: "`", head: 1, name: pairName, candidates: []pairing{{openName, 2, 1}}}, {text: "a"}, {text: "`를", head: 1, name: pairName, candidates: []pairing{{shutName, 2, 1}}}}}, 6, []string{"("}},
 		{6, unit{text: ")이", head: 1, name: pairName, candidates: []pairing{{shutName, 1, 1}}, spaced: true}, 8, []string{""}},
 		{9, unit{text: "'", head: 1, name: pairName, candidates: []pairing{{openName, 1, 1}}, bare: true, first: true}, 10, []string{"'", ""}},
 		{10, unit{text: "가", spaced: false}, 11, []string{"'", ""}},
