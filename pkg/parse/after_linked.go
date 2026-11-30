@@ -23,7 +23,7 @@ func (sc *scan) afterLinked(t tail) []tail {
 		}
 		l = joined([]tail{l}, rest...)[0]
 		l.noYo, l.close = t.noYo, t.close
-		if l.gate == nil && t.gate != nil && t.gate != sc.ix.nominal && t.gate != sc.ix.nominalNew {
+		if l.gate == nil && t.gate != nil && t.gate != sc.ix.nominal && t.gate != sc.ix.spoken && t.gate != sc.ix.nominalNew {
 			l.gate = t.gate
 		}
 		out = append(out, l)

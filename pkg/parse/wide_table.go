@@ -22,6 +22,7 @@ const (
 	predGate       = "앞말:용언"
 	nominalGate    = "앞말:체언"
 	nominalNewGate = "앞말:체언·새 낱말"
+	spokenGate     = "앞말:체언·부사"
 )
 
 // shortClosings are closings a quotation or a particle is shortened

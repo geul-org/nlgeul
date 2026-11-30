@@ -18,15 +18,17 @@ var aloneNames = []string{keyKind + ":" + kindLabel[kindInterjection], keyKind +
 // alone or takes particles or the copula; a verb stem takes slots and any closing,
 // an adjective stem slots and the closings that are not the verbs'
 // own, and neither stands alone; an adverb stands alone or takes
-// auxiliary particles, and, as a weaker reading (adverbLoose), the
-// copula; a determiner stands alone; an
+// auxiliary particles or case particles (앞서의, 이리저리로, 그리루: the
+// user's decision of 2026-11-30 that such readings stand as candidates),
+// and, as a weaker reading (adverbLoose), the copula; a determiner
+// stands alone; an
 // interjection, a preposition and a conjunction stand alone or take the
 // particle 요.
 var kindTails = map[int]int{
 	kindNominal:      rule.TailBare | rule.TailAux | rule.TailPolite | rule.TailCase | rule.TailCopula,
 	kindVerb:         rule.TailPred | rule.TailVerb | rule.TailExist,
 	kindAdj:          rule.TailPred | rule.TailAdj,
-	kindAdverb:       rule.TailBare | rule.TailAux | rule.TailPolite,
+	kindAdverb:       rule.TailBare | rule.TailAux | rule.TailPolite | rule.TailCase,
 	kindDeterminer:   rule.TailBare,
 	kindInterjection: rule.TailBare | rule.TailPolite,
 	kindPreposition:  rule.TailBare | rule.TailPolite,

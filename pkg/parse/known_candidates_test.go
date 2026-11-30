@@ -24,8 +24,8 @@ func TestKnownCandidates(t *testing.T) {
 	if got = ix.knownCandidates("지금", rule.TailPred, false, false, false, false, false, false); len(got) != 0 {
 		t.Fatal("no kind takes a closing", got)
 	}
-	if got = ix.knownCandidates("지금", rule.TailCase, false, false, false, false, false, false); len(got) != 1 || got[0].kind != kindNominal {
-		t.Fatal("only the kind that takes a particle is read", got)
+	if got = ix.knownCandidates("지금", rule.TailCase, false, false, false, false, false, false); len(got) != 2 || got[0].kind != kindNominal || got[1].kind != kindAdverb {
+		t.Fatal("the nominal and the adverb both take a case particle", got)
 	}
 	first := wordsScan("x", layerKnown).ix.knownCandidates("작", rule.TailCase, false, false, false, false, false, false)
 	if len(first) != 2 || first[0].v != 1 || first[1].v != 1 || first[0].name != "열쇠:체언" || first[1].name != "열쇠:형용사" {
