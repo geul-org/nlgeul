@@ -108,9 +108,10 @@ var (
 const notOnly = "아니"
 
 // copulaSuffixes are the suffixes the copula stands after (꽃들이다,
-// 배씩이다, 너희끼리다, and with a word table 보장률이다, 수리율이다, 보장사이다, 사업용이다, 지역별이다, 연봉제이다, 환매권이다, and the 째 read after a nominal: 두 그릇째다). 쯤 and the
-// suffix 이 of a name are not among them.
-var copulaSuffixes = []string{"접미:들", "접미:씩", "접미:끼리", "접미:률", "접미:율", "접미:사", "접미:용", "접미:별", "접미:제", "접미:권", orderName}
+// 배씩이다, 너희끼리다, and with a word table every suffix of the table of
+// suffixes that particles follow, linkedSuffixes: 보장률이다, 수리율이다, 보장사이다, 사업용이다, 지역별이다, 연봉제이다, 환매권이다, 신고증이다, 정비법이다; and the 째 read after a nominal: 두 그릇째다). 쯤, the
+// suffix 이 of a name and a suffix that ends its word (당) are not among them.
+var copulaSuffixes = append(append([]string{"접미:들", "접미:씩", "접미:끼리"}, linkedSuffixes(nounSuffixes)...), orderName)
 
 // copulaParticles are the particles the copula stands after: the
 // range particle 대로 (뜻대로지, 마음대로다) and the range particles 까지

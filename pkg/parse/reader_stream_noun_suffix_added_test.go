@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestReaderStreamNounSuffixAdded — end to end with a small made-up word table, the suffixes added to the table of suffixes: right after a nominal of two syllables or more each is read as 접미:<form> and comes first, with particles after it (신고증을, 설정자가, 토지상에, 신고인이); 증 after a number and its unit (제3호증의), 경 after a unit (10시경에), after a nominal (초순경) and right after a number, one a sign joins into a time too (15:00경에); 자 right after a number is a candidate (4자가: the unit 자 comes first); where the stem and the suffix together are a word of the table (손해액) and after a nominal of one syllable (법증을) none is read, nor 증 right after a number (3증), nor any with no word table
+//ff:what TestReaderStreamNounSuffixAdded — end to end with a small made-up word table, the suffixes added to the table of suffixes: right after a nominal of two syllables or more each is read as 접미:<form> and comes first, with particles and the copula after it (신고증을, 설정자가, 토지상에, 신고인이, 신고증이다, 설정자인); 증 after a number and its unit (제3호증의), 경 after a unit (10시경에), after a nominal (초순경) and right after a number, one a sign joins into a time too (15:00경에); 자 right after a number is a candidate (4자가: the unit 자 comes first); where the stem and the suffix together are a word of the table (손해액) and after a nominal of one syllable (법증을) none is read, nor 증 right after a number (3증), nor any with no word table
 package parse
 
 import (
@@ -27,6 +27,8 @@ func TestReaderStreamNounSuffixAdded(t *testing.T) {
 		{"제3호증의 기재", "제3[차례:십진]+호[단위:호]+증[접미:증]+의[관형격:의]", "", true},
 		{"10시경에 높다", "10[수:십진]+시[단위:시]+경[접미:경]+에[부사격:에]", "", true},
 		{"초순경 높다", "초순[열쇠:체언]+경[접미:경]", "", true},
+		{"신고증이다", "신고[열쇠:체언]+증[접미:증]+이[서술격:이]+다[맺음:다]", "", true},
+		{"설정자인 것", "", "설정[열쇠:체언]+자[접미:자]+이[서술격:이]+(ㄴ)[꾸밈:ㄴ]", true},
 		{"15:00경에 높다", "15:00[수:시각]+경[접미:경]+에[부사격:에]", "", true},
 		{"4자가 높다", "", "4[수:십진]+자[접미:자]+가[주격:가]", true},
 		{"손해액을 높다", "손해액[열쇠:체언]+을[목적격:을]", "", false},
