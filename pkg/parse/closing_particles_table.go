@@ -10,7 +10,9 @@ import "github.com/geul-org/nlgeul/pkg/data"
 // piece of the tail of that closing, under that name only, and more
 // particles may follow as the chain's kinds allow. A closed table: only
 // the pairs listed are read, and a pair that is itself a closing of the
-// tables (다가, 는다만) is read as that closing only. Each particle has a
+// tables (는다만) is read as that closing only, but for a case particle,
+// which is read beside that closing too (다+가 beside 다가: a sentence
+// quoted as a nominal takes a case particle). Each particle has a
 // graph of its own (namedAuxName and the name), whose exception is that
 // the closing before it is not one of those listed.
 const namedAuxName = "사슬:맺음 뒤 조사 "
