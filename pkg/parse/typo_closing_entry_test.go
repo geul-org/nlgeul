@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=sequence
-//ff:what TestTypoClosingEntry — the entry of a closing written wrong copies the right closing's name, class, count, head and ways with the copula, takes its own form and lead, has the right closing's place to attach after for a form of whole syllables and any place for a form under a final consonant, and keeps the letters and the right closing as it is printed (in brackets for a final consonant); the right closing is not changed
+//ff:what TestTypoClosingEntry — the entry of a closing written wrong copies the right closing's name, class, count, head and ways with the copula, takes its own form and lead, has the right closing's place to attach after for a form of whole syllables and any place for a form under a final consonant, and only after a vowel for a whole syllable that leaves out the right closing's final consonant (께 for ㄹ게), and keeps the letters and the right closing as it is printed (in brackets for a final consonant); the right closing is not changed
 package parse
 
 import (
@@ -29,5 +29,9 @@ func TestTypoClosingEntry(t *testing.T) {
 	e = typoClosingEntry(ryeo, typoClosing{"려고", rule.JongL, "맺음:려고"})
 	if e.after != rule.AfterAny || e.wrote != "ㄹ려고" || e.right != "려고" || !e.eu {
 		t.Fatal("a final consonant written for a whole closing", e)
+	}
+	e = typoClosingEntry(gel, typoClosing{"께", 0, "맺음:ㄹ게"})
+	if e.form != "께" || e.lead != 0 || e.after != rule.AfterVowel || e.wrote != "께" || e.right != "(ㄹ)게" {
+		t.Fatal("the final consonant of the right closing left out: only after a vowel", e)
 	}
 }
