@@ -44,6 +44,7 @@ type index struct {
 	nominal     *entry
 	nominalNew  *entry
 	suffixGate  *entry
+	prefixGate  *entry
 	heads       map[rune][]string
 	polite      []*entry
 	euLoose     *entry

@@ -1,0 +1,53 @@
+//ff:func feature=parse type=reader control=iteration dimension=1
+//ff:what TestReaderStreamPrefix — end to end with a small made-up word table: a prefix of the table of prefixes written at the head of a unit onto a nominal or a predicate's stem of the word table is read as a part named 접두:<form> before the stem and comes first (개귀엽다, 왕짜증, 비업무적, 재조달한다), before a predicate's stem of one syllable too for a prefix that takes it (개좋아), and the noun of the same letters stays a candidate (개[열쇠:체언]); 갑 and 을 written onto a number are the prefix of that number, with the unit and the suffix 증 after it (갑제9호증의, 을9호증), and written apart they are the noun; no prefix is read where the prefix and the word together are a word of the table (재검토), after another word of the unit (진짜개귀엽다), before a word no table lists (개뚜루다), before a nominal of one syllable (개꿀) or, for a prefix that takes none, a predicate's stem of one syllable (비좋다), before a particle (갑은), nor with no word table
+package parse
+
+import (
+	"strings"
+	"testing"
+)
+
+func TestReaderStreamPrefix(t *testing.T) {
+	with, err := New(Options{Words: "testdata/words-affix.tsv"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	without, err := New(Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct {
+		sentence, first string
+		prefix          bool
+	}{
+		{"개귀엽다", "개[접두:개]+귀엽[열쇠:형용사]+다[맺음:다]", true},
+		{"개좋아", "개[접두:개]+좋[열쇠:형용사]+아[맺음:아]", true},
+		{"왕짜증", "왕[접두:왕]+짜증[열쇠:체언]", true},
+		{"비업무적 높다", "비[접두:비]+업무적[열쇠:체언]", true},
+		{"재조달한다", "재[접두:재]+조달하[열쇠:동사]+(ㄴ)다[맺음:ㄴ다]", true},
+		{"갑제9호증의 기재", "갑[접두:갑]+제9[차례:십진]+호[단위:호]+증[접미:증]+의[관형격:의]", true},
+		{"을9호증", "을[접두:을]+9[수:십진]+호[단위:호]+증[접미:증]", true},
+		{"갑제9", "갑[접두:갑]+제9[차례:십진]", true},
+		{"갑 제9호증", "갑[열쇠:체언]", false},
+		{"재검토를 높다", "재검토[열쇠:체언]+를[목적격:를]", false},
+		{"갑은 높다", "갑[열쇠:체언]+은[보조사:은]", false},
+		{"진짜개귀엽다", "", false},
+		{"개뚜루다", "", false},
+		{"개꿀 높다", "", false},
+		{"비좋다", "", false},
+	} {
+		first := "\n" + strings.Join(bestLines(with, c.sentence), "\n") + "\n"
+		if c.first != "" && !strings.Contains(first, "\n"+c.first+"\n") {
+			t.Errorf("%s: %q is not first in\n%s", c.sentence, c.first, first)
+		}
+		if all := streamText(with, c.sentence); strings.Contains(all, "[접두:") != c.prefix {
+			t.Errorf("%s: a prefix read %v, want %v\n%s", c.sentence, !c.prefix, c.prefix, all)
+		}
+		if bare := streamText(without, c.sentence); strings.Contains(bare, "[접두:") {
+			t.Errorf("%s: a prefix read with no word table:\n%s", c.sentence, bare)
+		}
+	}
+	if !netHas(with, "개귀엽다", "개[열쇠:체언]") {
+		t.Error("개귀엽다: the noun 개 is no candidate")
+	}
+}

@@ -3,7 +3,8 @@ package parse
 import "github.com/geul-org/nlgeul/pkg/data"
 
 // nounSuffixes are the Sino-Korean suffixes read right after a nominal
-// of the word table (보장+률, 팀+당), one marker each, named 접미:<form>.
+// of the word table (보장+률, 팀+당), one marker each, named 접미:<form>:
+// the lines of the table of suffixes whose place is after a nominal.
 // 률 and 율 stand where 들 stands in a chain: particles and the copula
 // follow them (보장+률+이+다). 당 (當, for each: 팀당 두 명, 가구당 소득; the
 // standard dictionary's suffix -당 after a number or a unit, here after
@@ -29,19 +30,49 @@ import "github.com/geul-org/nlgeul/pkg/data"
 // other than ㄴ and 율 after a vowel or ㄴ (「한글 맞춤법」 제11항 붙임 1:
 // after a vowel or ㄴ 률 is written 율: 증가율, 출산율); 당 and 사 after anything.
 // They have no count: each costs what its syllables would cost as stem syllables.
-var nounSuffixes = data.Must(data.Each("noun-suffixes", 3, nounSuffixOf))
+//
+// All the suffixes are written in one table (suffixes.tsv), a line a
+// suffix and a place: suffixRows. Its columns tell where the suffix
+// stands (after a nominal, after a number and its unit, after a unit
+// with no number too) and, for one read after a nominal, what must stand
+// before it, whether particles follow it, whether a stem of one syllable
+// takes it, and whether it is read right after a number too.
+var suffixRows = data.Must(data.Each("suffixes", 6, suffixRowOf))
+
+var nounSuffixes = nounSuffixesOf(suffixRows)
 
 // numberSuffixes are the suffixes of nounSuffixes read right after a
-// number too (number-suffixes.tsv): 사 (three companies named and then
+// number too (the table's last column): 사 (three companies named and then
 // 3사, 제2사) and 용 (4용). A number is a nominal (a numeral), so the gate of a
 // suffix passes it as one (suffixedNumber); after a number and its unit the
 // suffix is read as any particle chain is (6개사). The noun 사 read
 // apart from the number stays a candidate.
-var numberSuffixes = data.Must(data.Column("number-suffixes", 1))
+var numberSuffixes = suffixFormsOf(suffixRows, suffixNumber)
 
 // longSuffixes are the suffixes of nounSuffixes read only after a stem
-// of two syllables or more (long-stem-suffixes.tsv): 용, 제, 권 (not 별). A word of one
+// of two syllables or more (the table's fifth column): 용, 제, 권 (not 별). A word of one
 // syllable and such a suffix is a word of its own that the word table
 // holds (군용), and where it holds none the letters are another word's:
 // shortStem.
-var longSuffixes = data.Must(data.Column("long-stem-suffixes", 1))
+var longSuffixes = suffixFormsOf(suffixRows, suffixLong)
+
+// What a line of the table of suffixes tells, as bits: where the suffix
+// stands (after a nominal; after a number and its unit; after a unit with
+// no number before it too), that only a stem of two syllables or more
+// takes it, and that it is read right after a number too.
+const (
+	suffixNoun = 1 << iota
+	suffixAfterUnit
+	suffixBare
+	suffixLong
+	suffixNumber
+)
+
+// The names the table of suffixes is written with: the place of a
+// suffix, how long the word before a suffix read after a nominal must be,
+// and whether such a suffix is read right after a number.
+var (
+	suffixPlaces  = map[string]int{nominalPlace: suffixNoun, setAfterUnit: suffixAfterUnit, setAfterBare: suffixBare}
+	suffixLengths = map[string]int{"한 음절도": 0, "두 음절 이상": suffixLong}
+	suffixNumbers = map[string]int{"읽지 않음": 0, "읽음": suffixNumber}
+)

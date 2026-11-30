@@ -1,0 +1,48 @@
+//ff:func feature=parse type=reader control=iteration dimension=1
+//ff:what TestReaderStreamNounSuffixAdded — end to end with a small made-up word table, the suffixes added to the table of suffixes: right after a nominal of two syllables or more each is read as 접미:<form> and comes first, with particles after it (신고증을, 설정자가, 토지상에, 신고인이); 증 after a number and its unit (제3호증의), 경 after a unit (10시경에), after a nominal (초순경) and right after a number, one a sign joins into a time too (15:00경에); 자 right after a number is a candidate (4자가: the unit 자 comes first); where the stem and the suffix together are a word of the table (손해액) and after a nominal of one syllable (법증을) none is read, nor 증 right after a number (3증), nor any with no word table
+package parse
+
+import (
+	"strings"
+	"testing"
+)
+
+func TestReaderStreamNounSuffixAdded(t *testing.T) {
+	with, err := New(Options{Words: "testdata/words-affix.tsv"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	without, err := New(Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, c := range []struct {
+		sentence, first, has string
+		suffix               bool
+	}{
+		{"신고증을 높다", "신고[열쇠:체언]+증[접미:증]+을[목적격:을]", "", true},
+		{"설정자가 높다", "설정[열쇠:체언]+자[접미:자]+가[주격:가]", "", true},
+		{"토지상에 높다", "토지[열쇠:체언]+상[접미:상]+에[부사격:에]", "", true},
+		{"신고인이 높다", "", "신고[열쇠:체언]+인[접미:인]+이[주격:이]", true},
+		{"제3호증의 기재", "제3[차례:십진]+호[단위:호]+증[접미:증]+의[관형격:의]", "", true},
+		{"10시경에 높다", "10[수:십진]+시[단위:시]+경[접미:경]+에[부사격:에]", "", true},
+		{"초순경 높다", "초순[열쇠:체언]+경[접미:경]", "", true},
+		{"15:00경에 높다", "15:00[수:시각]+경[접미:경]+에[부사격:에]", "", true},
+		{"4자가 높다", "", "4[수:십진]+자[접미:자]+가[주격:가]", true},
+		{"손해액을 높다", "손해액[열쇠:체언]+을[목적격:을]", "", false},
+		{"법증을 높다", "", "", false},
+		{"3증 높다", "", "", false},
+	} {
+		first := "\n" + strings.Join(bestLines(with, c.sentence), "\n") + "\n"
+		if c.first != "" && !strings.Contains(first, "\n"+c.first+"\n") {
+			t.Errorf("%s: %q is not first in\n%s", c.sentence, c.first, first)
+		}
+		all := streamText(with, c.sentence)
+		if strings.Contains(all, "[접미:") != c.suffix || (c.has != "" && !strings.Contains(all, c.has)) {
+			t.Errorf("%s: a suffix read %v, want %v (and %q)\n%s", c.sentence, !c.suffix, c.suffix, c.has, all)
+		}
+		if bare := streamText(without, c.sentence); strings.Contains(bare, "[접미:") {
+			t.Errorf("%s: a suffix read with no word table:\n%s", c.sentence, bare)
+		}
+	}
+}

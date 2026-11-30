@@ -1,5 +1,5 @@
 //ff:func feature=parse type=helper control=sequence
-//ff:what TestNearOf — a candidate as the rules of a sentence read it: a stem with a case particle gives the stem, its name and the particle's name, is no predicate and may stand after an adnominal; a stem with a closing (맺음) is a predicate, and so is one with a modifying (꾸밈) or naming (이름) closing; a new word alone gives its letters with no name and no last piece, ends in a nominal and may stand after an adnominal; a run of signs alone with no name (○○) is a run of signs, not with a marker after it nor with a letter in it; a word that begins with no stem (attached to the word before) gives no stem; a branch with no word, or a word with no part, gives nothing
+//ff:what TestNearOf — a candidate as the rules of a sentence read it (a word with a prefix at its head as the word after the prefix: its stem, no mark for the prefix): a stem with a case particle gives the stem, its name and the particle's name, is no predicate and may stand after an adnominal; a stem with a closing (맺음) is a predicate, and so is one with a modifying (꾸밈) or naming (이름) closing; a new word alone gives its letters with no name and no last piece, ends in a nominal and may stand after an adnominal; a run of signs alone with no name (○○) is a run of signs, not with a marker after it nor with a letter in it; a word that begins with no stem (attached to the word before) gives no stem; a branch with no word, or a word with no part, gives nothing
 package parse
 
 import (
@@ -15,6 +15,13 @@ func TestNearOf(t *testing.T) {
 	comp := Part{Text: "이", Name: Name{Kind: "보격", Form: "이"}}
 	if got := nearOf(word(stem, comp)); got != (rule.Near{Stem: "학생", Kind: "열쇠:체언", Last: "보격:이", Marks: "보격:이", Modifiable: true}) {
 		t.Fatal(got)
+	}
+	pre := Part{Text: "비", Name: Name{Kind: prefixKind, Form: "비"}}
+	if got := nearOf(word(pre, stem, comp)); got != (rule.Near{Stem: "학생", Kind: "열쇠:체언", Last: "보격:이", Marks: "보격:이", Modifiable: true}) {
+		t.Fatal("a word with a prefix is read as the word after the prefix", got)
+	}
+	if got := nearOf(word(pre, stem)); got != (rule.Near{Stem: "학생", Kind: "열쇠:체언", Nominal: true, Modifiable: true}) {
+		t.Fatal("a prefix and a nominal stem alone", got)
 	}
 	past := Part{Text: "었", Name: Name{Kind: "선어말", Form: "었"}}
 	end := Part{Text: "다", Name: Name{Kind: "맺음", Form: "다"}}

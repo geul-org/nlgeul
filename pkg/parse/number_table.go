@@ -313,7 +313,7 @@ var sinoUnits = data.Must(data.Column("sino-units", 1))
 
 // unitSuffixes stand after a number and its unit, where 째 stands
 // (백 원짜리, 다섯 개가량, 세 명당): suffixes, as 째 and 여 are. The table
-// (unit-suffixes.tsv) files each under what stands before it.
+// of suffixes (suffixes.tsv) files each under its place.
 // bareSuffixes are those read after a unit with no number before it
 // too (bareUnits: ㎡당, kg당): the standard dictionary's suffix -당 stands
 // after a number or a unit (마리당 삼천 원, 시간당 얼마).
@@ -322,9 +322,8 @@ const (
 	setAfterBare = "수 없는 단위 뒤에도"
 )
 
-var unitSuffixSets = data.Must(data.Sets("unit-suffixes", setAfterUnit, setAfterBare))
-var unitSuffixes = append(slices.Clone(unitSuffixSets[setAfterUnit]), unitSuffixSets[setAfterBare]...)
-var bareSuffixes = unitSuffixSets[setAfterBare]
+var unitSuffixes = append(suffixFormsOf(suffixRows, suffixAfterUnit), suffixFormsOf(suffixRows, suffixBare)...)
+var bareSuffixes = suffixFormsOf(suffixRows, suffixBare)
 
 // romanLatin is the shape of a Roman numeral written in the Latin
 // capitals I, V and X: tens, then ones, each in the numeral's own order

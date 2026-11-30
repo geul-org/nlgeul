@@ -1,6 +1,6 @@
 # pkg/data
 
-문법의 닫힌 표를 두는 꾸러미다. 파일 하나가 표 하나이고(43개), `data` 꾸러미가 `//go:embed *.tsv`로 실행 파일에 품는다. 실행할 때 바깥 파일로 덮어쓰는 옵션은 없다. 실행할 때 읽는 바깥 파일은 낱말 표(`data/words.tsv`)뿐이고, 낱말 표는 품지 않는다.
+문법의 닫힌 표를 두는 꾸러미다. 파일 하나가 표 하나이고(41개), `data` 꾸러미가 `//go:embed *.tsv`로 실행 파일에 품는다. 실행할 때 바깥 파일로 덮어쓰는 옵션은 없다. 실행할 때 읽는 바깥 파일은 낱말 표(`data/words.tsv`)뿐이고, 낱말 표는 품지 않는다.
 
 ## 공통 형식
 
@@ -21,6 +21,11 @@
 |---|---|
 | 앞말 | `-`(조건 없음), `받침 뒤`, `ㄹ 아닌 받침 뒤`, `모음·ㄹ 뒤`, `모음 뒤`, `ㄹ 받침 뒤`, `ㄴ 아닌 받침 뒤`, `모음·ㄴ 받침 뒤`, `하 뒤`(앞 음절이 하) |
 | 뒤(체언 뒤 접미) | `조사 이어짐`, `조사 없음` |
+| 자리(`suffixes`) | `체언 뒤`, `수와 단위 뒤`, `수 없는 단위 뒤에도` |
+| 앞말 길이(`suffixes`) | `한 음절도`, `두 음절 이상`(체언 뒤가 아닌 줄은 `-`) |
+| 수 바로 뒤(`suffixes`) | `읽음`, `읽지 않음`(체언 뒤가 아닌 줄은 `-`) |
+| 뒷말(`prefixes`) | `낱말`, `수` |
+| 한 음절 뒷말(`prefixes`) | `받지 않음`, `용언만`(뒷말이 `수`인 줄은 `-`) |
 | 갈래(맺음) | `종결`, `연결`, `꾸밈`, `이름` |
 | 조건(맺음) | `으 붙음`, `서술격 안 됨`, `요 안 됨`, `서술격만`, `서술격 품음` |
 | 격(조사) | `주격`, `보격`, `목적격`, `관형격`, `부사격`, `호격` |
@@ -60,7 +65,8 @@
 | `short-closings.tsv` | 꼴, 앞말, 갈래, 조건, 본말, 줄기 | `shortClosings` (`shortOf`) | `달까	-	종결	서술격 안 됨	다고 할까	형용사` |
 | `short-particles.tsv` | 꼴, 앞말, 격, 본말 | `shortParticles` (`shortParticleOf`) | `선	-	부사격	에서는` |
 | `short-slots.tsv` | 꼴, 앞말, 본말, 줄기 | `shortSlots` (`shortSlotOf`) | `댔	-	다고 했	형용사` |
-| `noun-suffixes.tsv` | 꼴(온 음절), 앞말, 뒤(`조사 이어짐`: 조사와 서술격이 뒤에 선다, `조사 없음`: 낱말을 끝낸다. `SuffixNames`. 앞말 조건이 달린 줄(`률`, `율`)은 짝의 다른 꼴이 맞는 자리에서도 받침에 어긋난 꼴로 한 번 더 읽는다: `addMisfitSuffixes`) | `nounSuffixes` (`nounSuffixOf`) | `률	ㄴ 아닌 받침 뒤	조사 이어짐`, `당	-	조사 없음`, `용	-	조사 이어짐` |
+| `suffixes.tsv` | 꼴(온 음절), 자리(`체언 뒤`, `수와 단위 뒤`, `수 없는 단위 뒤에도`), 앞말, 뒤(`조사 이어짐`: 조사와 서술격이 뒤에 선다, `조사 없음`: 낱말을 끝낸다. `SuffixNames`), 앞말 길이(`한 음절도`, `두 음절 이상`: 두 음절 이상의 앞말 뒤에서만 읽는다), 수 바로 뒤(`읽음`, `읽지 않음`). 접미는 모두 이 표 하나에 적는다. 뒤의 네 칸은 자리가 `체언 뒤`인 줄에만 뜻이 있고 다른 자리의 줄은 `-`를 적는다. 한 꼴이 두 자리에 서면 두 줄로 적는다(`당`). 앞말 조건이 달린 줄(`률`, `율`)은 짝의 다른 꼴이 맞는 자리에서도 받침에 어긋난 꼴로 한 번 더 읽는다: `addMisfitSuffixes` | `suffixRows` (`suffixRowOf`), 거기서 `nounSuffixes`, `numberSuffixes` (`suffixedNumber`), `longSuffixes` (`shortStem`), `unitSuffixes`, `bareSuffixes` | `률	체언 뒤	ㄴ 아닌 받침 뒤	조사 이어짐	한 음절도	읽지 않음`, `용	체언 뒤	-	조사 이어짐	두 음절 이상	읽음`, `짜리	수와 단위 뒤	-	-	-	-` |
+| `prefixes.tsv` | 꼴(온 음절), 뒷말(`낱말`: 낱말 표의 체언·용언 줄기 앞, `수`: 숫자와 `제`가 붙은 차례 앞), 한 음절 뒷말(`받지 않음`, `용언만`: 한 음절 용언 줄기 앞에서도 읽는다. 뒷말이 `수`인 줄은 `-`) | `prefixes` (`prefixOf`) | `개	낱말	용언만`, `비	낱말	받지 않음`, `갑	수	-` |
 | `typo-closings.tsv` | 틀린 꼴, 바른 맺음(색인 이름) | `typoClosings` (`typoClosingOf`) | `ㄹ께	맺음:ㄹ게` |
 | `typo-words.tsv` | 틀린 꼴, 바른 낱말 | `typoKeys` | `꺼	거` |
 | `spoken-words.tsv` | 적힌 꼴, 표준 낱말 | `spokenWords` (`data.Map`, `addSpokenWords`) | `그리구	그리고` |
@@ -72,13 +78,10 @@
 | `special-forms.tsv` | 글자, 꼴, 내용, 값, 수 값 | `formList`, `forms` (`loadForms`, `formsByLetter`) | `①	원	수	1	1`, `㈎	괄호	한글	가	-`, `Ⅲ	로마 숫자	수	III	3` |
 | `special-etc.tsv` | 글자, 꼴, 내용, 값, 수 값(꼴 칸이 갈래, 내용 칸이 그 안의 이름) | 같음(손 표의 줄이 먼저) | `*	기호	별표	*	-`, `○	숨김	원	○	-`, `●	글머리	검은 원	●	-` |
 | `special-groups.tsv` | 글자, 갈래, 이름, 값, 수 값 | `defaultTable`(`withDefaults`, `handNamed`) | `→	화살표	오른쪽	→	-`, `┌	기호	상자 그림	┌	-`, `😅	기호	이모지	😅	-` |
-| `unit-suffixes.tsv` | 앞말(`수와 단위 뒤`, `수 없는 단위 뒤에도`), 접미사 | `unitSuffixSets`, `unitSuffixes`, `bareSuffixes` | `수와 단위 뒤	짜리`, `수 없는 단위 뒤에도	당` |
 | `extensions.tsv` | 확장자 | `extensions` | `py` |
 | `top-domains.tsv` | 최상위 도메인 | `topDomains` | `com` |
 | `case-exceptions.tsv` | 그래프(색인의 표지 그래프 이름이나 문장 단위 규칙의 이름), 낱말, 바른 읽기(없으면 `-`), 세기, 근거 종류, 근거 | `caseExceptions` (`loadCases`, `caseExceptionOf`) | `맺음:소	담소	담소[열쇠:체언]	지움	관찰	46/46, 29파일, 2026-11-15, rules/new-word 2483d7f` |
 | `sino-units.tsv` | 단위(단위 표의 글자) | `sinoUnits` (`sinoNumerals`) | `인` |
-| `number-suffixes.tsv` | 접미(`noun-suffixes.tsv`의 꼴 가운데 수 바로 뒤에서도 읽는 것) | `numberSuffixes` (`suffixedNumber`) | `사`, `용` |
-| `long-stem-suffixes.tsv` | 접미(`noun-suffixes.tsv`의 꼴 가운데 두 음절 이상의 앞말 뒤에서만 읽는 것. `별`은 한 음절 앞말 뒤에서도 읽어 넣지 않는다) | `longSuffixes` (`shortStem`) | `용`, `제`, `권` |
 | `after-unit-words.tsv` | 낱말 | `afterUnitWords` (`unitWordAt`) | `간` |
 | `polite-slots.tsv` | 꼴(온 음절, 오나 옵으로 끝난다), 앞말 | `politeSlots` (`politeSlotOf`) | `오	모음 뒤`, `사옵	받침 뒤` |
 | `closing-particles.tsv` | 조사 이름(색인 이름), 앞 맺음 이름들(`\|`로 잇는다) | `closingParticles` (`addNamed`) | `보조사:야	맺음:다\|맺음:라` |

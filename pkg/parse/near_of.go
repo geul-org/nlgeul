@@ -1,5 +1,5 @@
 //ff:func feature=parse type=helper control=iteration dimension=1
-//ff:what nearOf — a candidate of one word as the rules of a sentence read it: its stem as printed and the stem's name (both "" when its first part is no stem; the name is "" for a stem no table lists, named by a guess or not: stemKind), the name of its last part when that is not the stem, whether one of its parts is a closing (predKinds), the names of the parts that are not the stem (joined with "+"), and whether it is a run of signs alone with no name (signRun: ○○)
+//ff:what nearOf — a candidate of one word as the rules of a sentence read it, without the prefixes at its head (a word with a prefix is read as the word after the prefix: prefixLen): its stem as printed and the stem's name (both "" when its first part is no stem; the name is "" for a stem no table lists, named by a guess or not: stemKind), the name of its last part when that is not the stem, whether one of its parts is a closing (predKinds), the names of the parts that are not the stem (joined with "+"), and whether it is a run of signs alone with no name (signRun: ○○)
 package parse
 
 import (
@@ -14,7 +14,7 @@ func nearOf(br Branch) rule.Near {
 	if len(br.Words) == 0 || len(br.Words[0].Parts) == 0 {
 		return n
 	}
-	parts := br.Words[0].Parts
+	parts := br.Words[0].Parts[prefixLen(br.Words[0].Parts):]
 	if parts[0].Stem {
 		n.Stem, n.Kind = parts[0].Text, stemKind(parts[0])
 	}
