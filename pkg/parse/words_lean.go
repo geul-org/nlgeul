@@ -1,5 +1,5 @@
 //ff:func feature=parse type=helper control=iteration dimension=1
-//ff:what wordsLean — does a span of code lean to its reading as words between two backticks that open and close: a Hangul syllable stands between its backticks (what is quoted or stressed in a Korean text); a span of Latin letters, digits and signs alone leans to its reading as code
+//ff:what wordsLean — does a span of code lean to its reading as words between two backticks that open and close: a Hangul syllable stands between its backticks (what is quoted or stressed in a Korean text); a span of Latin letters, digits and signs alone leans to its reading as code, and a unit that is no span of code (two runs joined by a slash) leans to neither reading (its ways come by lambda)
 package parse
 
 import "unicode"

@@ -17,6 +17,7 @@ func TestWordsLean(t *testing.T) {
 		{"`ㅋㅋ`", 4, false},
 		{"``가", 2, false},
 		{"`", 1, false},
+		{"곰/솜", 0, false},
 	} {
 		if got := wordsLean(unit{text: c.text, head: c.head, name: codeName}); got != c.want {
 			t.Errorf("%q: %v", c.text, got)

@@ -1,5 +1,5 @@
 //ff:func feature=parse type=reader control=iteration dimension=1
-//ff:what TestReaderStreamPaths — the readings of a path that the letters alone do not settle, as the stream sends them: the Hangul after a path's last slash is its name first, and the path cut at the slash with a word after it and the new word of the whole letters stay behind; a particle on a directory's slash stays first before the name reading (so do a contracted particle and the copula with a closing fused into it, and the path is not cut from them as from a word); a path with no head and one slash whose name holds Hangul joined by a sign is a path first; a path's head alone is a path and a slash alone the sign; a hidden name with a slash is a path and a name with the extension bat a file name; two names joined by one slash keep the reading with no name; the readings that were there stay (words set side by side by a slash, a path with a particle, a path's name joined by a hyphen, a directory's slash), and a slash before a word is the sign 빗금 and the word first, with the new word of the whole letters behind
+//ff:what TestReaderStreamPaths — the readings of a path that the letters alone do not settle, as the stream sends them: the Hangul after a path's last slash is its name first, and the path cut at the slash with a word after it and the new word of the whole letters stay behind; a particle on a directory's slash stays first before the name reading (so do a contracted particle and the copula with a closing fused into it, and the path is not cut from them as from a word); a path with no head and one slash whose name holds Hangul joined by a sign is a path first; a path's head alone is a path and a slash alone the sign; a hidden name with a slash is a path and a name with the extension bat a file name; two names joined by one slash keep the reading with no name, and are also read as two words with the slash a sign between them; the readings that were there stay (words set side by side by a slash, a path with a particle, a path's name joined by a hyphen, a directory's slash), and a slash before a word is the sign 빗금 and the word first, with the new word of the whole letters behind
 package parse
 
 import (
@@ -28,7 +28,7 @@ func TestReaderStreamPaths(t *testing.T) {
 		{"/ 를 쓴다", "/[기호:빗금]", nil, []string{"[열:경로]"}},
 		{".cache/db를 지운다", ".cache/db[열:경로]+를[목적격:를]", []string{"\n.cache/db[추정:체언]+를[목적격:를]\n"}, nil},
 		{"run.bat 연다", "run.bat[열:파일명]", nil, nil},
-		{"ab/cd를 연다", "ab/cd[열:경로]+를[목적격:를]", []string{"\nab/cd[추정:체언]+를[목적격:를]\n"}, []string{"[기호:빗금]"}},
+		{"ab/cd를 연다", "ab/cd[열:경로]+를[목적격:를]", []string{"\nab/cd[추정:체언]+를[목적격:를]\n", "\nab[열:영숫자] /[기호:빗금] cd[열:영숫자]+를[목적격:를]\n"}, nil},
 		{"입력/출력을 본다", "입력/출력[대비:/]+을[목적격:을]", []string{"\n입력[열쇠:체언] /[기호:빗금] 출력[열쇠:체언]+을[목적격:을]\n"}, []string{"[열:경로]"}},
 		{"~/a/b를 본다", "~/a/b[열:경로]+를[목적격:를]", nil, []string{"b를[열:경로]"}},
 		{"~/a/b-가격표 본다", "~/a/b-가격표[열:경로]", nil, nil},
